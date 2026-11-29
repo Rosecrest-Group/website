@@ -460,6 +460,73 @@ export interface DumpInboxMessagesSyncChunkResult {
   lastSyncedAt?: string;
 }
 
+/** Team Connect archive (legacy_teamconnect_* tables), read-only. */
+export interface LegacyTeamConnectSummary {
+  smsTotal: number;
+  threadTotal: number;
+  callTotal: number;
+  recordingTotal: number;
+  lastExtractedAt: string | null;
+}
+
+export interface LegacyTeamConnectThread {
+  peerNumber: string;
+  messageCount: number;
+  lastAt: string | null;
+  lastBody: string | null;
+  lastDirection: string | null;
+  customerId: string | null;
+  leadId: string | null;
+  customerName: string | null;
+  email: string | null;
+}
+
+export interface LegacyTeamConnectSms {
+  id: string;
+  direction: string;
+  fromNumber: string;
+  toNumber: string;
+  body: string;
+  status: string | null;
+  source: string | null;
+  segments: number | null;
+  sentAt: string | null;
+  remoteCreatedAt: string | null;
+}
+
+export interface LegacyTeamConnectThreadDetail {
+  peerNumber: string;
+  customer: { id: string; name: string | null; email: string } | null;
+  leadId: string | null;
+  messages: LegacyTeamConnectSms[];
+  calls: Array<{
+    id: string;
+    status: string | null;
+    durationSeconds: number | null;
+    startedAt: string | null;
+    hasRecording: boolean;
+  }>;
+}
+
+export interface LegacyTeamConnectCall {
+  id: string;
+  direction: string;
+  fromNumber: string | null;
+  toNumber: string | null;
+  peerNumber: string | null;
+  status: string | null;
+  durationSeconds: number | null;
+  startedAt: string | null;
+  endedAt: string | null;
+  failedReason: string | null;
+  uiSource: string | null;
+  recordingDuration: number | null;
+  hasRecording: boolean;
+  customerId: string | null;
+  customerName: string | null;
+  leadId: string | null;
+}
+
 export interface DumpInboxSyncStatus {
   threadTotal: number;
   messageTotal: number;

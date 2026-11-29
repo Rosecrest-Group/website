@@ -89,6 +89,10 @@ import type {
   SalesIgniterMessage,
   SalesIgniterOpportunity,
   SalesIgniterPipeline,
+  LegacyTeamConnectCall,
+  LegacyTeamConnectSummary,
+  LegacyTeamConnectThread,
+  LegacyTeamConnectThreadDetail,
   DumpOpportunitySyncChunkResult,
   DumpOpportunitySyncResult,
   DumpOpportunitySyncStatus,
@@ -702,6 +706,36 @@ export const api = {
   getSalesIgniterConversationMessages: (conversationId: string) =>
     request<{ conversationId: string; messages: SalesIgniterMessage[] }>(
       `/data-dump/conversations/${encodeURIComponent(conversationId)}/messages`
+    ),
+
+  getLegacyTeamConnectSummary: () =>
+    request<LegacyTeamConnectSummary>("/legacy/teamconnect/summary"),
+
+  listLegacyTeamConnectThreads: (params?: { page?: number; limit?: number; query?: string }) => {
+    const qs = new URLSearchParams();
+    if (params?.page) qs.set("page", String(params.page));
+    if (params?.limit) qs.set("limit", String(params.limit));
+    if (params?.query) qs.set("query", params.query);
+    const q = qs.toString();
+    return request<{
+      threads: LegacyTeamConnectThread[];
+      page: number;
+      limit: number;
+      hasMore: boolean;
+    }>(`/legacy/teamconnect/sms/threads${q ? `?${q}` : ""}`);
+  },
+
+  getLegacyTeamConnectThread: (peerNumber: string) =>
+    request<LegacyTeamConnectThreadDetail>(
+      `/legacy/teamconnect/sms/threads/${encodeURIComponent(peerNumber)}`
+    ),
+
+  listLegacyTeamConnectCalls: () =>
+    request<{ calls: LegacyTeamConnectCall[] }>("/legacy/teamconnect/calls"),
+
+  getLegacyTeamConnectRecordingUrl: (callId: string) =>
+    request<{ url: string; expiresInSeconds: number }>(
+      `/legacy/teamconnect/calls/${encodeURIComponent(callId)}/recording`
     ),
 
   listAdminUsers: (includeInactive = false) =>

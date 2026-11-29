@@ -148,6 +148,8 @@ export const CRM_NAV_SECTIONS: CrmNavSection[] = [
       { label: "Contacts", href: `${CRM_LEGACY_PATH}/contacts` },
       { label: "Opportunities", href: `${CRM_LEGACY_PATH}/opportunities` },
       { label: "Inbox", href: `${CRM_LEGACY_PATH}/inbox` },
+      { label: "Team Connect SMS", href: `${CRM_LEGACY_PATH}/teamconnect-sms` },
+      { label: "Team Connect Calls", href: `${CRM_LEGACY_PATH}/teamconnect-calls` },
     ],
   },
   {
