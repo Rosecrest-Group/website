@@ -14,6 +14,7 @@ import CrmPageContent from "@/crm/components/layout/CrmPageContent";
 import CrmPageHeader from "@/crm/components/layout/CrmPageHeader";
 import Table, { type Column } from "@/crm/components/ui/Table";
 import SelectField from "@/crm/components/ui/SelectField";
+import { FLAG_LABELS, MATTER_TYPE_OPTIONS } from "@/crm/lib/cpr35";
 import ActionDropdown from "@/crm/components/ui/ActionDropdown";
 import StatusPill, { jobStageToPillVariant } from "@/crm/components/ui/StatusPill";
 import ConfirmModal from "@/crm/components/ui/ConfirmModal";
@@ -87,8 +88,18 @@ export default function CrmJobsList({
   const router = useRouter();
   const searchParams = useSearchParams();
   const stage = searchParams.get("stage") ?? "";
+  const [filters, setFilters] = useState(() => ({
+    clientType: searchParams.get("clientType") ?? "",
+    matterType: searchParams.get("matterType") ?? "",
+    flag: searchParams.get("flag") ?? "",
+    tagIds: searchParams.get("tagIds") ?? "",
+    accountTagIds: searchParams.get("accountTagIds") ?? "",
+  }));
+  const [tagOptions, setTagOptions] = useState<{ id: string; name: string }[]>([]);
+  const filtersKey = Object.values(filters).join("|");
+  const filtered = filtersKey.replace(/\|/g, "") !== "";
   const seed =
-    !stage ? (initialData ?? getListPageCache<JobsListCache>("jobs:default")) : null;
+    !stage && !filtered ? (initialData ?? getListPageCache<JobsListCache>("jobs:default")) : null;
   const [jobs, setJobs] = useState<Job[]>(() => seed?.items ?? []);
   const [completedJobs, setCompletedJobs] = useState<Job[]>(() => seed?.completedItems ?? []);
   const [search, setSearch] = useState("");
@@ -110,15 +121,23 @@ export default function CrmJobsList({
   const [completeError, setCompleteError] = useState<string | null>(null);
 
   useEffect(() => {
+    api
+      .listTags()
+      .then((r) => setTagOptions(r.items))
+      .catch(() => setTagOptions([]));
+  }, []);
+
+  useEffect(() => {
     api.getMe().then((me) => setRole(me.role)).catch(() => setRole(null));
     api
       .listSurveyors()
       .then((res) => setSurveyors(res.items))
       .catch(() => setSurveyors([]));
-    if (seed && !stage && seed.completedItems) return;
+    if (seed && !stage && !filtered && seed.completedItems) return;
     setLoading(true);
     const params: Record<string, string> = { limit: "50", page: "1" };
     if (stage) params.stage = stage;
+    for (const [key, value] of Object.entries(filters)) if (value) params[key] = value;
     Promise.all([
       api.listJobs({ ...params, section: "active" }),
       api.listJobs({ ...params, section: "completed" }),
@@ -126,7 +145,7 @@ export default function CrmJobsList({
       .then(([activeRes, completedRes]) => {
         setJobs(activeRes.items);
         setCompletedJobs(completedRes.items);
-        if (!stage) {
+        if (!stage && !filtered) {
           setListPageCache("jobs:default", {
             items: activeRes.items,
             completedItems: completedRes.items,
@@ -134,7 +153,8 @@ export default function CrmJobsList({
         }
       })
       .finally(() => setLoading(false));
-  }, [seed, stage]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stage, filtersKey]);
 
   const leadName = (job: Job) =>
     job.customer
@@ -162,7 +182,7 @@ export default function CrmJobsList({
   const canAssign = role ? canMutateLeads(role) : false;
 
   useEffect(() => {
-    if (stage || loading) return;
+    if (stage || loading || filtered) return;
     setListPageCache("jobs:default", { items: jobs, completedItems: completedJobs });
   }, [jobs, completedJobs, stage, loading]);
 
@@ -319,10 +339,20 @@ export default function CrmJobsList({
         header: "Stage",
         width: "12rem",
         render: (value, row) => (
-          <StatusPill
-            variant={jobStageToPillVariant(value as string)}
-            label={formatJobStageLabel(value as string, row.jobType)}
-          />
+          <span className="flex items-center gap-1.5">
+            <StatusPill
+              variant={jobStageToPillVariant(value as string)}
+              label={formatJobStageLabel(value as string, row.jobType)}
+            />
+            {(row.flags?.length ?? 0) > 0 && (
+              <span
+                title={row.flags!.map((f) => FLAG_LABELS[f.type] ?? f.type).join(", ")}
+                className="rounded-full border border-amber-200 bg-amber-50 px-1.5 text-xs font-medium text-amber-800"
+              >
+                {row.flags!.length}
+              </span>
+            )}
+          </span>
         ),
       },
       ...(showMoney
@@ -375,6 +405,84 @@ export default function CrmJobsList({
   return (
     <CrmPageContent className="space-y-4 py-3 sm:py-4 lg:py-4">
       <CrmPageHeader compact title="Jobs" subtitle="Fulfilment pipeline" />
+      <div className="flex flex-wrap items-center gap-2">
+        <SelectField
+          aria-label="Client type"
+          variant="filter"
+          className="w-auto"
+          value={filters.clientType}
+          onChange={(e) => setFilters((f) => ({ ...f, clientType: e.target.value }))}
+        >
+          <option value="">All client types</option>
+          <option value="B2C">B2C</option>
+          <option value="B2B">B2B</option>
+        </SelectField>
+        <SelectField
+          aria-label="Matter type"
+          variant="filter"
+          className="w-auto"
+          value={filters.matterType}
+          onChange={(e) => setFilters((f) => ({ ...f, matterType: e.target.value }))}
+        >
+          <option value="">All matter types</option>
+          {MATTER_TYPE_OPTIONS.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </SelectField>
+        <SelectField
+          aria-label="Matter tag"
+          variant="filter"
+          className="w-auto"
+          value={filters.tagIds}
+          onChange={(e) => setFilters((f) => ({ ...f, tagIds: e.target.value }))}
+        >
+          <option value="">Any matter tag</option>
+          {tagOptions.map((t) => (
+            <option key={t.id} value={t.id}>
+              {t.name}
+            </option>
+          ))}
+        </SelectField>
+        <SelectField
+          aria-label="Client-account tag"
+          variant="filter"
+          className="w-auto"
+          value={filters.accountTagIds}
+          onChange={(e) => setFilters((f) => ({ ...f, accountTagIds: e.target.value }))}
+        >
+          <option value="">Any account tag</option>
+          {tagOptions.map((t) => (
+            <option key={t.id} value={t.id}>
+              {t.name}
+            </option>
+          ))}
+        </SelectField>
+        <SelectField
+          aria-label="Flag"
+          variant="filter"
+          className="w-auto"
+          value={filters.flag}
+          onChange={(e) => setFilters((f) => ({ ...f, flag: e.target.value }))}
+        >
+          <option value="">Any flag</option>
+          {Object.entries(FLAG_LABELS).map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </SelectField>
+        {filtered && (
+          <button
+            type="button"
+            className="text-sm text-brand hover:underline"
+            onClick={() => setFilters({ clientType: "", matterType: "", flag: "", tagIds: "", accountTagIds: "" })}
+          >
+            Clear filters
+          </button>
+        )}
+      </div>
 
       {loading ? (
         <LoadingSpinner />

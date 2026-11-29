@@ -121,6 +121,7 @@ export const CRM_NAV_SECTIONS: CrmNavSection[] = [
       { label: "Analytics", href: `${CRM_BASE_PATH}/analytics` },
       { label: "Finance", href: `${CRM_BASE_PATH}/revenue` },
       { label: "SLAs", href: `${CRM_BASE_PATH}/slas` },
+      { label: "CPR35 matters", href: `${CRM_BASE_PATH}/cpr35` },
     ],
   },
   {

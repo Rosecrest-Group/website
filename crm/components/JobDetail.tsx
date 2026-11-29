@@ -32,8 +32,16 @@ import {
   stageMoveEmailWarning,
   stageMoveSilentDescription,
   SURVEY_JOB_STAGES,
+  stagesFor,
   surveyorMaySetSurveyStage,
 } from "@/crm/lib/jobStages";
+import { Cpr35ClassificationPanel, Cpr35FlagsBar, Cpr35TermsPanel } from "@/crm/components/cpr35/Cpr35MatterPanels";
+import {
+  Cpr35ChecklistPanel,
+  Cpr35InspectionPanel,
+  Cpr35PartiesPanel,
+} from "@/crm/components/cpr35/Cpr35OperationsPanels";
+import { Cpr35PostReportPanel, Cpr35ReportPanel } from "@/crm/components/cpr35/Cpr35ReportPanels";
 import { isJobQcComplete, QC_INCOMPLETE_MESSAGE, QC_TICKS } from "@/crm/lib/jobQc";
 import { doneTopProgress, startTopProgress } from "@/crm/lib/topProgress";
 import { cn } from "@/lib/utils";
@@ -324,17 +332,36 @@ function accessContactKindFromJob(job: {
   return "agent";
 }
 
-type SurveyStage = (typeof SURVEY_STAGES)[number];
-
-function surveyStageIndex(stage: string): number {
+function surveyStageIndex(stage: string, stages: readonly string[] = SURVEY_STAGES): number {
   if (stage === "PENDING_PAYMENT") return -1;
-  return SURVEY_STAGES.indexOf(canonicalSurveyStage(stage) as SurveyStage);
+  return stages.indexOf(canonicalSurveyStage(stage));
 }
 
 /** Which Job Detail panels to show for the current survey stage. */
-function surveyStagePanels(stage: string) {
+function surveyStagePanels(stage: string, isCpr35 = false) {
   const canonical = canonicalSurveyStage(stage);
   const is = (...stages: string[]) => stages.includes(canonical);
+
+  if (isCpr35) {
+    // CPR35 runs access, inspection history, QC and report issue in its own panels.
+    return {
+      startAccessRequest: false,
+      surveyor: is("PAID", "MATTER_READY", "ACCESS_REQUESTED", "ACCESS_CONFIRMED"),
+      accessEditor: false,
+      accessReadOnly: false,
+      accessNotesEditor: false,
+      showAccessNotes: false,
+      preSiteCheckpoints: is("INSPECTION_BOOKED"),
+      inspectionDetails: is("INSPECTION_BOOKED"),
+      inspectionDetailsProposed: false,
+      dataCapture: is("INSPECTION_COMPLETE", "DATA_UPLOAD"),
+      qcChecks: false,
+      documents: false,
+      documentsUpload: false,
+      reviewRequest: false,
+      paymentsHistory: is("REPORT_DELIVERED"),
+    };
+  }
 
   return {
     startAccessRequest: is("PAID"),
@@ -376,6 +403,7 @@ export default function JobDetail({ id }: { id: string }) {
   const [workEnd, setWorkEnd] = useState("");
   const [surveyors, setSurveyors] = useState<{ id: string; fullName: string }[]>([]);
   const [role, setRole] = useState<UserRole | null>(null);
+  const [meId, setMeId] = useState<string | null>(null);
   const [accessForm, setAccessForm] = useState({
     agentName: "",
     agentEmail: "",
@@ -436,7 +464,13 @@ export default function JobDetail({ id }: { id: string }) {
 
   useEffect(() => {
     reload(false);
-    api.getMe().then((me) => setRole(me.role)).catch(() => setRole(null));
+    api
+      .getMe()
+      .then((me) => {
+        setRole(me.role);
+        setMeId(me.id);
+      })
+      .catch(() => setRole(null));
     api.listSurveyors().then((r) => setSurveyors(r.items)).catch(() => {});
   }, [id]);
 
@@ -543,9 +577,11 @@ export default function JobDetail({ id }: { id: string }) {
   }
 
   const isTrade = job.jobType === "TRADE_WORK";
+  const isCpr35 = job.jobType === "CPR_35_REPORT";
+  const stageList = stagesFor(job.jobType, job.clientType);
   const documents = (job.documents ?? []) as JobDocument[];
   const hasReportDocument = documents.some((d) => d.type === "REPORT");
-  const panels = surveyStagePanels(job.stage);
+  const panels = surveyStagePanels(job.stage, isCpr35);
   const onSurveyorAssigned = !isTrade && canonicalSurveyStage(job.stage) === "ACCESS_CONFIRMED";
   const hasAccessContact = Boolean(
     job.agentName ||
@@ -579,7 +615,11 @@ export default function JobDetail({ id }: { id: string }) {
       setStageError("Tick data upload before moving to Quality Control");
       return;
     }
-    if (stage === "REPORT_DELIVERED" && !bypassQc && !isJobQcComplete(job)) {
+    if (isCpr35 && stage === "REPORT_DELIVERED") {
+      setStageError("Report Submitted is set when QC has approved the report and it is issued from the Report panel.");
+      return;
+    }
+    if (!isCpr35 && stage === "REPORT_DELIVERED" && !bypassQc && !isJobQcComplete(job)) {
       setStageError(QC_INCOMPLETE_MESSAGE);
       return;
     }
@@ -936,8 +976,9 @@ export default function JobDetail({ id }: { id: string }) {
               }}
             >
               <option value="">Jump stage</option>
-              {(isTrade ? TRADE_STAGES : SURVEY_STAGES)
+              {(isTrade ? TRADE_STAGES : stageList)
                 .filter((s) => (isTrade ? job.stage !== s : canonicalSurveyStage(job.stage) !== s))
+                .filter((s) => !(isCpr35 && s === "REPORT_DELIVERED"))
                 .map((s) => (
                   <option key={s} value={s}>
                     {formatJobStageLabel(s, job.jobType)}
@@ -1002,8 +1043,11 @@ export default function JobDetail({ id }: { id: string }) {
           </CrmPanel>
         )}
 
-        {/* Payment only while unpaid; surveyor sits with access below. */}
-        {(isTrade || (showMoney && job.paymentStatus !== "PAID")) && (
+        {isCpr35 && <Cpr35FlagsBar job={job} role={role} onChanged={reload} />}
+        {isCpr35 && <Cpr35ClassificationPanel job={job} role={role} onChanged={reload} />}
+
+        {/* Payment only while unpaid; surveyor sits with access below. B2B payment never gates delivery. */}
+        {(isTrade || (showMoney && job.paymentStatus !== "PAID" && !(isCpr35 && job.clientType === "B2B"))) && (
         <div
           className={`grid gap-6 ${isTrade ? "lg:grid-cols-3" : "lg:grid-cols-1"}`}
         >
@@ -1136,8 +1180,8 @@ export default function JobDetail({ id }: { id: string }) {
                   </div>
                   <div className="overflow-x-auto pb-5">
                     <ol className="flex min-w-max items-stretch gap-1.5">
-                      {SURVEY_STAGES.map((s, i) => {
-                        const currentIndex = surveyStageIndex(job.stage);
+                      {stageList.map((s, i) => {
+                        const currentIndex = surveyStageIndex(job.stage, stageList);
                         const isCurrent = canonicalSurveyStage(job.stage) === s;
                         const isDone = currentIndex > i;
                         const surveyorCanClick =
@@ -1180,10 +1224,10 @@ export default function JobDetail({ id }: { id: string }) {
                                 {String(i + 1).padStart(2, "0")}
                               </span>
                               <span className="mt-0.5 block whitespace-nowrap leading-snug">
-                                {formatJobStageLabel(s)}
+                                {formatJobStageLabel(s, job.jobType)}
                               </span>
                             </button>
-                            {i < SURVEY_STAGES.length - 1 && (
+                            {i < stageList.length - 1 && (
                               <span
                                 className={`hidden h-px w-3 shrink-0 self-center sm:block ${
                                   isDone || isCurrent ? "bg-brand-light" : "bg-line"
@@ -1243,9 +1287,11 @@ export default function JobDetail({ id }: { id: string }) {
                         <div>
                           <h3 className="text-sm font-medium text-ink">Surveyor</h3>
                           <p className="text-xs text-ink-muted">
-                            {onSurveyorAssigned
-                              ? "Who attends the inspection. No email until you notify them."
-                              : "Assign before requesting access — no email yet"}
+                            {isCpr35
+                              ? "Assigning emails the surveyor the CPR35 assignment notice."
+                              : onSurveyorAssigned
+                                ? "Who attends the inspection. No email until you notify them."
+                                : "Assign before requesting access — no email yet"}
                           </p>
                         </div>
                       </div>
@@ -1273,12 +1319,12 @@ export default function JobDetail({ id }: { id: string }) {
                           )}
                           {!job.assignedTo && pendingSurveyorId === null && (
                             <p className="text-xs text-amber-700">
-                              {onSurveyorAssigned
+                              {onSurveyorAssigned || isCpr35
                                 ? "Assign a surveyor for this visit."
                                 : "Assign a surveyor before requesting access."}
                             </p>
                           )}
-                          {job.assignedTo && !assigningSurveyor && (
+                          {job.assignedTo && !assigningSurveyor && !isCpr35 && (
                             <p className="text-xs text-ink-muted">
                               Booking details go out when you notify the surveyor.
                             </p>
@@ -1924,6 +1970,42 @@ export default function JobDetail({ id }: { id: string }) {
                 )}
               </div>
             </CrmPanel>
+          </>
+        )}
+
+        {isCpr35 && (
+          <>
+            <Cpr35TermsPanel job={job} role={role} onChanged={reload} />
+            <div className="grid gap-6 xl:grid-cols-2">
+              <Cpr35PartiesPanel job={job} role={role} onChanged={reload} />
+              <Cpr35InspectionPanel job={job} role={role} onChanged={reload} />
+            </div>
+            <Cpr35ChecklistPanel job={job} role={role} onChanged={reload} />
+            <CrmPanel title="Documents">
+              <JobDocumentsFields
+                docType={docType}
+                docFile={docFile}
+                docError={docError}
+                uploadingDoc={uploadingDoc}
+                documents={documents}
+                showUpload={!job.reportDeliveredAt || canManageAccess}
+                onTypeChange={setDocType}
+                onFileChange={(file) => {
+                  setDocError(null);
+                  setDocFile(file);
+                }}
+                onUpload={uploadDocument}
+                onDelete={(doc) => {
+                  setDeleteDocError(null);
+                  setPendingDeleteDoc(doc);
+                }}
+              />
+              <p className="mt-3 text-xs text-ink-muted">
+                Upload each report draft as a Report; every upload is a new version. Supporting documents use Other.
+              </p>
+            </CrmPanel>
+            <Cpr35ReportPanel job={job} role={role} currentUserId={meId} onChanged={reload} />
+            <Cpr35PostReportPanel job={job} role={role} onChanged={reload} />
           </>
         )}
 

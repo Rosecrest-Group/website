@@ -43,6 +43,7 @@ import { toast } from "sonner";
 import LeadInternalNotesPanel from "@/crm/components/LeadInternalNotesPanel";
 import LeadMessageThread from "@/crm/components/LeadMessageThread";
 import ActivityFeed from "@/crm/components/ActivityFeed";
+import Cpr35LeadPanel from "@/crm/components/cpr35/Cpr35LeadPanel";
 import LeadTags from "@/crm/components/LeadTags";
 import LeadWorkflowASend from "@/crm/components/LeadWorkflowASend";
 import SurveyTypeSelect from "@/crm/components/SurveyTypeSelect";
@@ -1072,6 +1073,8 @@ export default function LeadDetail({
             onSent={() => reload({ silent: true })}
           />
           )}
+
+          <Cpr35LeadPanel lead={lead} onChanged={() => reload({ silent: true })} />
 
           <LeadTags
             leadId={lead.id}

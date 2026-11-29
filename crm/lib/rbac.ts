@@ -177,6 +177,9 @@ function pathAllowed(role: UserRole, pathname: string): boolean {
   if (pathname.startsWith(`${CRM_BASE_PATH}/analytics`) || pathname.startsWith(`${CRM_BASE_PATH}/slas`)) {
     return hasExactRole(role, OPS_DASHBOARD_ROLES) || hasExactRole(role, SLA_DASHBOARD_ROLES);
   }
+  if (pathname.startsWith(`${CRM_BASE_PATH}/cpr35`)) {
+    return hasExactRole(role, FINANCE_DASHBOARD_ROLES) || role === "READ_ONLY";
+  }
   if (pathname.startsWith(`${CRM_BASE_PATH}/revenue`)) {
     return hasExactRole(role, FINANCE_DASHBOARD_ROLES);
   }

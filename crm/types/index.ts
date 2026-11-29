@@ -1,3 +1,5 @@
+import type { Cpr35JobFields } from "./cpr35";
+
 export type UserRole =
   | "SUPER_ADMIN"
   | "ADMIN"
@@ -601,6 +603,9 @@ export type CrmCompanyRow = {
   domain: string | null;
   lane: string;
   contactCount: number;
+  isClient?: boolean;
+  matterCount?: number;
+  tags?: import("./cpr35").SimpleTag[];
 };
 
 export type CrmCompanyDetail = CrmCompanyRow & {
@@ -615,6 +620,17 @@ export type CrmCompanyDetail = CrmCompanyRow & {
     roleTitle: string | null;
   }[];
   lists: { id: string; name: string; addedAt: string }[];
+  isClient: boolean;
+  clientSince: string | null;
+  billingContactName: string | null;
+  billingEmail: string | null;
+  accountNotes: string | null;
+  tags: import("./cpr35").SimpleTag[];
+  currentTerms: import("./cpr35").AccountTermsVersion | null;
+  termsHistory: import("./cpr35").AccountTermsVersion[];
+  termKeys: import("./cpr35").TermKey[];
+  canEditTerms: boolean;
+  matters: import("./cpr35").ClientAccountMatter[];
 };
 
 export interface LeadTag {
@@ -625,6 +641,10 @@ export interface LeadTag {
 
 export interface Lead {
   id: string;
+  /** CPR35 intake classification (CPR35 leads only). */
+  matterType?: import("./cpr35").MatterType | null;
+  matterTypeOther?: string | null;
+  scopeSummary?: string | null;
   source: LeadSource;
   sourceRef: string | null;
   stage: LeadStage;
@@ -981,7 +1001,7 @@ export interface IntakeDocument {
   createdAt: string;
 }
 
-export interface Job {
+export interface Job extends Cpr35JobFields {
   id: string;
   jobNumber: string;
   stage: string;
@@ -1041,6 +1061,9 @@ export interface SnaggingItem {
 export interface JobDocument {
   id: string;
   type: string;
+  version?: number | null;
+  supersedesId?: string | null;
+  receivedAfterInspection?: boolean;
   filename: string;
   storageUrl: string;
   mimeType: string;

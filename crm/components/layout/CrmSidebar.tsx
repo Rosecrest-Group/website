@@ -34,6 +34,7 @@ import {
   Users,
   X,
   type LucideIcon,
+  Scale,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -78,6 +79,7 @@ const NAV_ICONS: Record<string, LucideIcon> = {
   analytics: BarChart3,
   revenue: PoundSterling,
   slas: Clock,
+  cpr35: Scale,
   settings: Settings,
   "audit-log": ScrollText,
   documentation: BookOpen,
@@ -113,6 +115,7 @@ const HREF_ICON: Record<string, string> = {
   [`${CRM_BASE_PATH}/analytics`]: "analytics",
   [`${CRM_BASE_PATH}/revenue`]: "revenue",
   [`${CRM_BASE_PATH}/slas`]: "slas",
+  [`${CRM_BASE_PATH}/cpr35`]: "cpr35",
   [`${CRM_BASE_PATH}/settings/audit-log`]: "audit-log",
   [`${CRM_BASE_PATH}/settings/integrations`]: "settings",
   [`${CRM_BASE_PATH}/documentation`]: "documentation",

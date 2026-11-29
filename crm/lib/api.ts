@@ -117,7 +117,7 @@ type ApiResult<T> = { ok: true; data: T } | { ok: false; error: { code: string; 
 
 
 
-async function request<T>(
+export async function request<T>(
 
   path: string,
 
