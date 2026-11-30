@@ -9,6 +9,7 @@ import {
   LEAD_STAGE_LABELS,
   formatPropertyValueLabel,
   intakeMessageLabel,
+  leadSourceDisplay,
   surveyLevelLabel,
 } from "@/crm/lib/constants";
 import { cn } from "@/lib/utils";
@@ -208,7 +209,7 @@ export default function EmbeddedLeadProfile({
             </div>
           </div>
           <div className="flex shrink-0 items-center gap-2">
-            <span className="text-xs font-medium text-brand">{lead.source}</span>
+            <span className="text-xs font-medium text-brand">{leadSourceDisplay(lead.source)}</span>
             {customer?.phone ? (
               <PhoneButton
                 number={customer.phone}

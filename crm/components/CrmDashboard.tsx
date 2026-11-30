@@ -28,7 +28,7 @@ import { formatTaskDueAt, isTaskOverdue } from "@/crm/lib/taskForm";
 import { cn } from "@/lib/utils";
 
 import { useRouter } from "next/navigation";
-import { Users, CheckCircle, TrendingUp, Globe, MapPin, Tag, PoundSterling, UserMinus } from "lucide-react";
+import { Users, CheckCircle, TrendingUp, Globe, MapPin, MessageSquare, Tag, PoundSterling, UserMinus } from "lucide-react";
 
 /* ------------------------------------------------------------------ */
 /* helpers                                                            */
@@ -114,6 +114,7 @@ function formatTimeAgo(dateStr: string) {
 function SourceIcon({ source }: { source?: string }) {
   const k = (source ?? "").toLowerCase();
   const cls = "h-3.5 w-3.5";
+  if (k.includes("chat")) return <MessageSquare className={cls} aria-hidden />;
   if (k.includes("web")) return <Globe className={cls} aria-hidden />;
   if (k.includes("pin") || k.includes("local") || k.includes("map"))
     return <MapPin className={cls} aria-hidden />;

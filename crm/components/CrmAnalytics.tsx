@@ -32,6 +32,7 @@ import {
   Percent,
   MousePointerClick,
   Wallet,
+  MessageSquare,
 } from "lucide-react";
 import LoadingSpinner from "@/crm/components/ui/LoadingSpinner";
 import {
@@ -60,6 +61,7 @@ function lostReasonLabel(reason: string) {
 function SourceIcon({ source }: { source?: string }) {
   const key = (source ?? "").toLowerCase();
   const cls = "h-3.5 w-3.5";
+  if (key.includes("chat")) return <MessageSquare className={cls} aria-hidden />;
   if (key.includes("web")) return <Globe className={cls} aria-hidden />;
   if (key.includes("pin") || key.includes("local") || key.includes("really") || key.includes("map")) {
     return <MapPin className={cls} aria-hidden />;

@@ -13,6 +13,7 @@ import StatusPill from "@/crm/components/ui/StatusPill";
 import SelectField from "@/crm/components/ui/SelectField";
 import Table, { type Column } from "@/crm/components/ui/Table";
 import LoadingSpinner from "@/crm/components/ui/LoadingSpinner";
+import RokochatIntegrationPanel from "@/crm/components/RokochatIntegrationPanel";
 
 const PROVIDERS = [
   "PINLOCAL",
@@ -22,6 +23,7 @@ const PROVIDERS = [
   "WEBSITE",
   "WEBSITE_CONTACT_FORM",
   "PARTY_WALL_TOOL",
+  "ROKOCHAT",
   "STRIPE",
   "DIALPAD",
 ];
@@ -208,7 +210,7 @@ export default function IntegrationsAdmin() {
     <CrmPageContent>
       <CrmPageHeader
         title="Integrations"
-        subtitle="Dialpad calling, Zernio SMS, webhooks, and replay (admin)"
+        subtitle="Live chat, Dialpad calling, Zernio SMS, webhooks, and replay (admin)"
         actions={
           <>
             <SecondaryButton
@@ -240,6 +242,8 @@ export default function IntegrationsAdmin() {
           </>
         }
       />
+
+      <RokochatIntegrationPanel users={users} />
 
       <CrmPanel title="Dialpad (in-CRM calling)">
         <div className="space-y-4">
@@ -397,9 +401,10 @@ export default function IntegrationsAdmin() {
 
       <CrmPanel title="Registered lead sources">
         <p className="text-sm text-(--color-tc-30)">
-          PINLOCAL, Konnect You (CMM), ReallyMoving, Get a Surveyor, Website, Website contact form, Party Wall Tool, Direct
+          PINLOCAL, Konnect You (CMM), ReallyMoving, Get a Surveyor, Website, Website contact form, Party Wall Tool, Live chat, Direct
         </p>
         <p className="mt-2 text-xs text-(--color-tc-30)">POST /api/v1/intake/leads/:source</p>
+        <p className="mt-1 text-xs text-(--color-tc-30)">Live chat: POST /api/v1/webhooks/rokochat</p>
       </CrmPanel>
     </CrmPageContent>
   );

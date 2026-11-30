@@ -33,7 +33,10 @@ export type LeadSource =
   | "DIRECT_EMAIL"
   | "REFERRAL"
   | "OTHER"
-  | "DIRECT";
+  | "DIRECT"
+  | "THIRD_PARTY"
+  /** Rokochat live chat on the website. */
+  | "LIVE_CHAT";
 
 export type SurveyLevel = string;
 
@@ -977,6 +980,8 @@ export interface LeadDetail extends Lead {
   possibleDuplicateLeads?: PossibleDuplicateLead[];
   /** Partner free-text notes (e.g. Pinlocal survey requirements). */
   intakeMessage?: string | null;
+  /** Live chats recorded against this lead, newest first. */
+  chats?: LeadChat[];
   intakeDocuments?: IntakeDocument[];
   signals?: LeadSignal[];
   b2bProspect?: {
@@ -989,6 +994,65 @@ export interface LeadDetail extends Lead {
     valueExVat: number | null;
     endsOn: string | null;
   } | null;
+}
+
+export interface LeadChatMessage {
+  /** visitor, agent (a teammate) or ai (the Rokochat AI agent). */
+  role: string;
+  text: string;
+  at: string;
+}
+
+/** One Rokochat conversation as stored on the lead's `chat.transcript` activity. */
+export interface LeadChat {
+  activityId: string;
+  createdAt: string;
+  rokoLeadId: string | null;
+  conversationId: string | null;
+  summary: string | null;
+  answers: Record<string, string>;
+  contact: { name?: string | null; email?: string; phone?: string | null; company?: string | null };
+  messages: LeadChatMessage[];
+  transcriptUrl: string | null;
+  /** ai_agent, teammate, offline_form or widget_form. */
+  capturedBy: string | null;
+  teamOnline: boolean | null;
+  /** False when the chat arrived outside the site's business hours; null when none are set. */
+  withinBusinessHours: boolean | null;
+  marketingConsent: boolean;
+  firstEventAt: string | null;
+  lastEventAt: string | null;
+}
+
+export interface RokochatLeadHandling {
+  startStage: "NEW" | "FOLLOWING_UP" | "IN_CONVERSATION";
+  assignToUserId: string | null;
+  duplicateHandling: "attach" | "create_and_flag";
+  startWorkflow: boolean;
+}
+
+export interface RokochatIntegrationEvent {
+  id: string;
+  externalId: string;
+  eventType: string | null;
+  status: string;
+  receivedAt: string;
+  error: string | null;
+  retryCount: number;
+  test: boolean;
+  action: string | null;
+  leadId: string | null;
+  leadName: string | null;
+}
+
+export interface RokochatIntegrationStatus {
+  secretConfigured: boolean;
+  webhookUrl: string;
+  lastEventAt: string | null;
+  lastLeadEventAt: string | null;
+  lastTestAt: string | null;
+  settings: RokochatLeadHandling;
+  recentEvents: RokochatIntegrationEvent[];
 }
 
 export interface IntakeDocument {

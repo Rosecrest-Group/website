@@ -17,7 +17,8 @@ import {
   ChevronDown,
   type LucideIcon,
 } from "lucide-react";
-import type { Activity, Message, Task } from "@/crm/types";
+import type { Activity, LeadChatMessage, Message, Task } from "@/crm/types";
+import { chatRoleLabel, chatTimeRange, rokochatConversationUrl } from "@/crm/lib/liveChat";
 import { api } from "@/crm/lib/api";
 import { getCachedCurrentUser, prefetchCurrentUser } from "@/crm/lib/currentUserCache";
 import TaskDetailPanel from "@/crm/components/TaskDetailPanel";
@@ -119,6 +120,8 @@ type TimelineEvent = {
   icon?: LucideIcon;
   taskId?: string;
   taskClickable?: boolean;
+  /** Rokochat live chat stored on a `chat.transcript` activity. */
+  chat?: { messages: LeadChatMessage[]; conversationUrl: string | null };
 };
 
 /* ------------------------------------------------------------------ */
@@ -579,6 +582,32 @@ function activitiesToEvents(
       };
     }
 
+    if (primary.type === "chat.transcript") {
+      const meta = primary.metadata ?? {};
+      const messages = (Array.isArray(meta.messages) ? (meta.messages as LeadChatMessage[]) : []).filter(
+        (m) => m && typeof m.text === "string" && typeof m.role === "string"
+      );
+      const range = chatTimeRange({
+        messages,
+        firstEventAt: typeof meta.firstEventAt === "string" ? meta.firstEventAt : null,
+      });
+      const count = `${messages.length} message${messages.length === 1 ? "" : "s"}`;
+      return {
+        id: primary.id,
+        type: "lead" as const,
+        actor: "Chat transcript",
+        action: range ? `${range}, ${count}` : count,
+        icon: MessageSquare,
+        timestamp,
+        chat: {
+          messages,
+          conversationUrl: rokochatConversationUrl(
+            typeof meta.conversationId === "string" ? meta.conversationId : null
+          ),
+        },
+      };
+    }
+
     const { actor, action, preview } = parseActorAction(primary, currentUserId);
     const useGlobe = primary.type === "lead.created" && !authorName;
     const taskId = getTaskIdFromActivity(primary);
@@ -612,6 +641,59 @@ function activitiesToEvents(
       taskClickable,
     };
   });
+}
+
+const CHAT_EXCERPT_LENGTH = 5;
+
+function ChatTranscript({ chat }: { chat: NonNullable<TimelineEvent["chat"]> }) {
+  const [showAll, setShowAll] = useState(false);
+  const total = chat.messages.length;
+  const shown = showAll ? chat.messages : chat.messages.slice(0, CHAT_EXCERPT_LENGTH);
+
+  return (
+    <div className="mt-2 space-y-2 text-xs text-neutral-600 dark:text-neutral-300">
+      {total > 0 ? (
+        <ul className="space-y-1.5 rounded-md bg-neutral-50 px-3 py-2 text-[13px] leading-relaxed dark:bg-neutral-900">
+          {shown.map((message, index) => (
+            <li key={`${message.at}-${index}`} className="whitespace-pre-wrap break-words">
+              <span className="font-semibold text-neutral-800 dark:text-neutral-100">
+                {chatRoleLabel(message.role)}:
+              </span>{" "}
+              {message.text}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="text-[13px] text-neutral-500">Rokochat sent no messages with this chat.</p>
+      )}
+      <div className="flex flex-wrap gap-3">
+        {total > CHAT_EXCERPT_LENGTH ? (
+          <button
+            type="button"
+            aria-expanded={showAll}
+            className="font-medium text-(--color-primary) hover:underline"
+            onClick={(e) => {
+              e.stopPropagation();
+              setShowAll((open) => !open);
+            }}
+          >
+            {showAll ? "Show fewer messages" : `Show all ${total} messages`}
+          </button>
+        ) : null}
+        {chat.conversationUrl ? (
+          <a
+            href={chat.conversationUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-(--color-primary) hover:underline"
+            onClick={(e) => e.stopPropagation()}
+          >
+            Open in Rokochat
+          </a>
+        ) : null}
+      </div>
+    </div>
+  );
 }
 
 const COLLAPSE_TRANSITION = { type: "spring", stiffness: 420, damping: 36, mass: 0.85 } as const;
@@ -802,6 +884,8 @@ function Event({
               </ul>
             </NoteCollapse>
           )}
+
+          {event.chat ? <ChatTranscript chat={event.chat} /> : null}
 
           {event.type === "call" && (event.callRecordingUrl || event.callTranscript) && (
             <div className="mt-2 space-y-2 text-xs text-neutral-600 dark:text-neutral-300">

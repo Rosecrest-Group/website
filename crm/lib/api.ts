@@ -62,6 +62,8 @@ import type {
   AuditLogEntry,
 
   DialpadIntegrationStatus,
+  RokochatIntegrationStatus,
+  RokochatLeadHandling,
   DialpadConfig,
   DialpadCallInitiateResult,
   DialpadCallsResult,
@@ -448,6 +450,14 @@ export const api = {
     request<{ archived: number }>("/admin/webhook-events/archive-run", { method: "POST" }),
 
   getDialpadIntegrationStatus: () => request<DialpadIntegrationStatus>("/admin/integrations/dialpad"),
+
+  getRokochatIntegration: () => request<RokochatIntegrationStatus>("/admin/integrations/rokochat"),
+
+  updateRokochatLeadHandling: (payload: Partial<RokochatLeadHandling>) =>
+    request<RokochatLeadHandling>("/admin/integrations/rokochat/settings", {
+      method: "PUT",
+      body: JSON.stringify(payload),
+    }),
 
   getDialpadConfig: () => request<DialpadConfig>("/dialpad/config"),
 

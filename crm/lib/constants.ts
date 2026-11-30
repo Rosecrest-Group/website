@@ -184,6 +184,7 @@ export const LEAD_SOURCES: { value: string; label: string }[] = [
   { value: "WEBSITE", label: "Website (homebuyer booking)" },
   { value: "WEBSITE_CONTACT_FORM", label: "Website contact form" },
   { value: "PARTY_WALL_TOOL", label: "Party Wall Tool" },
+  { value: "LIVE_CHAT", label: "Live chat" },
   { value: "DIRECT", label: "Direct" },
   { value: "DIRECT_PHONE", label: "Direct (phone)" },
   { value: "DIRECT_EMAIL", label: "Direct (email)" },
@@ -196,7 +197,21 @@ export function intakeMessageLabel(source: string): string {
   if (source === "PINLOCAL") return "Survey requirements";
   if (source === "PARTY_WALL_TOOL") return "Party Wall intake";
   if (source === "WEBSITE_CONTACT_FORM") return "Message";
+  if (source === "LIVE_CHAT") return "Chat enquiry";
   return "Comments";
+}
+
+/**
+ * Source text for list cells and headers, which print the stored code. Codes that do not
+ * read as a name on their own are shown by their label instead.
+ */
+const LEAD_SOURCE_DISPLAY: Record<string, string> = {
+  LIVE_CHAT: "Live chat",
+};
+
+export function leadSourceDisplay(source: string | null | undefined): string {
+  if (!source) return "—";
+  return LEAD_SOURCE_DISPLAY[source] ?? source;
 }
 
 export const INTAKE_DOCUMENT_TYPE_LABELS: Record<string, string> = {
