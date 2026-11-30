@@ -1,4 +1,4 @@
-import type { LeadChat } from "@/crm/types";
+import type { LeadChat, Message } from "@/crm/types";
 
 /** What the API stores when the chat did not give an address or postcode. */
 export const TO_CONFIRM = "To confirm";
@@ -22,6 +22,31 @@ export function isMissingPhone(phone: string | null | undefined): boolean {
 
 export function rokochatConversationUrl(conversationId: string | null | undefined): string | null {
   return conversationId ? `${ROKOCHAT_APP_URL}/conversations/${encodeURIComponent(conversationId)}` : null;
+}
+
+/** Message channel for live chat lines the API copies into the lead's message thread. */
+export const LIVE_CHAT_CHANNEL = "LIVE_CHAT";
+
+/** Chat lines are a record of what was said in Rokochat. They are never sent or replied to from the CRM. */
+export function isLiveChatMessage(message: Pick<Message, "channel">): boolean {
+  return message.channel === LIVE_CHAT_CHANNEL;
+}
+
+export type LiveChatSpeaker = "Visitor" | "AI agent" | "Team";
+
+/** Who said a chat line. The API marks AI replies in `fromAddress`; other outbound lines are teammates. */
+export function liveChatSpeaker(message: Pick<Message, "direction" | "fromAddress">): LiveChatSpeaker {
+  if (message.direction !== "OUTBOUND") return "Visitor";
+  return /^ai\b/i.test((message.fromAddress ?? "").trim()) ? "AI agent" : "Team";
+}
+
+export const EMAIL_NOT_CONFIRMED_LABEL = "Matched by browser, not confirmed";
+export const EMAIL_NOT_CONFIRMED_HELP =
+  "Nobody typed this email in this chat. It was carried over from an earlier chat in the same browser, so check it is the same person before relying on it.";
+
+/** True when the chat's email was reused from an earlier chat in the same browser. */
+export function isEmailCarriedOver(emailSource: unknown): boolean {
+  return emailSource === "earlier_chat";
 }
 
 export function chatRoleLabel(role: string): string {

@@ -18,7 +18,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { Activity, LeadChatMessage, Message, Task } from "@/crm/types";
-import { chatRoleLabel, chatTimeRange, rokochatConversationUrl } from "@/crm/lib/liveChat";
+import { chatRoleLabel, chatTimeRange, isEmailCarriedOver, rokochatConversationUrl } from "@/crm/lib/liveChat";
+import ChatEmailNotConfirmed from "@/crm/components/ChatEmailNotConfirmed";
 import { api } from "@/crm/lib/api";
 import { getCachedCurrentUser, prefetchCurrentUser } from "@/crm/lib/currentUserCache";
 import TaskDetailPanel from "@/crm/components/TaskDetailPanel";
@@ -121,7 +122,12 @@ type TimelineEvent = {
   taskId?: string;
   taskClickable?: boolean;
   /** Rokochat live chat stored on a `chat.transcript` activity. */
-  chat?: { messages: LeadChatMessage[]; conversationUrl: string | null };
+  chat?: {
+    messages: LeadChatMessage[];
+    conversationUrl: string | null;
+    /** The email was carried over from an earlier chat in the same browser. */
+    emailNotConfirmed: boolean;
+  };
 };
 
 /* ------------------------------------------------------------------ */
@@ -604,6 +610,7 @@ function activitiesToEvents(
           conversationUrl: rokochatConversationUrl(
             typeof meta.conversationId === "string" ? meta.conversationId : null
           ),
+          emailNotConfirmed: isEmailCarriedOver(meta.emailSource),
         },
       };
     }
@@ -652,6 +659,7 @@ function ChatTranscript({ chat }: { chat: NonNullable<TimelineEvent["chat"]> }) 
 
   return (
     <div className="mt-2 space-y-2 text-xs text-neutral-600 dark:text-neutral-300">
+      {chat.emailNotConfirmed ? <ChatEmailNotConfirmed /> : null}
       {total > 0 ? (
         <ul className="space-y-1.5 rounded-md bg-neutral-50 px-3 py-2 text-[13px] leading-relaxed dark:bg-neutral-900">
           {shown.map((message, index) => (

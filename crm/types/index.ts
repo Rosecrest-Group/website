@@ -997,6 +997,8 @@ export interface LeadDetail extends Lead {
 }
 
 export interface LeadChatMessage {
+  /** Rokochat's id for the message, when it sent one. */
+  id?: string;
   /** visitor, agent (a teammate) or ai (the Rokochat AI agent). */
   role: string;
   text: string;
@@ -1020,6 +1022,11 @@ export interface LeadChat {
   /** False when the chat arrived outside the site's business hours; null when none are set. */
   withinBusinessHours: boolean | null;
   marketingConsent: boolean;
+  /**
+   * this_chat when the visitor typed the email in this chat; earlier_chat when it was carried
+   * over from an earlier chat in the same browser, which does not prove it is the same person.
+   */
+  emailSource?: "this_chat" | "earlier_chat" | null;
   firstEventAt: string | null;
   lastEventAt: string | null;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail, MessageSquare, Phone } from "lucide-react";
+import { Mail, MessageSquare, MessagesSquare, Phone } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const CHANNEL_CONFIG = {
@@ -18,6 +18,11 @@ const CHANNEL_CONFIG = {
     label: "WhatsApp",
     icon: Phone,
     className: "border-emerald-200/80 bg-emerald-50 text-emerald-800",
+  },
+  LIVE_CHAT: {
+    label: "Live chat",
+    icon: MessagesSquare,
+    className: "border-teal-200/80 bg-teal-50 text-teal-800",
   },
 } as const;
 

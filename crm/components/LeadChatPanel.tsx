@@ -2,10 +2,12 @@
 
 import type { LeadChat } from "@/crm/types";
 import CrmPanel from "@/crm/components/ui/CrmPanel";
+import ChatEmailNotConfirmed from "@/crm/components/ChatEmailNotConfirmed";
 import {
   chatAnswerLabel,
   chatAnsweredBy,
   chatSummaryCredit,
+  isEmailCarriedOver,
   rokochatConversationUrl,
 } from "@/crm/lib/liveChat";
 
@@ -19,6 +21,7 @@ export default function LeadChatPanel({ chat, fallbackMessage }: { chat: LeadCha
   return (
     <CrmPanel title="Chat enquiry">
       <div className="space-y-3 text-sm">
+        {isEmailCarriedOver(chat.emailSource) ? <ChatEmailNotConfirmed /> : null}
         {summary ? (
           <div>
             <p className="whitespace-pre-wrap text-ink">{summary}</p>
