@@ -266,6 +266,9 @@ export const WORKFLOW_TRIGGERS: { value: string; label: string }[] = [
   { value: "job.sla_breach", label: "SLA breach" },
   { value: "job.report_delivered", label: "Report delivered" },
   { value: "job.completed", label: "Job completed" },
+  { value: "cpr35.instruction_accepted", label: "CPR35 instruction accepted (B2B)" },
+  { value: "cpr35.access_requested", label: "CPR35 access request sent" },
+  { value: "cpr35.inspection_confirmed", label: "CPR35 inspection confirmed" },
 ];
 
 export const TASK_STATUS_LABELS: Record<string, string> = {

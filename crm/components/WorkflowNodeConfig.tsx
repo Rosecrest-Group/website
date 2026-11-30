@@ -18,6 +18,20 @@ const EMAIL_ATTACHMENT_DOCUMENT_TYPES = [
   { value: "COSTING", label: "Costing" },
 ] as const;
 
+/** Who a send step goes to (stored in `recipientPath`; empty means the client). */
+const SEND_TO_PRESETS = {
+  sendEmail: [
+    { value: "", label: "Client" },
+    { value: "job.surveyorEmail", label: "Assigned surveyor" },
+    { value: "job.agentEmail", label: "Estate agent" },
+    { value: "@access_contacts", label: "Access contacts (CPR35 parties)" },
+  ],
+  sendSms: [
+    { value: "", label: "Client" },
+    { value: "@access_contacts", label: "Access contacts (CPR35 parties)" },
+  ],
+} as const;
+
 /** Preset CC targets for sendEmail nodes (stored as merge/context path in `ccPath`). */
 const EMAIL_CC_PRESETS = [
   { value: "", label: "None" },
@@ -365,6 +379,39 @@ export default function WorkflowNodeConfig({
                   update({ templateId: template.id, templateName: template.name });
                 }}
               />
+            )}
+            {(nodeType === "sendEmail" || nodeType === "sendSms") && (
+              <div className="wf-field">
+                <div className="wf-field-label">Send to</div>
+                <select
+                  className="wf-select"
+                  value={String(data.recipientPath ?? "")}
+                  onChange={(e) => {
+                    const recipientPath = e.target.value.trim();
+                    if (recipientPath) {
+                      update({ recipientPath });
+                    } else {
+                      const { recipientPath: _removed, ...rest } = data;
+                      onChange(node.id, rest);
+                    }
+                  }}
+                >
+                  {SEND_TO_PRESETS[nodeType].map((preset) => (
+                    <option key={preset.value || "client"} value={preset.value}>
+                      {preset.label}
+                    </option>
+                  ))}
+                  {(() => {
+                    const current = String(data.recipientPath ?? "").trim();
+                    const known = SEND_TO_PRESETS[nodeType].some((p) => p.value === current);
+                    if (!current || known) return null;
+                    return <option value={current}>Custom: {current}</option>;
+                  })()}
+                </select>
+                <div className="wf-field-help">
+                  Access contacts sends one message to each party marked as providing access, addressed by name.
+                </div>
+              </div>
             )}
             {nodeType === "sendEmail" && (
               <>
