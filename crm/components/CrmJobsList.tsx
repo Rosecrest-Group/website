@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type SyntheticEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { CheckCircle, ChevronDown } from "lucide-react";
+import { CheckCircle, ChevronDown, XCircle } from "lucide-react";
 import { toast } from "sonner";
 import { api } from "@/crm/lib/api";
 import { getCachedCurrentUser } from "@/crm/lib/currentUserCache";
@@ -23,7 +23,9 @@ import LoadingSpinner from "@/crm/components/ui/LoadingSpinner";
 
 type SurveyorOption = { id: string; fullName: string };
 
-type JobsListCache = { items: Job[]; completedItems?: Job[] };
+type JobsListCache = { items: Job[]; completedItems?: Job[]; cancelledItems?: Job[] };
+
+type CancelChoice = "job" | "money";
 
 function stopRowClick(event: SyntheticEvent) {
   event.stopPropagation();
@@ -102,6 +104,7 @@ export default function CrmJobsList({
     !stage && !filtered ? (initialData ?? getListPageCache<JobsListCache>("jobs:default")) : null;
   const [jobs, setJobs] = useState<Job[]>(() => seed?.items ?? []);
   const [completedJobs, setCompletedJobs] = useState<Job[]>(() => seed?.completedItems ?? []);
+  const [cancelledJobs, setCancelledJobs] = useState<Job[]>(() => seed?.cancelledItems ?? []);
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(() => !seed);
   const [completedOpen, setCompletedOpen] = useState(() =>
@@ -119,6 +122,11 @@ export default function CrmJobsList({
   const [assignError, setAssignError] = useState<string | null>(null);
   const [pendingComplete, setPendingComplete] = useState<Job | null>(null);
   const [completeError, setCompleteError] = useState<string | null>(null);
+  const [cancelledOpen, setCancelledOpen] = useState(false);
+  const [pendingCancel, setPendingCancel] = useState<Job | null>(null);
+  const [cancelChoice, setCancelChoice] = useState<CancelChoice | null>(null);
+  const [cancelReason, setCancelReason] = useState("");
+  const [cancelError, setCancelError] = useState<string | null>(null);
 
   useEffect(() => {
     api
@@ -133,7 +141,7 @@ export default function CrmJobsList({
       .listSurveyors()
       .then((res) => setSurveyors(res.items))
       .catch(() => setSurveyors([]));
-    if (seed && !stage && !filtered && seed.completedItems) return;
+    if (seed && !stage && !filtered && seed.completedItems && seed.cancelledItems) return;
     setLoading(true);
     const params: Record<string, string> = { limit: "50", page: "1" };
     if (stage) params.stage = stage;
@@ -141,14 +149,18 @@ export default function CrmJobsList({
     Promise.all([
       api.listJobs({ ...params, section: "active" }),
       api.listJobs({ ...params, section: "completed" }),
+      // Older APIs reject this section; an empty Cancelled list beats a failed page.
+      api.listJobs({ ...params, section: "cancelled" }).catch(() => ({ items: [] as Job[] })),
     ])
-      .then(([activeRes, completedRes]) => {
+      .then(([activeRes, completedRes, cancelledRes]) => {
         setJobs(activeRes.items);
         setCompletedJobs(completedRes.items);
+        setCancelledJobs(cancelledRes.items);
         if (!stage && !filtered) {
           setListPageCache("jobs:default", {
             items: activeRes.items,
             completedItems: completedRes.items,
+            cancelledItems: cancelledRes.items,
           });
         }
       })
@@ -177,17 +189,28 @@ export default function CrmJobsList({
   const filteredCompleted = q
     ? completedJobs.filter((job) => matchesSearch(job, q))
     : completedJobs;
+  const filteredCancelled = q
+    ? cancelledJobs.filter((job) => matchesSearch(job, q))
+    : cancelledJobs;
 
   const showMoney = role ? canViewJobMoney(role) : false;
   const canAssign = role ? canMutateLeads(role) : false;
 
   useEffect(() => {
     if (stage || loading || filtered) return;
-    setListPageCache("jobs:default", { items: jobs, completedItems: completedJobs });
-  }, [jobs, completedJobs, stage, loading]);
+    setListPageCache("jobs:default", {
+      items: jobs,
+      completedItems: completedJobs,
+      cancelledItems: cancelledJobs,
+    });
+  }, [jobs, completedJobs, cancelledJobs, stage, loading]);
 
   function findJob(jobId: string) {
-    return jobs.find((j) => j.id === jobId) ?? completedJobs.find((j) => j.id === jobId);
+    return (
+      jobs.find((j) => j.id === jobId) ??
+      completedJobs.find((j) => j.id === jobId) ??
+      cancelledJobs.find((j) => j.id === jobId)
+    );
   }
 
   function replaceJob(jobId: string, next: Job | ((current: Job) => Job)) {
@@ -198,6 +221,7 @@ export default function CrmJobsList({
       });
     setJobs((list) => apply(list));
     setCompletedJobs((list) => apply(list));
+    setCancelledJobs((list) => apply(list));
   }
 
   function surveyorName(surveyorId: string) {
@@ -286,6 +310,57 @@ export default function CrmJobsList({
     }
   }
 
+  function requestCancelJob(job: Job) {
+    if (job.stage === "CANCELLED" || savingJobId === job.id) return;
+    setCancelChoice(null);
+    setCancelReason("");
+    setCancelError(null);
+    setPendingCancel(job);
+  }
+
+  function closeCancelModal() {
+    if (savingJobId) return;
+    setPendingCancel(null);
+    setCancelChoice(null);
+    setCancelReason("");
+    setCancelError(null);
+  }
+
+  async function confirmCancelJob() {
+    if (!pendingCancel || savingJobId) return;
+    if (!cancelChoice) {
+      setCancelError("Choose what happens to the money first.");
+      return;
+    }
+    const job = pendingCancel;
+    const voidPayment = cancelChoice === "money";
+    setSavingJobId(job.id);
+    setCancelError(null);
+    try {
+      const updated = await api.cancelJob(job.id, {
+        voidPayment,
+        reason: cancelReason.trim() || undefined,
+      });
+      setJobs((list) => list.filter((j) => j.id !== job.id));
+      setCompletedJobs((list) => list.filter((j) => j.id !== job.id));
+      setCancelledJobs((list) => [{ ...job, ...updated }, ...list.filter((j) => j.id !== job.id)]);
+      toast.success(
+        voidPayment
+          ? `Cancelled ${job.jobNumber} and removed its money from income`
+          : `Cancelled ${job.jobNumber}`,
+      );
+      setPendingCancel(null);
+      setCancelChoice(null);
+      setCancelReason("");
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : "Could not cancel job";
+      setCancelError(msg);
+      toast.error(msg);
+    } finally {
+      setSavingJobId(null);
+    }
+  }
+
   function jobColumns(opts: { showMoveAction: boolean }): Column<Job & Record<string, unknown>>[] {
     return [
       {
@@ -362,11 +437,19 @@ export default function CrmJobsList({
               header: "Amount",
               align: "right" as const,
               width: "6.5rem",
-              render: (value: unknown) => (
-                <span className="text-sm font-medium text-ink tabular-nums">
-                  £{value as number}
-                </span>
-              ),
+              render: (value: unknown, row: Job & Record<string, unknown>) =>
+                row.stage === "CANCELLED" && row.paymentStatus === "REFUNDED" ? (
+                  <span
+                    title="Removed from income"
+                    className="text-sm text-ink-subtle tabular-nums line-through"
+                  >
+                    £{value as number}
+                  </span>
+                ) : (
+                  <span className="text-sm font-medium text-ink tabular-nums">
+                    £{value as number}
+                  </span>
+                ),
             } satisfies Column<Job & Record<string, unknown>>,
           ]
         : []),
@@ -387,9 +470,16 @@ export default function CrmJobsList({
                         label: "Move to completed",
                         icon: <CheckCircle className="h-4 w-4" />,
                       },
+                      {
+                        id: "cancel-job",
+                        label: "Cancel job",
+                        icon: <XCircle className="h-4 w-4" />,
+                        variant: "danger" as const,
+                      },
                     ]}
                     onActionClick={(actionId) => {
                       if (actionId === "move-completed") requestMoveToCompleted(row);
+                      if (actionId === "cancel-job") requestCancelJob(row);
                     }}
                   />
                 </div>
@@ -535,6 +625,40 @@ export default function CrmJobsList({
               ) : null}
             </section>
           )}
+
+          {filteredCancelled.length > 0 && (
+            <section className="overflow-hidden rounded-xl border border-line bg-surface">
+              <button
+                type="button"
+                className="flex w-full items-center gap-2 px-3 py-3 text-left sm:px-5 sm:py-4"
+                onClick={() => setCancelledOpen((open) => !open)}
+                aria-expanded={cancelledOpen}
+              >
+                <ChevronDown
+                  className={cn(
+                    "size-4 shrink-0 text-ink-subtle transition-transform",
+                    !cancelledOpen && "-rotate-90",
+                  )}
+                  strokeWidth={1.75}
+                  aria-hidden
+                />
+                <span className="text-base font-medium text-ink">Cancelled</span>
+                <span className="text-sm text-ink-subtle">{filteredCancelled.length}</span>
+              </button>
+              {cancelledOpen ? (
+                <Table
+                  className="rounded-none border-0 border-t border-line"
+                  fixedLayout
+                  columns={jobColumns({ showMoveAction: false })}
+                  data={filteredCancelled as (Job & Record<string, unknown>)[]}
+                  getRowKey={(r) => r.id}
+                  onRowClick={(row) => router.push(`/crm/jobs/${row.id}`)}
+                  emptyMessage="No cancelled jobs"
+                  totalCount={filteredCancelled.length}
+                />
+              ) : null}
+            </section>
+          )}
         </>
       )}
 
@@ -577,6 +701,79 @@ export default function CrmJobsList({
           setCompleteError(null);
         }}
       />
+      <ConfirmModal
+        isOpen={pendingCancel !== null}
+        title={`Cancel ${pendingCancel?.jobNumber ?? "this job"}?`}
+        description="The job moves to Cancelled. No email is sent."
+        confirmLabel={cancelChoice === "money" ? "Cancel and remove income" : "Cancel job"}
+        cancelLabel="Keep job"
+        danger
+        loading={savingJobId === pendingCancel?.id}
+        error={cancelError ?? undefined}
+        onConfirm={() => void confirmCancelJob()}
+        onCancel={closeCancelModal}
+      >
+        <fieldset className="space-y-2" disabled={savingJobId === pendingCancel?.id}>
+          <legend className="sr-only">What happens to the money</legend>
+          {(
+            [
+              {
+                value: "job",
+                title: "Cancel the job only",
+                body: `The £${pendingCancel?.agreedAmount ?? ""} still counts as income.`,
+              },
+              {
+                value: "money",
+                title: "Cancel and remove from income",
+                body: `For when the client was refunded. The £${pendingCancel?.agreedAmount ?? ""} comes out of revenue.`,
+              },
+            ] as const
+          ).map((option) => (
+            <label
+              key={option.value}
+              className={cn(
+                "flex cursor-pointer gap-3 rounded-lg border px-3 py-2.5 transition-colors",
+                cancelChoice === option.value
+                  ? "border-orange-400 bg-orange-50/60"
+                  : "border-line hover:bg-(--color-nc-10)",
+              )}
+            >
+              <input
+                type="radio"
+                name="cancel-choice"
+                value={option.value}
+                checked={cancelChoice === option.value}
+                onChange={() => {
+                  setCancelChoice(option.value);
+                  setCancelError(null);
+                }}
+                className="mt-1 accent-orange-600"
+              />
+              <span>
+                <span className="block text-sm font-medium text-ink">{option.title}</span>
+                <span className="block text-sm text-ink-muted">{option.body}</span>
+              </span>
+            </label>
+          ))}
+          {cancelChoice === "money" && (
+            <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">
+              If the client paid through Stripe, no refund is sent from here. Refund it in Stripe by
+              hand.
+            </p>
+          )}
+          <label className="block pt-1">
+            <span className="mb-1 block text-sm text-ink-muted">Reason (optional)</span>
+            <textarea
+              rows={2}
+              maxLength={1000}
+              value={cancelReason}
+              onChange={(e) => setCancelReason(e.target.value)}
+              placeholder="Client pulled out of the purchase"
+              className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink outline-none focus:border-(--color-brand)"
+            />
+          </label>
+        </fieldset>
+      </ConfirmModal>
     </CrmPageContent>
   );
 }

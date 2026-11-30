@@ -1047,7 +1047,7 @@ export default function JobDetail({ id }: { id: string }) {
         {isCpr35 && <Cpr35ClassificationPanel job={job} role={role} onChanged={reload} />}
 
         {/* Payment only while unpaid; surveyor sits with access below. B2B payment never gates delivery. */}
-        {(isTrade || (showMoney && job.paymentStatus !== "PAID" && !(isCpr35 && job.clientType === "B2B"))) && (
+        {job.stage !== "CANCELLED" && (isTrade || (showMoney && job.paymentStatus !== "PAID" && !(isCpr35 && job.clientType === "B2B"))) && (
         <div
           className={`grid gap-6 ${isTrade ? "lg:grid-cols-3" : "lg:grid-cols-1"}`}
         >

@@ -391,6 +391,25 @@ function parseActorAction(
     return { actor: "Stage", action: stage ? `moved to ${stage}` : "updated" };
   }
 
+  if (activity.type === "job.cancelled") {
+    const removed = activity.metadata?.option === "CANCEL_AND_REMOVE_FROM_INCOME";
+    const reason = typeof activity.metadata?.reason === "string" ? activity.metadata.reason : "";
+    const payments = activity.metadata?.removedPayments;
+    const stripe =
+      removed && Array.isArray(payments) && payments.some((p: { stripe?: boolean }) => p?.stripe);
+    const notes = [
+      reason ? `Reason: ${reason}` : "",
+      stripe ? "Paid through Stripe. No refund was sent, refund it by hand in Stripe." : "",
+    ].filter(Boolean);
+    return {
+      actor: displayActor(activity.author, currentUserId),
+      action: removed
+        ? "cancelled the job and removed its money from income"
+        : "cancelled the job. Its money still counts as income",
+      preview: notes.length ? notes.join(" · ") : undefined,
+    };
+  }
+
   if (activity.type === "payment.received") {
     return { actor: "Payment", action: "received" };
   }

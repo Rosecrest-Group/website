@@ -1059,6 +1059,10 @@ export const api = {
   updateJob: (id: string, payload: Record<string, unknown>) =>
     request<Job>(`/jobs/${id}`, { method: "PATCH", body: JSON.stringify(payload) }),
 
+  /** Cancel a job; voidPayment also takes its money out of income. Never refunds in Stripe. */
+  cancelJob: (id: string, payload: { voidPayment: boolean; reason?: string }) =>
+    request<Job>(`/jobs/${id}/cancel`, { method: "POST", body: JSON.stringify(payload) }),
+
   updateJobStage: (id: string, stage: string, opts?: { skipTrigger?: boolean }) =>
     request<Job>(`/jobs/${id}/stage`, {
       method: "POST",
