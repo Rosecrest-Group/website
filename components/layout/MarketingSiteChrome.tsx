@@ -2,6 +2,7 @@ import Navbar from "@/components/common/Navbar";
 import EnquiryModal from "@/components/common/EnquiryModal";
 import GoogleTagManagerRoot from "@/components/analytics/GoogleTagManagerRoot";
 import AttributionTracker from "@/components/analytics/AttributionTracker";
+import Rokochat from "@/components/analytics/Rokochat";
 
 export default function MarketingSiteChrome({
   children,
@@ -12,6 +13,7 @@ export default function MarketingSiteChrome({
     <>
       <GoogleTagManagerRoot />
       <AttributionTracker />
+      <Rokochat />
       <noscript>
         <iframe
           src="https://www.googletagmanager.com/ns.html?id=GTM-KWX4BX6S"
