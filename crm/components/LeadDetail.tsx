@@ -1064,6 +1064,7 @@ export default function LeadDetail({
           {lead.source === "B2B_PROSPECTING" ? null : (
           <LeadWorkflowASend
             leadId={lead.id}
+            jobType={lead.jobType}
             jobId={lead.job?.id ?? lead.convertedToJobId}
             quotedAmount={lead.quotedAmount}
             customerEmail={customer?.email}

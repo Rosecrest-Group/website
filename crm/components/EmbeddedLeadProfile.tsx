@@ -385,6 +385,7 @@ export default function EmbeddedLeadProfile({
 
           <LeadWorkflowASend
             leadId={lead.id}
+            jobType={lead.jobType}
             jobId={lead.job?.id ?? lead.convertedToJobId}
             quotedAmount={lead.quotedAmount}
             customerEmail={customer?.email}
