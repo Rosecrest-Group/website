@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { Check, Copy } from "lucide-react";
 import { toast } from "sonner";
@@ -12,12 +12,15 @@ import type {
   RokochatIntegrationStatus,
   RokochatLeadHandling,
 } from "@/crm/types";
+import ConfirmModal from "@/crm/components/ui/ConfirmModal";
 import CrmPanel from "@/crm/components/ui/CrmPanel";
 import LoadingSpinner from "@/crm/components/ui/LoadingSpinner";
+import PrimaryButton from "@/crm/components/ui/PrimaryButton";
 import SecondaryButton from "@/crm/components/ui/SecondaryButton";
 import SelectField from "@/crm/components/ui/SelectField";
 import StatusPill from "@/crm/components/ui/StatusPill";
 import Table, { type Column } from "@/crm/components/ui/Table";
+import TextField from "@/crm/components/ui/TextField";
 
 const START_STAGES: RokochatLeadHandling["startStage"][] = ["NEW", "FOLLOWING_UP", "IN_CONVERSATION"];
 
@@ -75,6 +78,11 @@ export default function RokochatIntegrationPanel({ users }: { users: AdminUserSu
   const [saving, setSaving] = useState(false);
   const [copied, setCopied] = useState(false);
   const [replayingId, setReplayingId] = useState<string | null>(null);
+  const [secretInput, setSecretInput] = useState("");
+  const [secretError, setSecretError] = useState("");
+  const [savingSecret, setSavingSecret] = useState(false);
+  const [replacingSecret, setReplacingSecret] = useState(false);
+  const [confirmRemove, setConfirmRemove] = useState(false);
 
   const load = useCallback(() => {
     return api
@@ -105,6 +113,42 @@ export default function RokochatIntegrationPanel({ users }: { users: AdminUserSu
       toast.error(e instanceof Error ? e.message : "Could not save live chat settings");
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function saveSecret(e: FormEvent) {
+    e.preventDefault();
+    const value = secretInput.trim();
+    if (!value.startsWith("rk_whsec_")) {
+      setSecretError("A Rokochat signing secret starts with rk_whsec_. Copy it again from Rokochat.");
+      return;
+    }
+    setSavingSecret(true);
+    setSecretError("");
+    try {
+      const secret = await api.saveRokochatSecret(value);
+      setStatus((current) => (current ? { ...current, secret, secretConfigured: secret.configured } : current));
+      setSecretInput("");
+      setReplacingSecret(false);
+      toast.success("Signing secret saved");
+    } catch (err) {
+      setSecretError(err instanceof Error ? err.message : "Could not save the signing secret");
+    } finally {
+      setSavingSecret(false);
+    }
+  }
+
+  async function removeSecret() {
+    setSavingSecret(true);
+    try {
+      const secret = await api.removeRokochatSecret();
+      setStatus((current) => (current ? { ...current, secret, secretConfigured: secret.configured } : current));
+      setConfirmRemove(false);
+      toast.success("Signing secret removed");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not remove the signing secret");
+    } finally {
+      setSavingSecret(false);
     }
   }
 
@@ -237,19 +281,95 @@ export default function RokochatIntegrationPanel({ users }: { users: AdminUserSu
               </Step>
               <Step
                 done={status.secretConfigured}
-                title={status.secretConfigured ? "Signing secret is set" : "Set the signing secret"}
+                title={status.secretConfigured ? "Signing secret is saved" : "Paste the signing secret from Rokochat"}
               >
-                {status.secretConfigured ? (
+                {status.secretConfigured && !replacingSecret ? (
                   <>
-                    Stored on the server as <code className="font-mono text-xs">ROKOCHAT_WEBHOOK_SECRET</code>.
-                    Events with a wrong or missing signature are refused.
+                    <p>
+                      Ends in <code className="font-mono text-xs text-ink">{status.secret.lastFour}</code>
+                      {status.secret.source === "server"
+                        ? ", set in the server settings."
+                        : status.secret.setAt
+                          ? `, saved ${formatWhen(status.secret.setAt)}.`
+                          : "."}{" "}
+                      Events with a wrong or missing signature are refused.
+                    </p>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      <SecondaryButton
+                        type="button"
+                        size="small"
+                        className="w-auto"
+                        onClick={() => {
+                          setSecretError("");
+                          setReplacingSecret(true);
+                        }}
+                      >
+                        Replace
+                      </SecondaryButton>
+                      {status.secret.source === "crm" ? (
+                        <SecondaryButton
+                          type="button"
+                          size="small"
+                          className="w-auto"
+                          onClick={() => setConfirmRemove(true)}
+                        >
+                          Remove
+                        </SecondaryButton>
+                      ) : null}
+                    </div>
                   </>
                 ) : (
-                  <>
-                    Rokochat shows the secret once when you add the address. Save it on the API server as{" "}
-                    <code className="font-mono text-xs">ROKOCHAT_WEBHOOK_SECRET</code> and redeploy. Until then
-                    every event is refused and Rokochat keeps retrying for about a day.
-                  </>
+                  <form onSubmit={(e) => void saveSecret(e)} className="space-y-2">
+                    <p>
+                      {replacingSecret
+                        ? "Rotate the secret on the endpoint in Rokochat, then paste the new one here."
+                        : "Rokochat shows it once, right after you add the address. Until it is saved here every event is refused."}
+                    </p>
+                    <div className="flex flex-wrap items-start gap-2">
+                      <div className="min-w-0 flex-1 basis-56">
+                        <TextField
+                          id="rokochat-signing-secret"
+                          type="password"
+                          aria-label="Rokochat signing secret"
+                          aria-invalid={secretError ? true : undefined}
+                          aria-describedby={secretError ? "rokochat-signing-secret-error" : undefined}
+                          autoComplete="off"
+                          spellCheck={false}
+                          placeholder="rk_whsec_..."
+                          className="font-mono"
+                          value={secretInput}
+                          disabled={savingSecret}
+                          onChange={(e) => {
+                            setSecretInput(e.target.value);
+                            setSecretError("");
+                          }}
+                        />
+                      </div>
+                      <PrimaryButton type="submit" className="w-auto" disabled={savingSecret || !secretInput.trim()}>
+                        {savingSecret ? "Saving…" : "Save secret"}
+                      </PrimaryButton>
+                      {replacingSecret ? (
+                        <SecondaryButton
+                          type="button"
+                          className="w-auto"
+                          disabled={savingSecret}
+                          onClick={() => {
+                            setReplacingSecret(false);
+                            setSecretInput("");
+                            setSecretError("");
+                          }}
+                        >
+                          Cancel
+                        </SecondaryButton>
+                      ) : null}
+                    </div>
+                    {secretError ? (
+                      <p id="rokochat-signing-secret-error" className="text-sm text-red-700" role="alert">
+                        {secretError}
+                      </p>
+                    ) : null}
+                    <p className="text-xs">It is never shown again here, only its last four characters.</p>
+                  </form>
                 )}
               </Step>
               <Step
@@ -341,6 +461,20 @@ export default function RokochatIntegrationPanel({ users }: { users: AdminUserSu
           </div>
         </div>
       )}
+      <ConfirmModal
+        isOpen={confirmRemove}
+        title="Remove the signing secret?"
+        description={
+          status?.secret.source === "crm" && status.secretConfigured
+            ? "Live chat leads stop arriving until a secret is saved again. Rokochat keeps retrying each one for about a day."
+            : undefined
+        }
+        confirmLabel="Remove secret"
+        danger
+        loading={savingSecret}
+        onConfirm={() => void removeSecret()}
+        onCancel={() => setConfirmRemove(false)}
+      />
     </CrmPanel>
   );
 }

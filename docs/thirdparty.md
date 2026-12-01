@@ -191,7 +191,7 @@ In Rokochat → Developers → Connect a CRM, add an endpoint:
 
 | Item | Use |
 |------|-----|
-| Signing secret (`rk_whsec_…`, shown once) | `ROKOCHAT_WEBHOOK_SECRET` in the API env, then redeploy |
+| Signing secret (`rk_whsec_…`, shown once) | Paste into CRM → Settings → Integrations → Live chat and save. No redeploy |
 
 ### API behaviour
 
@@ -218,7 +218,7 @@ CRM → Settings → Integrations → Live chat:
 ### Checklist
 
 - [ ] Endpoint added in Rokochat with "Leads only"
-- [ ] `ROKOCHAT_WEBHOOK_SECRET` set on the API and redeployed
+- [ ] Signing secret saved in CRM → Settings → Integrations → Live chat
 - [ ] "Send a test lead" in Rokochat shows as **Test** under recent events in the CRM
 - [ ] A real chat with an email creates a lead with source "Live chat"
 
@@ -237,8 +237,8 @@ COMPARE_MY_MOVE_WEBHOOK_SECRET=<from CMM>
 PINLOCAL_WEBHOOK_SECRET=<from Pinlocal partner settings>
 PINLOCAL_WEBHOOK_URL=https://api.rosecrestgroupltd.co.uk/api/v1/intake/leads/PINLOCAL
 
-# Rokochat live chat (signing secret shown once in Rokochat)
-ROKOCHAT_WEBHOOK_SECRET=rk_whsec_...
+# Rokochat live chat. Optional fallback: the secret is normally saved in the CRM
+ROKOCHAT_WEBHOOK_SECRET=
 
 # ReallyMoving (partner API key)
 REALLYMOVING_WEBHOOK_SECRET=<from ReallyMoving partner admin>

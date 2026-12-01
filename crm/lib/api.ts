@@ -64,6 +64,7 @@ import type {
   DialpadIntegrationStatus,
   RokochatIntegrationStatus,
   RokochatLeadHandling,
+  RokochatSecretState,
   DialpadConfig,
   DialpadCallInitiateResult,
   DialpadCallsResult,
@@ -458,6 +459,15 @@ export const api = {
       method: "PUT",
       body: JSON.stringify(payload),
     }),
+
+  saveRokochatSecret: (secret: string) =>
+    request<RokochatSecretState>("/admin/integrations/rokochat/secret", {
+      method: "PUT",
+      body: JSON.stringify({ secret }),
+    }),
+
+  removeRokochatSecret: () =>
+    request<RokochatSecretState>("/admin/integrations/rokochat/secret", { method: "DELETE" }),
 
   getDialpadConfig: () => request<DialpadConfig>("/dialpad/config"),
 

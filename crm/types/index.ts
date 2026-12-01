@@ -1052,8 +1052,17 @@ export interface RokochatIntegrationEvent {
   leadName: string | null;
 }
 
+export interface RokochatSecretState {
+  configured: boolean;
+  /** "crm": pasted on the Integrations page. "server": set as a server variable. */
+  source: "crm" | "server" | null;
+  lastFour: string | null;
+  setAt: string | null;
+}
+
 export interface RokochatIntegrationStatus {
   secretConfigured: boolean;
+  secret: RokochatSecretState;
   webhookUrl: string;
   lastEventAt: string | null;
   lastLeadEventAt: string | null;
