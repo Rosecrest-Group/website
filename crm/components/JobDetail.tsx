@@ -42,6 +42,7 @@ import {
   Cpr35PartiesPanel,
 } from "@/crm/components/cpr35/Cpr35OperationsPanels";
 import { Cpr35PostReportPanel, Cpr35ReportPanel } from "@/crm/components/cpr35/Cpr35ReportPanels";
+import Cpr35CorrespondencePanel from "@/crm/components/cpr35/Cpr35CorrespondencePanel";
 import { isJobQcComplete, QC_INCOMPLETE_MESSAGE, QC_TICKS } from "@/crm/lib/jobQc";
 import { doneTopProgress, startTopProgress } from "@/crm/lib/topProgress";
 import { cn } from "@/lib/utils";
@@ -2006,6 +2007,7 @@ export default function JobDetail({ id }: { id: string }) {
             </CrmPanel>
             <Cpr35ReportPanel job={job} role={role} currentUserId={meId} onChanged={reload} />
             <Cpr35PostReportPanel job={job} role={role} onChanged={reload} />
+            <Cpr35CorrespondencePanel jobId={job.id} refreshKey={job} />
           </>
         )}
 

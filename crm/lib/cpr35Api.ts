@@ -12,6 +12,19 @@ import type {
   TermKey,
 } from "@/crm/types/cpr35";
 
+export type Cpr35Message = {
+  id: string;
+  channel: "EMAIL" | "SMS" | "WHATSAPP";
+  direction: "INBOUND" | "OUTBOUND";
+  fromAddress: string;
+  toAddress: string;
+  subject: string | null;
+  preview: string;
+  status: string;
+  createdAt: string;
+  sentAt: string | null;
+};
+
 const json = (method: string, body?: unknown): RequestInit => ({
   method,
   ...(body === undefined ? {} : { body: JSON.stringify(body) }),
@@ -21,6 +34,7 @@ const job = (id: string, path = "") => `/cpr35/jobs/${encodeURIComponent(id)}${p
 
 export const cpr35Api = {
   meta: () => request<Cpr35Meta>("/cpr35/meta"),
+  messages: (jobId: string) => request<{ items: Cpr35Message[] }>(job(jobId, "/messages")),
   summary: (params?: Record<string, string>) =>
     request<Cpr35Summary>(`/cpr35/summary${params ? `?${new URLSearchParams(params)}` : ""}`),
 
