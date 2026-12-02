@@ -1258,6 +1258,10 @@ export const api = {
 
   getSmsConfig: () => request<SmsConfig>("/sms/config"),
 
+  /** A 5-minute link to open a stored job or lead document (the bucket is private). */
+  documentLink: (url: string) =>
+    request<{ url: string }>("/documents/link", { method: "POST", body: JSON.stringify({ url }) }),
+
   uploadMessageMedia: async (file: File) => {
     const { fileToDataUrl } = await import("@/crm/lib/messageMediaAttachments");
     const image = await fileToDataUrl(file);

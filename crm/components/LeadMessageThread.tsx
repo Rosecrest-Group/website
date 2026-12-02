@@ -38,6 +38,7 @@ import CrmModal from "@/crm/components/ui/CrmModal";
 import PrimaryButton from "@/crm/components/ui/PrimaryButton";
 import SecondaryButton from "@/crm/components/ui/SecondaryButton";
 import TextField from "@/crm/components/ui/TextField";
+import { documentNameFromUrl, isStoredDocumentHref } from "@/crm/components/DocumentLinkOpener";
 import EmailChipInput from "@/crm/components/ui/EmailChipInput";
 import EmailToField from "@/crm/components/ui/EmailToField";
 import {
@@ -488,10 +489,17 @@ function MessageBody({
     return (
       <div className="space-y-2">
         {text ? content : null}
-        {mediaUrls.map((url) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img key={url} src={url} alt="" className="max-h-48 max-w-full rounded-xl object-contain" />
-        ))}
+        {mediaUrls.map((url) =>
+          isStoredDocumentHref(url) ? (
+            // A stored document (private): a link the CRM opens with a short-lived link.
+            <a key={url} href={url} target="_blank" rel="noreferrer" className={linkClass}>
+              {documentNameFromUrl(url)}
+            </a>
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={url} src={url} alt="" className="max-h-48 max-w-full rounded-xl object-contain" />
+          )
+        )}
       </div>
     );
   }
