@@ -246,10 +246,12 @@ export default function CallbackForm({
       )}
       <div className="flex flex-wrap items-center gap-x-[18px] gap-y-3.5">
         <span className="flex-[1_1_220px] text-[13px] text-muted-ink">
-          We call back within one business day. Your details are only used for this enquiry.{" "}
+          We aim to respond within one working day, Monday to Friday. Your information will be handled in accordance
+          with our{" "}
           <Link href="/privacy-policy" className="text-teal hover:text-teal-dark">
-            Privacy
+            Privacy Policy
           </Link>
+          .
         </span>
         <button
           type="submit"

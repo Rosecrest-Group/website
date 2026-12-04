@@ -45,9 +45,10 @@ function NewsletterForm() {
       className="flex flex-wrap items-center gap-4 border-b border-navy-line pb-8"
     >
       <p className="flex-[1_1_320px] text-base text-white">
-        <b>Get one useful email a month.</b>{" "}
+        <b>Practical property insights, once a month.</b>{" "}
         <span className="text-navy-text">
-          Compliance dates, what changed and one real case. Unsubscribe in one click.
+          Stay informed with useful surveying advice, property regulations, industry updates, and insights from real
+          property cases. No unnecessary emails. Unsubscribe anytime.
         </span>
       </p>
       {status === "done" ? (

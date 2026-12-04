@@ -17,7 +17,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### / #1 · 2026-11-16 · id `cmwjbdvy30zooql01k30r4kfg`
 
-**Status:** To do
+**Status:** Applied (homepage commit).
 
 **On the text:**
 
@@ -45,7 +45,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### / #2 · 2026-11-16 · id `cmwjbgjbl0zosql01kgcpsryi`
 
-**Status:** To do
+**Status:** Applied (homepage commit).
 
 **On the text:**
 
@@ -59,7 +59,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### / #3 · 2026-11-16 · id `cmwjbjujm0zouql017l1j74u6`
 
-**Status:** To do
+**Status:** Applied (homepage commit).
 
 **On the text:**
 
@@ -89,7 +89,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### / #4 · 2026-11-16 · id `cmwjbqyuk0zoyql01yc1dt3s4`
 
-**Status:** To do
+**Status:** Applied (homepage commit).
 
 **On the text:**
 
@@ -121,7 +121,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### / #5 · 2026-11-16 · id `cmwjbtwj80zp0ql0155ly2m59`
 
-**Status:** To do
+**Status:** Applied (homepage commit).
 
 **On the text:**
 
@@ -165,7 +165,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### / #6 · 2026-11-16 · id `cmwjbz0j00zp5ql010onpvj9r`
 
-**Status:** To do
+**Status:** Applied (homepage commit).
 
 **On the text:**
 
@@ -198,7 +198,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### / #7 · 2026-11-16 · id `cmwjdgp2n0zp9ql01exokx3fo`
 
-**Status:** To do
+**Status:** Applied (homepage commit).
 
 **On the text:**
 
@@ -221,7 +221,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### / #8 · 2026-11-16 · id `cmwjdnufy0zphql01q3gv8dar`
 
-**Status:** To do
+**Status:** Applied (homepage commit).
 
 **On the text:**
 
@@ -261,7 +261,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### / #9 · 2026-11-16 · id `cmwjdqbec0zplql01jcquvr54`
 
-**Status:** To do
+**Status:** Applied on the homepage only. Other pages keep their own call-back heading.
 
 **On the text:**
 
@@ -287,7 +287,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### / #10 · 2026-11-16 · id `cmwjdse4m0zppql01wwnfqsrd`
 
-**Status:** To do
+**Status:** Applied to the call-back form, so it changes on every page.
 
 **On the text:**
 
@@ -307,7 +307,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### / #11 · 2026-11-16 · id `cmwjdujvh0zptql01gwk4w4ys`
 
-**Status:** To do
+**Status:** Applied to the footer newsletter strip (every page).
 
 **On the text:**
 
@@ -335,7 +335,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### / #12 · 2026-11-17 · id `cmwkxnmyo109lql013c3g40ud`
 
-**Status:** To do
+**Status:** Applied. The fifth pathway links to the Trade services section of /services (`/services#trade-services`), the nearest existing destination. **Needs decision:** is that the dedicated destination the comment asks for, or does it need its own page?
 
 **On the text:**
 
@@ -363,7 +363,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### / #13 · 2026-11-17 · id `cmwkykmsz109tql01bugl5xjb`
 
-**Status:** To do
+**Status:** Applied to the footer column. The header bar on inner pages keeps its shorter labels (not part of this comment).
 
 **On the text:**
 
@@ -387,7 +387,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### / #14 · 2026-11-17 · id `cmwkylp03109vql01yjgv7i4d`
 
-**Status:** To do
+**Status:** Applied, except **Needs decision:** "Right to Buy Valuations" is left out because the site has no page for it yet. "Mould Treatment & Remedial Works" links to the treatment section of the damp and mould page.
 
 **On the text:**
 
@@ -421,7 +421,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### / #15 · 2026-11-17 · id `cmwkymp80109xql01ugo7fjuz`
 
-**Status:** To do
+**Status:** Applied (homepage commit).
 
 **On the text:**
 

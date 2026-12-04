@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Building2, Check, Home as HomeIcon, KeyRound, Phone, Scale } from "lucide-react";
+import { Building2, Check, Home as HomeIcon, KeyRound, Phone, Scale, Wrench } from "lucide-react";
 import { getPageMetadata } from "@/lib/page-metadata";
 import { PHONE, PHONE_HREF } from "@/lib/constants";
 import PageJsonLd from "@/components/common/PageJsonLd";
@@ -9,55 +9,66 @@ import { ButtonLink, Eyebrow, IconTile, NavyPanel, Section, TextLink } from "@/c
 
 export const metadata = getPageMetadata("/");
 
+// Wording from Rosecrest's staging review (Torera, 16 to 17 Nov 2026).
 const LANES = [
   {
     icon: HomeIcon,
     title: "I’m buying a property",
-    service: "RICS Level 1, 2 and 3 surveys",
-    text: "Homebuyer surveys and clear advice before you commit",
+    service: "RICS Level 1, Level 2 and Level 3 Surveys",
+    text: "Understand the property’s condition, identify visible defects, and make informed decisions before you buy.",
     href: "/homebuyer",
     cta: "Choose the right survey →",
   },
   {
     icon: KeyRound,
-    title: "I’m a landlord or property owner",
-    service: "Damp, mould and condensation surveys and mould treatment",
-    text: "Compliance, condition and disrepair reports",
+    title: "I’m a Landlord or Property Owner",
+    service: "Damp & Mould Surveys, Treatments and Property Inspections",
+    text: "From identifying the causes of damp and mould to treatment and associated remedial works, we can help you address property problems and plan the next steps.",
     href: "/landlord",
-    cta: "Get an estimate →",
+    cta: "Explore Property Services →",
   },
   {
     icon: Scale,
-    title: "I’m a solicitor or legal professional",
-    service: "Expert witness surveyors for property claims",
-    text: "Independent expert and CPR-35 compliant reports",
+    title: "I Need an Independent Expert",
+    service: "Expert Witness & CPR Part 35 Reports",
+    text: "Independent property assessments and expert reports for solicitors, landlords and other parties involved in housing disrepair claims, building defects and property disputes.",
     href: "/legal",
-    cta: "Instruct an expert →",
+    cta: "Explore Expert Witness Services →",
   },
   {
     icon: Building2,
-    title: "I represent a council or organisation",
-    service: "Councils, housing associations and contractors",
-    text: "Framework-ready property inspections and consultancy",
+    title: "I Represent a Council or Organisation",
+    service: "Property Surveys, Valuations & Building Consultancy",
+    text: "Surveying and consultancy services for local authorities, housing associations, property managers and organisations, including Right to Buy valuations, property condition assessments and specialist inspections.",
     href: "/councils",
-    cta: "Book a call →",
+    cta: "Discuss Your Requirements →",
+  },
+  {
+    icon: Wrench,
+    title: "I Need Cleaning or Property Maintenance Services",
+    service: "Cleaning, Property Maintenance & Trade Services",
+    text: "Looking for help with cleaning, decorating or property maintenance? Tell us what you need and our team will discuss the available services and arrangements.",
+    href: "/services#trade-services",
+    cta: "Explore Trade Services →",
   },
 ];
 
 const REASONS = [
   {
-    title: "Qualified and experienced surveyors",
-    text: <>You know who is coming and who you’re dealing with.</>,
+    title: "Professional Expertise",
+    text: "Property assessments undertaken by suitably qualified and experienced surveyors, with findings supported by inspection evidence and professional judgement.",
   },
-  { title: "Fees agreed up front", text: <>You see the fee before you commit to anything.</> },
-  { title: "Independent where it counts", text: <>A conflict check on every expert witness instruction.</> },
   {
-    title: "London and the M25",
-    text: (
-      <>
-        All 32 boroughs, the City of London and nearby towns. <TextLink href="/areas-we-cover">See areas</TextLink>
-      </>
-    ),
+    title: "Independent & Impartial Advice",
+    text: "Objective assessments and reporting to help clients understand property conditions, potential defects and available next steps.",
+  },
+  {
+    title: "Transparent Fees",
+    text: "Clear quotations outlining the agreed scope of service and associated fees before an instruction is confirmed.",
+  },
+  {
+    title: "Clear, Practical Reporting",
+    text: "Structured reports explaining relevant findings, their implications and recommendations for further action where appropriate.",
   },
 ];
 
@@ -86,11 +97,15 @@ export default function Home() {
         <div className="mx-auto w-full max-w-[1440px] px-gutter pb-12 pt-10 md:pb-16 md:pt-14">
           <div className="flex flex-col gap-[22px] lg:w-1/2 lg:pr-12">
             <h1 className="text-balance text-[38px] font-extrabold leading-[1.04] md:text-[clamp(38px,3.8vw,54px)]">
-              RICS-regulated surveyors for London and the M25
+              Property Surveys, Expert Reports &amp; Building Services
             </h1>
             <p className="text-lg text-navy-soft md:text-xl">
-              Surveys, inspections and expert reports, each carried out by our qualified and experienced surveyors. Tell
-              us who you are and we’ll take you straight to the right service.
+              Rosecrest Group Ltd is a RICS-regulated firm providing home surveys, specialist property inspections and
+              expert witness services across London and surrounding areas.
+            </p>
+            <p className="text-lg text-navy-soft md:text-xl">
+              Our work is carried out by suitably qualified and experienced professionals, with services available to
+              homeowners, landlords, legal professionals and organisations.
             </p>
             <div className="flex flex-wrap items-center gap-x-[22px] gap-y-3.5">
               <ButtonLink href={PHONE_HREF} size="lg">
@@ -123,19 +138,21 @@ export default function Home() {
         <div className="flex max-w-[760px] flex-col gap-2.5">
           <h2 className="text-[30px] font-extrabold leading-[1.1] md:text-[40px]">What do you need help with?</h2>
           <p className="text-lg text-body">
-            Select the option that best describes you and we’ll guide you to the right service.
+            Select the service you need or tell us about your requirements, and our team will guide you through the
+            next steps.
           </p>
         </div>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-[18px]">
+        {/* Five lanes: one row on wide screens, three then two on mid-size ones. */}
+        <div className="grid grid-cols-1 gap-[18px] sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {LANES.map((lane) => (
-            <div key={lane.href} className="flex flex-col gap-3 rounded-[18px] border border-line bg-white p-[26px]">
+            <div key={lane.href} className="flex flex-col gap-3 rounded-[18px] border border-line bg-white p-[22px]">
               <IconTile>
                 <lane.icon className="h-6 w-6" strokeWidth={2} />
               </IconTile>
               <h3 className="text-[22px] font-bold leading-[1.2]">{lane.title}</h3>
               <p className="text-base font-semibold">{lane.service}</p>
               <p className="text-[15px] text-body">{lane.text}</p>
-              <ButtonLink href={lane.href} size="sm" className="mt-auto self-start">
+              <ButtonLink href={lane.href} size="sm" className="mt-auto self-start whitespace-normal text-left">
                 {lane.cta}
               </ButtonLink>
             </div>
@@ -146,8 +163,8 @@ export default function Home() {
           Looking for something else? See <TextLink href="/services">all services</TextLink>.
         </p>
         <NavyPanel
-          title="Not sure which option applies to you?"
-          text="Property problems rarely fit one box. Tell us what’s going on and our trusted advisors will point you to the right service."
+          title="Not sure which service you need?"
+          text="Not every property issue is straightforward. Tell us about your situation and our team will help you identify the most appropriate service for your requirements."
           actions={
             <>
               <ButtonLink href="#callback" variant="light" size="sm">
@@ -183,7 +200,12 @@ export default function Home() {
         </ul>
       </Section>
 
-      <CallbackSection eyebrow="Request a call back" formName="Homepage call back" />
+      <CallbackSection
+        eyebrow="Request a call back"
+        title="Tell Us About Your Property Enquiry"
+        intro="Whether you need a property survey, specialist inspection, or independent expert report, our team can help you understand the available services and next steps. Complete the form below, and we’ll be in touch to discuss your requirements."
+        formName="Homepage call back"
+      />
     </>
   );
 }

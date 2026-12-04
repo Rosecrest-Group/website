@@ -77,35 +77,45 @@ export type FooterColumn = {
   links: (NavLink | { label: string; action: "terms" })[];
 };
 
+// Footer wording from Rosecrest's staging review (Torera, 17 Nov 2026).
 export const FOOTER_COLUMNS: FooterColumn[] = [
   {
-    title: "Who we help",
-    links: [...LANE_LINKS, { label: "Areas we cover", href: "/areas-we-cover" }],
+    title: "Who We Help",
+    links: [
+      { label: "Property Buyers", href: "/homebuyer" },
+      { label: "Landlords & Property Owners", href: "/landlord" },
+      { label: "Solicitors & Legal Professionals", href: "/legal" },
+      { label: "Councils & Organisations", href: "/councils" },
+      { label: "Cleaning & Trade Services", href: "/services#trade-services" },
+      { label: "Areas We Cover", href: "/areas-we-cover" },
+    ],
   },
   {
-    title: "Survey services",
+    title: "Our Services",
     links: [
-      { label: "RICS Level 1, 2 and 3 surveys", href: "/homebuyer" },
-      { label: "Damp, Mould and Condensation Survey", href: "/services/damp-mould" },
-      { label: "Housing disrepair surveys", href: "/services/housing-disrepair" },
-      { label: "CPR 35 expert witness reports", href: "/services/cpr-35-reports" },
-      { label: "Stock condition surveys", href: "/services/stock-condition" },
-      { label: "Party wall surveys", href: "/services/party-wall" },
-      { label: "Trade services", href: "/services#trade-services" },
-      { label: "All services", href: "/services" },
+      { label: "RICS Home Surveys — Levels 1, 2 & 3", href: "/homebuyer" },
+      { label: "Damp, Mould & Condensation Surveys", href: "/services/damp-mould" },
+      { label: "Mould Treatment & Remedial Works", href: "/services/damp-mould#treatment" },
+      { label: "Housing Disrepair Surveys", href: "/services/housing-disrepair" },
+      { label: "CPR Part 35 Expert Witness Reports", href: "/services/cpr-35-reports" },
+      { label: "Stock Condition Surveys", href: "/services/stock-condition" },
+      // The review also lists "Right to Buy Valuations", but the site has no page for it yet.
+      { label: "Party Wall Services", href: "/services/party-wall" },
+      { label: "Cleaning & Trade Services", href: "/services#trade-services" },
+      { label: "View All Services", href: "/services" },
     ],
   },
   {
     title: "Company",
     links: [
       { label: "About Rosecrest", href: "/about" },
-      { label: "Contact", href: "/contact" },
-      { label: "Guides", href: "/guides" },
-      { label: "FAQs", href: "/faqs" },
-      { label: "Independence policy", href: "/services/cpr-35-reports#independence" },
+      { label: "Contact Us", href: "/contact" },
+      { label: "Property Guides", href: "/guides" },
+      { label: "Frequently Asked Questions", href: "/faqs" },
+      { label: "Independence Policy", href: "/services/cpr-35-reports#independence" },
       { label: "Terms of Engagement", action: "terms" },
-      { label: "Complaints procedure", href: "/complaints-procedure" },
-      { label: "Privacy policy", href: "/privacy-policy" },
+      { label: "Complaints Procedure", href: "/complaints-procedure" },
+      { label: "Privacy Policy", href: "/privacy-policy" },
     ],
   },
 ];
