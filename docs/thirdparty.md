@@ -174,6 +174,56 @@ Polling is not required when webhooks are enabled — the intake endpoint above 
 
 ---
 
+## Live chat (Rokochat)
+
+The Rokochat widget on the marketing site sends each chat lead to the CRM. A chat becomes a lead when the visitor leaves an email, whether a teammate or the Rokochat AI agent was answering.
+
+### What you give Rokochat
+
+In Rokochat → Developers → Connect a CRM, add an endpoint:
+
+| Item | Value |
+|------|-------|
+| URL | `https://<api host>/api/v1/webhooks/rokochat` (shown with a copy button in CRM → Settings → Integrations → Live chat) |
+| What to send | Leads only (`lead.captured`, `lead.updated`) |
+
+### What you get from Rokochat
+
+| Item | Use |
+|------|-----|
+| Signing secret (`rk_whsec_…`, shown once) | Paste into CRM → Settings → Integrations → Live chat and save. No redeploy |
+
+### API behaviour
+
+- **Signature:** header `Rokochat-Signature: t=<unix seconds>,v1=<hex>`, where `v1` is HMAC-SHA256 of `"<t>.<raw body>"` under the signing secret. Events more than 5 minutes old or new are refused.
+- **Status codes:** 200 for accepted, duplicate, test and ignored events. 401 for a bad signature. 422 for a payload with no usable lead email. 503 while the secret is not set. 500 on a processing failure. Rokochat makes up to 6 attempts over about 24 hours for any non-2xx answer.
+- **Dedup:** on the event id (`WebhookEvent`, provider `ROKOCHAT`), and one CRM lead per Rokochat lead (`sourceRef` `ROKO-<lead id>`). A later event for the same chat updates the lead. It fills gaps and never overwrites or blanks a value already in the CRM.
+- **Lead:** source `LIVE_CHAT` ("Live chat"), job type Other until staff set it. The summary and the visitor's answers show in the "Chat enquiry" panel; the transcript is one entry under Activity.
+- **Missing details:** every chat lead has an email. A phone number the visitor did not give is left empty, and a missing address or postcode is stored as "To confirm". The lead page shows these as "To confirm" chips. Nothing is invented.
+- **Marketing:** opt-in is recorded only when the visitor agreed in the chat.
+- **Attribution:** the landing page and referrer Rokochat sends are classified by the same server-side rules as website forms ("How they found us").
+- **Test leads:** "Send a test lead" in Rokochat is recorded under recent events and never creates a lead.
+
+### Handling settings
+
+CRM → Settings → Integrations → Live chat:
+
+| Setting | Options | Default |
+|---------|---------|---------|
+| New chat leads start in | New lead, Following up, In conversation | New lead |
+| Assign to | A team member, or nobody | Nobody |
+| Same person already has an open lead | Add the chat to that lead, or create a new lead and flag it | Add the chat to that lead |
+| Start the "New lead" workflow | Yes, No | Yes |
+
+### Checklist
+
+- [ ] Endpoint added in Rokochat with "Leads only"
+- [ ] Signing secret saved in CRM → Settings → Integrations → Live chat
+- [ ] "Send a test lead" in Rokochat shows as **Test** under recent events in the CRM
+- [ ] A real chat with an email creates a lead with source "Live chat"
+
+---
+
 ## Environment variables (summary)
 
 ```env
@@ -186,6 +236,9 @@ COMPARE_MY_MOVE_WEBHOOK_SECRET=<from CMM>
 # Pinlocal
 PINLOCAL_WEBHOOK_SECRET=<from Pinlocal partner settings>
 PINLOCAL_WEBHOOK_URL=https://api.rosecrestgroupltd.co.uk/api/v1/intake/leads/PINLOCAL
+
+# Rokochat live chat. Optional fallback: the secret is normally saved in the CRM
+ROKOCHAT_WEBHOOK_SECRET=
 
 # ReallyMoving (partner API key)
 REALLYMOVING_WEBHOOK_SECRET=<from ReallyMoving partner admin>

@@ -137,7 +137,8 @@ export default function NewLeadForm() {
         phone: normalizeUkPhone(String(fd.get("phone") ?? "")),
         customerType: "HOMEBUYER",
       },
-      jobType: "RICS_SURVEY",
+      // CPR-35 is a CPR35 matter, not a RICS survey (the API applies the same rule).
+      jobType: fd.get("surveyLevel") === "CPR_35" ? "CPR_35_REPORT" : "RICS_SURVEY",
       surveyLevel: (fd.get("surveyLevel") as CreateLeadPayload["surveyLevel"]) || "LEVEL_2",
       propertyAddress: String(fd.get("propertyAddress")),
       propertyPostcode: String(fd.get("propertyPostcode")),

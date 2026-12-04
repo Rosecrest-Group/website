@@ -121,6 +121,7 @@ export const CRM_NAV_SECTIONS: CrmNavSection[] = [
       { label: "Analytics", href: `${CRM_BASE_PATH}/analytics` },
       { label: "Finance", href: `${CRM_BASE_PATH}/revenue` },
       { label: "SLAs", href: `${CRM_BASE_PATH}/slas` },
+      { label: "CPR35 matters", href: `${CRM_BASE_PATH}/cpr35` },
     ],
   },
   {
@@ -148,6 +149,8 @@ export const CRM_NAV_SECTIONS: CrmNavSection[] = [
       { label: "Contacts", href: `${CRM_LEGACY_PATH}/contacts` },
       { label: "Opportunities", href: `${CRM_LEGACY_PATH}/opportunities` },
       { label: "Inbox", href: `${CRM_LEGACY_PATH}/inbox` },
+      { label: "Team Connect SMS", href: `${CRM_LEGACY_PATH}/teamconnect-sms` },
+      { label: "Team Connect Calls", href: `${CRM_LEGACY_PATH}/teamconnect-calls` },
     ],
   },
   {
@@ -181,6 +184,7 @@ export const LEAD_SOURCES: { value: string; label: string }[] = [
   { value: "WEBSITE", label: "Website (homebuyer booking)" },
   { value: "WEBSITE_CONTACT_FORM", label: "Website contact form" },
   { value: "PARTY_WALL_TOOL", label: "Party Wall Tool" },
+  { value: "LIVE_CHAT", label: "Live chat" },
   { value: "DIRECT", label: "Direct" },
   { value: "DIRECT_PHONE", label: "Direct (phone)" },
   { value: "DIRECT_EMAIL", label: "Direct (email)" },
@@ -193,7 +197,21 @@ export function intakeMessageLabel(source: string): string {
   if (source === "PINLOCAL") return "Survey requirements";
   if (source === "PARTY_WALL_TOOL") return "Party Wall intake";
   if (source === "WEBSITE_CONTACT_FORM") return "Message";
+  if (source === "LIVE_CHAT") return "Chat enquiry";
   return "Comments";
+}
+
+/**
+ * Source text for list cells and headers, which print the stored code. Codes that do not
+ * read as a name on their own are shown by their label instead.
+ */
+const LEAD_SOURCE_DISPLAY: Record<string, string> = {
+  LIVE_CHAT: "Live chat",
+};
+
+export function leadSourceDisplay(source: string | null | undefined): string {
+  if (!source) return "—";
+  return LEAD_SOURCE_DISPLAY[source] ?? source;
 }
 
 export const INTAKE_DOCUMENT_TYPE_LABELS: Record<string, string> = {
@@ -263,6 +281,9 @@ export const WORKFLOW_TRIGGERS: { value: string; label: string }[] = [
   { value: "job.sla_breach", label: "SLA breach" },
   { value: "job.report_delivered", label: "Report delivered" },
   { value: "job.completed", label: "Job completed" },
+  { value: "cpr35.instruction_accepted", label: "CPR35 instruction accepted (B2B)" },
+  { value: "cpr35.access_requested", label: "CPR35 access request sent" },
+  { value: "cpr35.inspection_confirmed", label: "CPR35 inspection confirmed" },
 ];
 
 export const TASK_STATUS_LABELS: Record<string, string> = {

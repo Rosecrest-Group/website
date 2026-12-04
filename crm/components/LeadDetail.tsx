@@ -15,6 +15,7 @@ import {
   returnToPipelineLabel,
   formatPropertyValueLabel,
   intakeMessageLabel,
+  leadSourceDisplay,
   surveyLevelLabel,
 } from "@/crm/lib/constants";
 import { cn } from "@/lib/utils";
@@ -43,6 +44,9 @@ import { toast } from "sonner";
 import LeadInternalNotesPanel from "@/crm/components/LeadInternalNotesPanel";
 import LeadMessageThread from "@/crm/components/LeadMessageThread";
 import ActivityFeed from "@/crm/components/ActivityFeed";
+import LeadChatPanel from "@/crm/components/LeadChatPanel";
+import { isMissingPhone, isToConfirm } from "@/crm/lib/liveChat";
+import Cpr35LeadPanel from "@/crm/components/cpr35/Cpr35LeadPanel";
 import LeadTags from "@/crm/components/LeadTags";
 import LeadWorkflowASend from "@/crm/components/LeadWorkflowASend";
 import SurveyTypeSelect from "@/crm/components/SurveyTypeSelect";
@@ -133,6 +137,14 @@ function formatSchedule(iso: string): string {
         ? `${days}d overdue`
         : "due now";
   return `${rel} · ${d.toLocaleString()}`;
+}
+
+function ToConfirmChip() {
+  return (
+    <span className="inline-flex shrink-0 items-center rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800 ring-1 ring-amber-200">
+      To confirm
+    </span>
+  );
 }
 
 export default function LeadDetail({
@@ -615,6 +627,10 @@ export default function LeadDetail({
 
   const possibleDuplicates = lead.possibleDuplicateLeads ?? [];
   const additionalQuotes = (lead.activities ?? []).filter((a) => a.type === "lead.additional_quote");
+  const latestChat = lead.chats?.[0] ?? null;
+  const isChatLead = lead.source === "LIVE_CHAT";
+  // A chat lead's enquiry is shown in the Chat enquiry panel, so it is not repeated here.
+  const intakeMessage = isChatLead && latestChat ? null : lead.intakeMessage;
   const lostReasonLabel =
     lead.lostReason
       ? (LOST_REASON_OPTIONS.find((option) => option.value === lead.lostReason)?.label ??
@@ -829,7 +845,14 @@ export default function LeadDetail({
               <p className="font-mono text-xs text-ink-subtle break-all">
                 {lead.id}
               </p>
-              <p className="text-xs font-medium text-brand">{lead.source}</p>
+              <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+                {latestChat?.withinBusinessHours === false ? (
+                  <span className="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-800 ring-1 ring-emerald-200">
+                    Arrived out of hours
+                  </span>
+                ) : null}
+                <p className="text-xs font-medium text-brand">{leadSourceDisplay(lead.source)}</p>
+              </div>
             </div>
 
             <div className="mt-4 grid gap-x-6 gap-y-3 border-t border-line pt-4 sm:grid-cols-2">
@@ -843,18 +866,39 @@ export default function LeadDetail({
               </div>
               <div className="min-w-0">
                 <p className="text-xs text-ink-muted">Phone</p>
-                <CopyValue
-                  value={customer?.phone ?? ""}
-                  className="text-sm font-medium text-ink"
-                  onEdit={() => setEditDetailsOpen(true)}
-                />
+                {isChatLead && isMissingPhone(customer?.phone) ? (
+                  <span className="mt-0.5 inline-flex min-w-0 items-center gap-1.5">
+                    <ToConfirmChip />
+                    <EditValueButton onClick={() => setEditDetailsOpen(true)} label="Add phone number" />
+                  </span>
+                ) : (
+                  <CopyValue
+                    value={customer?.phone ?? ""}
+                    className="text-sm font-medium text-ink"
+                    onEdit={() => setEditDetailsOpen(true)}
+                  />
+                )}
               </div>
               <div className="min-w-0 sm:col-span-2">
                 <p className="text-xs text-ink-muted">Property</p>
                 <span className="mt-0.5 inline-flex min-w-0 items-center gap-1.5">
-                  <span className="text-sm font-medium break-words text-ink">
-                    {lead.propertyAddress}, {lead.propertyPostcode}
-                  </span>
+                  {isChatLead && isToConfirm(lead.propertyAddress) ? (
+                    <span className="inline-flex min-w-0 flex-wrap items-center gap-1.5 text-sm font-medium text-ink">
+                      <ToConfirmChip />
+                      {isToConfirm(lead.propertyPostcode) ? (
+                        <span className="font-normal text-ink-muted">The chat gave no address</span>
+                      ) : (
+                        <span className="font-normal text-ink-muted">
+                          The chat gave postcode {lead.propertyPostcode} only
+                        </span>
+                      )}
+                    </span>
+                  ) : (
+                    <span className="text-sm font-medium break-words text-ink">
+                      {lead.propertyAddress},{" "}
+                      {isChatLead && isToConfirm(lead.propertyPostcode) ? "postcode to confirm" : lead.propertyPostcode}
+                    </span>
+                  )}
                   <EditValueButton onClick={() => setEditDetailsOpen(true)} label="Edit address" />
                 </span>
               </div>
@@ -872,18 +916,18 @@ export default function LeadDetail({
                   {formatPropertyValueLabel(lead)}
                 </p>
               </div>
-              {lead.intakeMessage || (lead.intakeDocuments?.length ?? 0) > 0 ? (
+              {intakeMessage || (lead.intakeDocuments?.length ?? 0) > 0 ? (
                 <div className="min-w-0 sm:col-span-2">
                   <p className="text-xs text-ink-muted">
                     {intakeMessageLabel(lead.source)}
                   </p>
-                  {lead.intakeMessage ? (
+                  {intakeMessage ? (
                     <p className="mt-0.5 whitespace-pre-wrap text-sm font-medium text-ink">
-                      {lead.intakeMessage}
+                      {intakeMessage}
                     </p>
                   ) : null}
                   {(lead.intakeDocuments?.length ?? 0) > 0 ? (
-                    <ul className={lead.intakeMessage ? "mt-2 space-y-1" : "mt-0.5 space-y-1"}>
+                    <ul className={intakeMessage ? "mt-2 space-y-1" : "mt-0.5 space-y-1"}>
                       {lead.intakeDocuments!.map((doc) => (
                         <li key={doc.id}>
                           <a
@@ -927,6 +971,8 @@ export default function LeadDetail({
               </div>
             )}
           </CurvedContainer>
+
+          {latestChat ? <LeadChatPanel chat={latestChat} fallbackMessage={lead.intakeMessage} /> : null}
 
           {lead.source === "B2B_PROSPECTING" && lead.b2bProspect ? (
             <CrmPanel title="B2B prospect">
@@ -1063,6 +1109,7 @@ export default function LeadDetail({
           {lead.source === "B2B_PROSPECTING" ? null : (
           <LeadWorkflowASend
             leadId={lead.id}
+            jobType={lead.jobType}
             jobId={lead.job?.id ?? lead.convertedToJobId}
             quotedAmount={lead.quotedAmount}
             customerEmail={customer?.email}
@@ -1072,6 +1119,8 @@ export default function LeadDetail({
             onSent={() => reload({ silent: true })}
           />
           )}
+
+          <Cpr35LeadPanel lead={lead} onChanged={() => reload({ silent: true })} />
 
           <LeadTags
             leadId={lead.id}

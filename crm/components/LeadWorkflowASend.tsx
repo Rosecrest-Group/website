@@ -31,6 +31,7 @@ type SelectableTemplate = {
   recipientKind: WorkflowSendRecipient;
   ccRecipient?: WorkflowSendCc;
   requireReport?: boolean;
+  askQuote?: boolean;
   level?: WorkflowALevel;
   label: string;
 };
@@ -76,6 +77,7 @@ function matchCatalogTemplates(items: MessageTemplate[]): SelectableTemplate[] {
       recipientKind: entry.recipient,
       ccRecipient: entry.ccRecipient,
       requireReport: entry.requireReport,
+      askQuote: entry.askQuote,
       level: entry.level,
       label: entry.label,
     });
@@ -91,9 +93,12 @@ export default function LeadWorkflowASend({
   customerPhone,
   agentEmail,
   surveyorEmail,
+  jobType,
   onSent,
 }: {
   leadId: string;
+  /** CPR35 leads get the CPR35 templates only; other leads never see them. */
+  jobType?: string | null;
   jobId?: string | null;
   quotedAmount: number | null;
   customerEmail?: string | null;
@@ -154,7 +159,8 @@ export default function LeadWorkflowASend({
   }, [selected, agentEmail, surveyorEmail, customerEmail, customerPhone]);
 
   const missingRecipient = Boolean(selected) && !recipient;
-  const needsQuote = selected?.group === "workflow_a";
+  const isCpr35 = jobType === "CPR_35_REPORT";
+  const needsQuote = selected?.group === "workflow_a" || Boolean(selected?.askQuote);
   const needsReport = Boolean(selected?.requireReport);
   const surveyorCc =
     selected?.ccRecipient === "surveyor" && selected.channel === "EMAIL"
@@ -197,6 +203,10 @@ export default function LeadWorkflowASend({
   }, [needsReport, jobId]);
 
   const grouped = useMemo(() => {
+    if (isCpr35) {
+      const cpr = templates.filter((template) => template.group === "cpr35");
+      return cpr.length > 0 ? [{ key: "cpr35", label: "CPR35", items: cpr }] : [];
+    }
     const levels: WorkflowALevel[] = [1, 2, 3];
     const levelGroups = levels
       .map((level) => ({
@@ -212,7 +222,7 @@ export default function LeadWorkflowASend({
         ? [{ key: "post_payment", label: "Post payment", items: postPayment }]
         : []),
     ];
-  }, [templates]);
+  }, [templates, isCpr35]);
 
   async function uploadReport() {
     if (!jobId || !reportFile || uploadingReport) return;
@@ -317,7 +327,7 @@ export default function LeadWorkflowASend({
           <div className="flex justify-center py-4">
             <LoadingSpinner />
           </div>
-        ) : templates.length === 0 ? (
+        ) : grouped.length === 0 ? (
           <p className="text-sm text-ink-muted">No workflow templates are available.</p>
         ) : (
           <div className="space-y-3">
@@ -503,7 +513,7 @@ export default function LeadWorkflowASend({
         title={selected ? selected.label : "Template preview"}
         description={
           selected
-            ? `${selected.group === "post_payment" ? "Post payment" : `Level ${selected.level}`} · ${selected.channel === "EMAIL" ? "Email" : "SMS"} · filled from this lead`
+            ? `${selected.group === "cpr35" ? "CPR35" : selected.group === "post_payment" ? "Post payment" : `Level ${selected.level}`} · ${selected.channel === "EMAIL" ? "Email" : "SMS"} · filled from this lead`
             : undefined
         }
         onClose={() => {

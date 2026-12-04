@@ -1,4 +1,5 @@
 import CrmRouteFrame from "@/crm/components/CrmRouteFrame";
+import DocumentLinkOpener from "@/crm/components/DocumentLinkOpener";
 import { inter } from "@/lib/fonts";
 
 import "./crm.css";
@@ -15,6 +16,7 @@ export default function CrmLayout({
 }) {
   return (
     <div className={`crm-theme ${inter.variable} min-h-dvh bg-canvas text-ink`}>
+      <DocumentLinkOpener />
       <CrmRouteFrame>{children}</CrmRouteFrame>
     </div>
   );

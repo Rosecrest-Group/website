@@ -15,6 +15,8 @@ import ConfirmModal from "@/crm/components/ui/ConfirmModal";
 import SecondaryButton from "@/crm/components/ui/SecondaryButton";
 import Table, { type Column } from "@/crm/components/ui/Table";
 import LoadingSpinner from "@/crm/components/ui/LoadingSpinner";
+import { AccountMattersPanel, AccountTermsPanel, ClientAccountPanel } from "@/crm/components/cpr35/ClientAccountPanels";
+import { isOpsRole } from "@/crm/lib/cpr35";
 
 type CompanyContact = CrmCompanyDetail["contacts"][number];
 
@@ -26,7 +28,8 @@ export default function CompanyProfile({ id }: { id: string }) {
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
-  const canMutate = canAccessProspecting(getCachedCurrentUser()?.role ?? "READ_ONLY");
+  const role = getCachedCurrentUser()?.role ?? "READ_ONLY";
+  const canMutate = canAccessProspecting(role);
 
   const load = useCallback(() => {
     return api
@@ -103,8 +106,13 @@ export default function CompanyProfile({ id }: { id: string }) {
       </p>
       <CrmPageHeader
         title={company.legalName}
-        subtitle={[company.companyNumber, company.domain].filter(Boolean).join(" · ") || "Company"}
+        subtitle={[company.isClient ? "Client account" : null, company.companyNumber, company.domain].filter(Boolean).join(" · ") || "Company"}
       />
+      <div className="grid gap-6 lg:grid-cols-2">
+        <ClientAccountPanel company={company} role={role} onChanged={load} />
+        <AccountTermsPanel company={company} onChanged={load} />
+      </div>
+      <AccountMattersPanel company={company} canCreate={isOpsRole(role)} />
       <div className="grid gap-6 lg:grid-cols-2">
         <CrmPanel title="Company">
           <dl className="space-y-3 text-sm">

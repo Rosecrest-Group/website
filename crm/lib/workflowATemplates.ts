@@ -1,5 +1,5 @@
 export type WorkflowALevel = 1 | 2 | 3;
-export type WorkflowSendGroup = "workflow_a" | "post_payment";
+export type WorkflowSendGroup = "workflow_a" | "post_payment" | "cpr35";
 export type WorkflowSendRecipient = "customer" | "agent" | "surveyor";
 export type WorkflowSendCc = "surveyor";
 
@@ -19,6 +19,14 @@ export type PostPaymentCatalogEntry = {
   requireReport?: boolean;
 };
 
+export type Cpr35CatalogEntry = {
+  name: string;
+  label: string;
+  channel: "EMAIL" | "SMS";
+  /** Asks for the fee before sending and saves it as the lead's quote. */
+  askQuote?: boolean;
+};
+
 export type WorkflowSendCatalogEntry = {
   name: string;
   label: string;
@@ -28,7 +36,26 @@ export type WorkflowSendCatalogEntry = {
   level?: WorkflowALevel;
   ccRecipient?: WorkflowSendCc;
   requireReport?: boolean;
+  askQuote?: boolean;
 };
+
+/**
+ * CPR35 client templates sent by hand from a CPR35 lead (spec 5.1, 10.1, 10.5). The rest of the
+ * CPR35 sequence is sent automatically from the job once the client has paid.
+ */
+export const CPR35_LEAD_TEMPLATE_CATALOG: Cpr35CatalogEntry[] = [
+  {
+    name: "CPR35 B2C – Quotation and Payment (10.1)",
+    label: "Quotation and payment (email)",
+    channel: "EMAIL",
+    askQuote: true,
+  },
+  {
+    name: "CPR35 B2C – Outstanding Documents Follow Up (10.5)",
+    label: "Outstanding documents follow-up (email)",
+    channel: "EMAIL",
+  },
+];
 
 /** Canonical MessageTemplate.name values for Master Workflow A (L1–L3). */
 export const WORKFLOW_A_TEMPLATE_CATALOG: WorkflowACatalogEntry[] = [
@@ -107,6 +134,11 @@ export const WORKFLOW_SEND_TEMPLATE_CATALOG: WorkflowSendCatalogEntry[] = [
   ...POST_PAYMENT_TEMPLATE_CATALOG.map((entry) => ({
     ...entry,
     group: "post_payment" as const,
+  })),
+  ...CPR35_LEAD_TEMPLATE_CATALOG.map((entry) => ({
+    ...entry,
+    group: "cpr35" as const,
+    recipient: "customer" as const,
   })),
 ];
 

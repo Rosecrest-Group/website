@@ -5,14 +5,18 @@ import {
   AlertCircle,
   Ban,
   Banknote,
+  Bot,
   Check,
   CheckCheck,
   ChevronDown,
   Clock3,
   Eye,
+  Headset,
+  Lock,
   Mail,
   Maximize2,
   MessageSquare,
+  MessagesSquare,
   Minus,
   OctagonPause,
   Phone,
@@ -23,6 +27,7 @@ import {
   Play,
   Reply,
   StickyNote,
+  User,
   X,
 } from "lucide-react";
 import { api } from "@/crm/lib/api";
@@ -33,6 +38,7 @@ import CrmModal from "@/crm/components/ui/CrmModal";
 import PrimaryButton from "@/crm/components/ui/PrimaryButton";
 import SecondaryButton from "@/crm/components/ui/SecondaryButton";
 import TextField from "@/crm/components/ui/TextField";
+import { documentNameFromUrl, isStoredDocumentHref } from "@/crm/components/DocumentLinkOpener";
 import EmailChipInput from "@/crm/components/ui/EmailChipInput";
 import EmailToField from "@/crm/components/ui/EmailToField";
 import {
@@ -58,6 +64,7 @@ import {
 } from "@/crm/lib/formatChatTime";
 import { linkifyText } from "@/crm/lib/formatMessageBody";
 import { messagePreviewSnippet } from "@/crm/lib/leadNotes";
+import { isLiveChatMessage, liveChatSpeaker } from "@/crm/lib/liveChat";
 import {
   isDesignedEmailHtml,
   parseWhatsAppFormatting,
@@ -67,7 +74,6 @@ import { scrollChatContainerToBottom } from "@/crm/lib/scrollChatThread";
 import { parseTrailingMediaUrls } from "@/crm/lib/messageMediaAttachments";
 import { cadenceStopTooltip } from "@/crm/lib/cadenceStopReason";
 import { callDirectionLabel, resolveCallDirection } from "@/crm/lib/callDisplay";
-import SelectField from "@/crm/components/ui/SelectField";
 import { usePhone } from "@/crm/lib/phoneContext";
 import { refreshInboxUnreadCount } from "@/crm/lib/useInboxUnreadCount";
 import {
@@ -97,7 +103,15 @@ const CACHE_FRESH_MS = 30_000;
 function channelLabel(channel: string) {
   if (channel === "EMAIL") return "Email";
   if (channel === "WHATSAPP") return "WhatsApp";
+  if (channel === "LIVE_CHAT") return "Live chat";
   return "SMS";
+}
+
+/** Channels the composer can send on. Live chat lines are a record and never set the composer. */
+function composerChannelFor(message: Message): Channel | null {
+  return message.channel === "EMAIL" || message.channel === "SMS" || message.channel === "WHATSAPP"
+    ? message.channel
+    : null;
 }
 
 function displayAddress(address?: string | null): string | null {
@@ -475,10 +489,17 @@ function MessageBody({
     return (
       <div className="space-y-2">
         {text ? content : null}
-        {mediaUrls.map((url) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img key={url} src={url} alt="" className="max-h-48 max-w-full rounded-xl object-contain" />
-        ))}
+        {mediaUrls.map((url) =>
+          isStoredDocumentHref(url) ? (
+            // A stored document (private): a link the CRM opens with a short-lived link.
+            <a key={url} href={url} target="_blank" rel="noreferrer" className={linkClass}>
+              {documentNameFromUrl(url)}
+            </a>
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={url} src={url} alt="" className="max-h-48 max-w-full rounded-xl object-contain" />
+          )
+        )}
       </div>
     );
   }
@@ -1031,26 +1052,41 @@ function ThreadBubble({
   onAddNote?: (message: Message) => void;
 }) {
   const isOutbound = message.direction === "OUTBOUND";
-  const authorName = isOutbound
-    ? message.author?.fullName?.trim() || "Rosecrest"
-    : customerName;
-  const ChannelIcon =
-    message.channel === "EMAIL" ? Mail : message.channel === "WHATSAPP" ? Phone : MessageSquare;
+  // A chat line is a record of what was said in Rokochat: it shows who spoke and cannot be replied to.
+  const isLiveChat = isLiveChatMessage(message);
+  const chatSpeaker = isLiveChat ? liveChatSpeaker(message) : null;
+  const authorName =
+    chatSpeaker ??
+    (isOutbound ? message.author?.fullName?.trim() || "Rosecrest" : customerName);
+  const ChatSpeakerIcon =
+    chatSpeaker === "AI agent" ? Bot : chatSpeaker === "Team" ? Headset : User;
+  const ChannelIcon = isLiveChat
+    ? MessagesSquare
+    : message.channel === "EMAIL"
+      ? Mail
+      : message.channel === "WHATSAPP"
+        ? Phone
+        : MessageSquare;
   // Inbound replies often quote designed cards; keep bubble padding so reply text isn't flush.
   const designedEmail =
     message.channel === "EMAIL" && isOutbound && isDesignedEmailHtml(message.body);
-  const addressLabel = counterpartAddressLabel(message, isOutbound);
+  // Chat lines carry labels, not real addresses, in from/to.
+  const addressLabel = isLiveChat ? null : counterpartAddressLabel(message, isOutbound);
 
   return (
     <div className={cn("group flex gap-2", isOutbound ? "flex-row-reverse" : "flex-row")}>
       <div
         className={cn(
           "flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold",
-          isOutbound ? "bg-(--color-primary) text-white" : "bg-brand-muted text-brand"
+          isLiveChat
+            ? "bg-teal-100 text-teal-800"
+            : isOutbound
+              ? "bg-(--color-primary) text-white"
+              : "bg-brand-muted text-brand"
         )}
         aria-hidden
       >
-        {initialsFromName(authorName)}
+        {isLiveChat ? <ChatSpeakerIcon className="size-4" /> : initialsFromName(authorName)}
       </div>
 
       <div
@@ -1072,7 +1108,8 @@ function ThreadBubble({
               "inline-flex items-center gap-1",
               message.channel === "WHATSAPP" && "text-emerald-600",
               message.channel === "SMS" && "text-orange-500",
-              message.channel === "EMAIL" && "text-indigo-500"
+              message.channel === "EMAIL" && "text-indigo-500",
+              isLiveChat && "text-teal-700"
             )}
           >
             <ChannelIcon className="size-3" aria-hidden />
@@ -1082,7 +1119,16 @@ function ThreadBubble({
             )}
           </span>
           <span>{formatChatTime(messageTimestamp(message))}</span>
-          {isOutbound && (
+          {isLiveChat && (
+            <span
+              className="inline-flex items-center gap-1 text-[11px] font-medium text-(--color-tc-30)"
+              title="Recorded from the website live chat. It cannot be replied to from here."
+            >
+              <Lock className="size-3 shrink-0" aria-hidden />
+              Read only
+            </span>
+          )}
+          {isOutbound && !isLiveChat && (
             <MessageDeliveryStatus
               status={message.status}
               channel={message.channel}
@@ -1107,9 +1153,14 @@ function ThreadBubble({
                 ? "border border-indigo-200 bg-indigo-100 text-indigo-950 [&_a]:text-indigo-700"
                 : "border-indigo-100 bg-indigo-50/80"),
             designedEmail && "border border-(--color-line) bg-white text-(--color-ink)",
+            isLiveChat &&
+              (isOutbound
+                ? "border border-teal-200 bg-teal-50 text-teal-950 [&_a]:text-teal-800"
+                : "border-teal-100 bg-white"),
             isOutbound &&
               message.channel !== "SMS" &&
               message.channel !== "EMAIL" &&
+              !isLiveChat &&
               "text-white [&_a]:text-white",
             !isOutbound && !designedEmail && "text-(--color-tc-40)"
           )}
@@ -1137,7 +1188,7 @@ function ThreadBubble({
               isOutbound && "flex-row-reverse"
             )}
           >
-            {onReply ? (
+            {onReply && !isLiveChat ? (
               <button
                 type="button"
                 onClick={() => onReply(message)}
@@ -1251,8 +1302,7 @@ export default function LeadMessageThread({
   const [error, setError] = useState("");
   const [composeCollapsed, setComposeCollapsed] = useState(true);
   const [composeExpanded, setComposeExpanded] = useState(false);
-  const { teamConnectEnabled, teamConnectNumbers, selectedPhoneDocId, setSelectedPhoneDocId, dialpadEnabled } =
-    usePhone();
+  const { smsEnabled, smsFromNumber, dialpadEnabled } = usePhone();
   const scrollRef = useRef<HTMLDivElement>(null);
   const hasScrolledToBottomRef = useRef(false);
   const composeRef = useRef<MessageRichComposeHandle>(null);
@@ -1434,22 +1484,15 @@ export default function LeadMessageThread({
         if (!cancelled) setLoading(false);
       }
 
-      if ((!teamConnectEnabled && !dialpadEnabled) || cancelled) return;
+      if (!dialpadEnabled || cancelled) return;
 
       // Defer provider sync so first paint isn't blocked.
       await new Promise((resolve) => window.setTimeout(resolve, 1500));
       if (cancelled) return;
 
       try {
-        const [sms, calls] = await Promise.all([
-          teamConnectEnabled
-            ? api.syncLeadSmsFromTeamConnect(leadId).catch(() => ({ synced: 0 }))
-            : Promise.resolve({ synced: 0 }),
-          dialpadEnabled
-            ? api.syncLeadCallsFromDialpad(leadId).catch(() => ({ synced: 0 }))
-            : Promise.resolve({ synced: 0 }),
-        ]);
-        if (cancelled || (!sms.synced && !calls.synced)) return;
+        const calls = await api.syncLeadCallsFromDialpad(leadId).catch(() => ({ synced: 0 }));
+        if (cancelled || !calls.synced) return;
         const take = Math.max(
           MESSAGE_PAGE_SIZE,
           getCachedLeadThread(leadId)?.messages.length ?? 0
@@ -1480,7 +1523,7 @@ export default function LeadMessageThread({
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- reload when lead / messaging providers change
-  }, [leadId, teamConnectEnabled, dialpadEnabled, revalidateSeed, hostedThread]);
+  }, [leadId, dialpadEnabled, revalidateSeed, hostedThread]);
 
   useEffect(() => {
     if (!hostedThread) return;
@@ -1538,18 +1581,20 @@ export default function LeadMessageThread({
   }
 
   function openComposer(message?: Message | null) {
-    setTargetMessage(message ?? null);
+    // A live chat line is never a reply target: the composer only sends email, SMS and WhatsApp.
+    const replyTarget = message && !isLiveChatMessage(message) ? message : null;
+    setTargetMessage(replyTarget);
     setComposeCollapsed(false);
     setError("");
-    if (message) {
-      const nextChannel = (message.channel as Channel) || "EMAIL";
+    if (replyTarget) {
+      const nextChannel = composerChannelFor(replyTarget) ?? "EMAIL";
       setChannel(nextChannel);
       if (nextChannel === "EMAIL") {
-        setSubject(suggestEmailSubject(sortedMessages, message));
-        const direction = message.direction?.toUpperCase();
+        setSubject(suggestEmailSubject(sortedMessages, replyTarget));
+        const direction = replyTarget.direction?.toUpperCase();
         if (direction !== "OUTBOUND") {
           const matched = matchEmailToKind(
-            message.fromAddress,
+            replyTarget.fromAddress,
             emailToOptions,
             emailContacts.customerEmail
           );
@@ -1592,9 +1637,6 @@ export default function LeadMessageThread({
     const silent = opts?.silent ?? false;
     if (!silent) setLoading(true);
     try {
-      const smsPromise = teamConnectEnabled
-        ? api.syncLeadSmsFromTeamConnect(leadId).catch(() => undefined)
-        : Promise.resolve(undefined);
       const callsPromise = dialpadEnabled
         ? api.syncLeadCallsFromDialpad(leadId).catch(() => undefined)
         : Promise.resolve(undefined);
@@ -1608,8 +1650,8 @@ export default function LeadMessageThread({
       });
       if (!silent) setLoading(false);
 
-      const [sms, calls] = await Promise.all([smsPromise, callsPromise]);
-      if (sms?.synced || calls?.synced) {
+      const calls = await callsPromise;
+      if (calls?.synced) {
         const thread = await fetchLeadThreadPage(leadId, take);
         applyMessagePage(thread.pageResult, "replace", {
           notes: thread.notes,
@@ -1624,14 +1666,14 @@ export default function LeadMessageThread({
 
   useEffect(() => {
     if (hostedThread) return;
-    if (!teamConnectEnabled && !dialpadEnabled) return;
+    if (!smsEnabled && !dialpadEnabled) return;
     const tick = () => {
       if (document.visibilityState !== "visible") return;
       void refreshMessages({ silent: true });
     };
     const timer = window.setInterval(tick, 60_000);
     return () => window.clearInterval(timer);
-  }, [leadId, teamConnectEnabled, dialpadEnabled, hostedThread]);
+  }, [leadId, smsEnabled, dialpadEnabled, hostedThread]);
 
   const composePlaceholder =
     channel === "EMAIL"
@@ -1666,9 +1708,7 @@ export default function LeadMessageThread({
     </>
   );
 
-  const smsNumbers = teamConnectNumbers.filter((n) => n.smsEnabled && n.status === "active");
-  const showSmsNumberSelector =
-    channel === "SMS" && teamConnectEnabled && smsNumbers.length > 0;
+  const showSmsFromNumber = channel === "SMS" && smsEnabled && Boolean(smsFromNumber);
 
   async function handleSend() {
     const emailPayload = channel === "EMAIL" ? getEmailPayload(htmlBody) : null;
@@ -1707,10 +1747,6 @@ export default function LeadMessageThread({
         ...(sendFields.toAddress ? { toAddress: sendFields.toAddress } : {}),
         ...(sendFields.ccAddresses ? { ccAddresses: sendFields.ccAddresses } : {}),
         replyToMessageId: targetMessage?.id,
-        teamConnectPhoneDocId:
-          channel === "SMS" && teamConnectEnabled
-            ? selectedPhoneDocId ?? smsNumbers[0]?.phoneDocId
-            : undefined,
       };
       if (hostedThread && onHostedSend) {
         await onHostedSend(payload);
@@ -1943,22 +1979,8 @@ export default function LeadMessageThread({
               </div>
             )}
 
-            {showSmsNumberSelector && !composeExpanded && (
-              <div className="mb-3">
-                <SelectField
-                  id="lead-message-sms-number"
-                  label={smsNumbers.length > 1 ? "Send from" : "Sending from"}
-                  value={selectedPhoneDocId ?? smsNumbers[0]?.phoneDocId ?? ""}
-                  onChange={(e) => setSelectedPhoneDocId(e.target.value || null)}
-                  disabled={smsNumbers.length <= 1}
-                >
-                  {smsNumbers.map((n) => (
-                    <option key={n.phoneDocId} value={n.phoneDocId}>
-                      {n.label} ({n.smsNumber ?? n.voiceNumber})
-                    </option>
-                  ))}
-                </SelectField>
-              </div>
+            {showSmsFromNumber && !composeExpanded && (
+              <p className="mb-3 text-xs text-(--color-tc-30)">Sending from {smsFromNumber}</p>
             )}
 
             <div className={composeExpanded ? "hidden" : undefined}>
@@ -2042,20 +2064,8 @@ export default function LeadMessageThread({
               />
             </div>
           )}
-          {showSmsNumberSelector && (
-            <SelectField
-              id="lead-message-sms-number-expanded"
-              label={smsNumbers.length > 1 ? "Send from" : "Sending from"}
-              value={selectedPhoneDocId ?? smsNumbers[0]?.phoneDocId ?? ""}
-              onChange={(e) => setSelectedPhoneDocId(e.target.value || null)}
-              disabled={smsNumbers.length <= 1}
-            >
-              {smsNumbers.map((n) => (
-                <option key={n.phoneDocId} value={n.phoneDocId}>
-                  {n.label} ({n.smsNumber ?? n.voiceNumber})
-                </option>
-              ))}
-            </SelectField>
+          {showSmsFromNumber && (
+            <p className="text-xs text-(--color-tc-30)">Sending from {smsFromNumber}</p>
           )}
           <MessageRichCompose
             ref={expandedComposeRef}

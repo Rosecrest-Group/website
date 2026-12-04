@@ -34,11 +34,14 @@ Enforcement: sidebar + page redirects in the CRM UI; **API is authoritative** (`
 | Website (homebuyer booking) | `POST /api/v1/intake/leads/WEBSITE` |
 | Website contact form | `POST /api/v1/intake/leads/WEBSITE_CONTACT_FORM` |
 | Party Wall Tool | `POST /api/v1/intake/leads/PARTY_WALL_TOOL` |
+| Live chat (Rokochat) | `POST /api/v1/webhooks/rokochat` |
 | Manual (CRM) | `POST /api/v1/intake/leads/DIRECT` (authenticated) |
 
 Configure HMAC secrets in API env: `PINLOCAL_WEBHOOK_SECRET`, `COMPARE_MY_MOVE_WEBHOOK_SECRET`, etc.
 
 **Pinlocal:** Register your public intake URL with Pinlocal (must match `PINLOCAL_WEBHOOK_URL` exactly for signature verification). Pinlocal sends `multipart/form-data` or JSON with header `X-Pinlocal-Signature` (HMAC-SHA1, base64). The API responds with HTTP **200** on success (Pinlocal retries on other status codes). Webhook key comes from Pinlocal partner settings, not GHL.
+
+**Live chat (Rokochat):** Set up in CRM → Settings → Integrations → Live chat. Paste the address shown there into Rokochat → Developers → Connect a CRM, choose "Leads only", then paste the signing secret Rokochat shows once into the same panel and save. Nothing needs changing on the server. A chat becomes a lead (source "Live chat") when the visitor leaves an email. Full steps in [thirdparty.md](./thirdparty.md#live-chat-rokochat).
 
 **ReallyMoving:** Register **Push URL** in partner admin → Notification of leads. Use your **partner API key** as `REALLYMOVING_WEBHOOK_SECRET`. Signature: `HMAC-SHA256(api_key, timestamp + token)` in the POST body. HTTP **200** on success.
 

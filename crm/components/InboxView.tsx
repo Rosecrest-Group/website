@@ -8,6 +8,7 @@ import {
   Mail,
   MailOpen,
   MessageSquare,
+  MessagesSquare,
   Phone,
   Pin,
   PinOff,
@@ -42,6 +43,7 @@ import { prefetchLeadThreadWithActivities } from "@/crm/lib/loadLeadThread";
 import { leadToTaskLabel } from "@/crm/lib/taskForm";
 import { refreshInboxUnreadCount } from "@/crm/lib/useInboxUnreadCount";
 import type { InboxThread, LeadDetail, Message } from "@/crm/types";
+import { isLiveChatMessage, liveChatSpeaker } from "@/crm/lib/liveChat";
 import { cn } from "@/lib/utils";
 
 const INBOX_THREAD_MESSAGES: Message[] = [];
@@ -75,10 +77,21 @@ function messagePreview(body: string, channel: string): string {
   return text.length > 80 ? `${text.slice(0, 80)}…` : text;
 }
 
+/** List preview. A live chat line says who spoke, since it has no sender address to show. */
+function threadPreview(message: Message): string {
+  const preview = messagePreview(message.body, message.channel);
+  return isLiveChatMessage(message) ? `${liveChatSpeaker(message)}: ${preview}` : preview;
+}
+
 function channelIcon(channel: string) {
   if (channel === "EMAIL") return Mail;
   if (channel === "WHATSAPP") return Phone;
+  if (channel === "LIVE_CHAT") return MessagesSquare;
   return MessageSquare;
+}
+
+function channelBadgeLabel(channel: string): string {
+  return channel === "LIVE_CHAT" ? "LIVE CHAT" : channel;
 }
 
 function displayAddress(address?: string | null): string | null {
@@ -88,6 +101,8 @@ function displayAddress(address?: string | null): string | null {
 }
 
 function counterpartLabel(message: Message): string | null {
+  // Chat lines hold labels in from/to, and the preview already says who spoke.
+  if (isLiveChatMessage(message)) return null;
   const address = displayAddress(
     message.direction === "OUTBOUND" ? message.toAddress : message.fromAddress
   );
@@ -113,6 +128,11 @@ function channelBadgeClass(channel: string, direction?: string) {
       ? "bg-indigo-100 text-indigo-800 ring-1 ring-indigo-200"
       : "bg-indigo-50/80 text-indigo-600 ring-1 ring-indigo-100";
   }
+  if (channel === "LIVE_CHAT") {
+    return outbound
+      ? "bg-teal-100 text-teal-800 ring-1 ring-teal-200"
+      : "bg-teal-50/80 text-teal-700 ring-1 ring-teal-100";
+  }
   return "bg-(--color-nc-10) text-(--color-tc-30)";
 }
 
@@ -130,7 +150,7 @@ function threadMatchesQuery(thread: InboxThread, query: string): boolean {
   const q = query.trim().toLowerCase();
   if (!q) return true;
   const digits = q.replace(/\D/g, "");
-  const preview = messagePreview(thread.lastMessage.body, thread.lastMessage.channel);
+  const preview = threadPreview(thread.lastMessage);
   const fields = [
     thread.customerName,
     thread.propertyPostcode,
@@ -258,7 +278,7 @@ function InboxThreadRow({
             isUnread && "font-medium text-(--color-tc-40)"
           )}
         >
-          {messagePreview(thread.lastMessage.body, thread.lastMessage.channel)}
+          {threadPreview(thread.lastMessage)}
         </p>
         <div className="mt-1.5 flex items-center gap-2 text-[10px] text-(--color-tc-30)">
           <span
@@ -268,7 +288,7 @@ function InboxThreadRow({
             )}
           >
             {createElement(channelIconType, { className: "size-3", "aria-hidden": true })}
-            {thread.lastMessage.channel}
+            {channelBadgeLabel(thread.lastMessage.channel)}
           </span>
           {addressLabel && (
             <span className="truncate text-(--color-tc-40)">{addressLabel}</span>

@@ -7,7 +7,7 @@ import { LEAD_SOURCES } from "@/crm/lib/constants";
 import { channelLabel, urlHost, urlPath } from "@/crm/lib/attribution";
 
 const LEAD_PROVIDER_SOURCES = new Set(["PINLOCAL", "COMPARE_MY_MOVE", "REALLYMOVING", "GET_A_SURVEYOR", "THIRD_PARTY"]);
-const WEBSITE_SOURCES = new Set(["WEBSITE", "WEBSITE_CONTACT_FORM", "PARTY_WALL_TOOL"]);
+const WEBSITE_SOURCES = new Set(["WEBSITE", "WEBSITE_CONTACT_FORM", "PARTY_WALL_TOOL", "LIVE_CHAT"]);
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -31,6 +31,7 @@ export function noJourneyText(source: string): string {
   if (LEAD_PROVIDER_SOURCES.has(source)) {
     return `Came through a lead provider (${sourceLabel}), so there is no website journey.`;
   }
+  if (source === "LIVE_CHAT") return "Rokochat did not send where this visitor came from.";
   if (WEBSITE_SOURCES.has(source)) return "No website journey was recorded for this enquiry.";
   return "This lead didn't come through a website form, so there is no website journey.";
 }

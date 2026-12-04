@@ -13,6 +13,7 @@ import {
   BEDROOM_BAND_LABELS,
   CRM_BASE_PATH,
   LEAD_SOURCES,
+  leadSourceDisplay,
   LEAD_STAGE_LABELS,
   formatPropertyValueLabel,
   surveyLevelLabel,
@@ -262,7 +263,7 @@ export default function LeadsList({
       key: "source",
       header: "Source",
       render: (value) => (
-        <span className="text-sm text-ink-muted">{(value as string) || "—"}</span>
+        <span className="text-sm text-ink-muted">{leadSourceDisplay(value as string)}</span>
       ),
     },
     {

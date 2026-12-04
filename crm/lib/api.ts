@@ -62,6 +62,9 @@ import type {
   AuditLogEntry,
 
   DialpadIntegrationStatus,
+  RokochatIntegrationStatus,
+  RokochatLeadHandling,
+  RokochatSecretState,
   DialpadConfig,
   DialpadCallInitiateResult,
   DialpadCallsResult,
@@ -81,9 +84,7 @@ import type {
   CreateTaskPayload,
   UpdateTaskPayload,
   DashboardMyTasks,
-  TeamConnectNumber,
-  TeamConnectCallResult,
-  TeamConnectSmsSendResult,
+  SmsConfig,
   SalesIgniterNote,
   SalesIgniterContact,
   SalesIgniterContactSummary,
@@ -91,6 +92,10 @@ import type {
   SalesIgniterMessage,
   SalesIgniterOpportunity,
   SalesIgniterPipeline,
+  LegacyTeamConnectCall,
+  LegacyTeamConnectSummary,
+  LegacyTeamConnectThread,
+  LegacyTeamConnectThreadDetail,
   DumpOpportunitySyncChunkResult,
   DumpOpportunitySyncResult,
   DumpOpportunitySyncStatus,
@@ -115,7 +120,7 @@ type ApiResult<T> = { ok: true; data: T } | { ok: false; error: { code: string; 
 
 
 
-async function request<T>(
+export async function request<T>(
 
   path: string,
 
@@ -447,6 +452,23 @@ export const api = {
 
   getDialpadIntegrationStatus: () => request<DialpadIntegrationStatus>("/admin/integrations/dialpad"),
 
+  getRokochatIntegration: () => request<RokochatIntegrationStatus>("/admin/integrations/rokochat"),
+
+  updateRokochatLeadHandling: (payload: Partial<RokochatLeadHandling>) =>
+    request<RokochatLeadHandling>("/admin/integrations/rokochat/settings", {
+      method: "PUT",
+      body: JSON.stringify(payload),
+    }),
+
+  saveRokochatSecret: (secret: string) =>
+    request<RokochatSecretState>("/admin/integrations/rokochat/secret", {
+      method: "PUT",
+      body: JSON.stringify({ secret }),
+    }),
+
+  removeRokochatSecret: () =>
+    request<RokochatSecretState>("/admin/integrations/rokochat/secret", { method: "DELETE" }),
+
   getDialpadConfig: () => request<DialpadConfig>("/dialpad/config"),
 
   listDialpadCalls: (
@@ -704,6 +726,36 @@ export const api = {
   getSalesIgniterConversationMessages: (conversationId: string) =>
     request<{ conversationId: string; messages: SalesIgniterMessage[] }>(
       `/data-dump/conversations/${encodeURIComponent(conversationId)}/messages`
+    ),
+
+  getLegacyTeamConnectSummary: () =>
+    request<LegacyTeamConnectSummary>("/legacy/teamconnect/summary"),
+
+  listLegacyTeamConnectThreads: (params?: { page?: number; limit?: number; query?: string }) => {
+    const qs = new URLSearchParams();
+    if (params?.page) qs.set("page", String(params.page));
+    if (params?.limit) qs.set("limit", String(params.limit));
+    if (params?.query) qs.set("query", params.query);
+    const q = qs.toString();
+    return request<{
+      threads: LegacyTeamConnectThread[];
+      page: number;
+      limit: number;
+      hasMore: boolean;
+    }>(`/legacy/teamconnect/sms/threads${q ? `?${q}` : ""}`);
+  },
+
+  getLegacyTeamConnectThread: (peerNumber: string) =>
+    request<LegacyTeamConnectThreadDetail>(
+      `/legacy/teamconnect/sms/threads/${encodeURIComponent(peerNumber)}`
+    ),
+
+  listLegacyTeamConnectCalls: () =>
+    request<{ calls: LegacyTeamConnectCall[] }>("/legacy/teamconnect/calls"),
+
+  getLegacyTeamConnectRecordingUrl: (callId: string) =>
+    request<{ url: string; expiresInSeconds: number }>(
+      `/legacy/teamconnect/calls/${encodeURIComponent(callId)}/recording`
     ),
 
   listAdminUsers: (includeInactive = false) =>
@@ -1027,6 +1079,10 @@ export const api = {
   updateJob: (id: string, payload: Record<string, unknown>) =>
     request<Job>(`/jobs/${id}`, { method: "PATCH", body: JSON.stringify(payload) }),
 
+  /** Cancel a job; voidPayment also takes its money out of income. Never refunds in Stripe. */
+  cancelJob: (id: string, payload: { voidPayment: boolean; reason?: string }) =>
+    request<Job>(`/jobs/${id}/cancel`, { method: "POST", body: JSON.stringify(payload) }),
+
   updateJobStage: (id: string, stage: string, opts?: { skipTrigger?: boolean }) =>
     request<Job>(`/jobs/${id}/stage`, {
       method: "POST",
@@ -1196,48 +1252,15 @@ export const api = {
 
     mediaUrls?: string[];
 
-    teamConnectPhoneDocId?: string;
-
     replyToMessageId?: string;
 
   }) => request<Message>("/messages/send", { method: "POST", body: JSON.stringify(payload) }),
 
-  listTeamConnectNumbers: () =>
-    request<{
-      enabled: boolean;
-      numbers: TeamConnectNumber[];
-      defaultPhoneDocId: string | null;
-    }>("/teamconnect/numbers"),
+  getSmsConfig: () => request<SmsConfig>("/sms/config"),
 
-  placeTeamConnectCall: (payload: {
-    phoneDocId: string;
-    to: string;
-    agentPhone?: string;
-    leadId?: string;
-    jobId?: string;
-  }) =>
-    request<TeamConnectCallResult>("/teamconnect/calls", {
-      method: "POST",
-      body: JSON.stringify(payload),
-    }),
-
-  sendTeamConnectSms: (payload: {
-    phoneDocId: string;
-    to: string;
-    message: string;
-    leadId?: string;
-    jobId?: string;
-  }) =>
-    request<TeamConnectSmsSendResult>("/teamconnect/sms", {
-      method: "POST",
-      body: JSON.stringify(payload),
-    }),
-
-  syncLeadSmsFromTeamConnect: (leadId: string) =>
-    request<{ synced: number; deduped: number; total?: number; skipped?: boolean }>(
-      `/teamconnect/sms/sync/${leadId}`,
-      { method: "POST" }
-    ),
+  /** A 5-minute link to open a stored job or lead document (the bucket is private). */
+  documentLink: (url: string) =>
+    request<{ url: string }>("/documents/link", { method: "POST", body: JSON.stringify({ url }) }),
 
   uploadMessageMedia: async (file: File) => {
     const { fileToDataUrl } = await import("@/crm/lib/messageMediaAttachments");

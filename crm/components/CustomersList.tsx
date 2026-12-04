@@ -6,7 +6,7 @@ import { Check, Copy } from "lucide-react";
 import { api } from "@/crm/lib/api";
 import { getListPageCache, setListPageCache } from "@/crm/lib/listPageCache";
 import type { Customer } from "@/crm/types";
-import { LEAD_SOURCES } from "@/crm/lib/constants";
+import { LEAD_SOURCES, leadSourceDisplay } from "@/crm/lib/constants";
 import CrmPageContent from "@/crm/components/layout/CrmPageContent";
 import CrmPageHeader from "@/crm/components/layout/CrmPageHeader";
 import Table, { type Column } from "@/crm/components/ui/Table";
@@ -115,7 +115,7 @@ export default function CustomersList({
       key: "latestLead",
       header: "Source",
       render: (_, row) => (
-        <span className="text-sm text-ink-muted">{row.latestLead?.source ?? "—"}</span>
+        <span className="text-sm text-ink-muted">{leadSourceDisplay(row.latestLead?.source)}</span>
       ),
     },
     {

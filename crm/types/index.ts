@@ -1,3 +1,5 @@
+import type { Cpr35JobFields } from "./cpr35";
+
 export type UserRole =
   | "SUPER_ADMIN"
   | "ADMIN"
@@ -31,7 +33,10 @@ export type LeadSource =
   | "DIRECT_EMAIL"
   | "REFERRAL"
   | "OTHER"
-  | "DIRECT";
+  | "DIRECT"
+  | "THIRD_PARTY"
+  /** Rokochat live chat on the website. */
+  | "LIVE_CHAT";
 
 export type SurveyLevel = string;
 
@@ -460,6 +465,73 @@ export interface DumpInboxMessagesSyncChunkResult {
   lastSyncedAt?: string;
 }
 
+/** Team Connect archive (legacy_teamconnect_* tables), read-only. */
+export interface LegacyTeamConnectSummary {
+  smsTotal: number;
+  threadTotal: number;
+  callTotal: number;
+  recordingTotal: number;
+  lastExtractedAt: string | null;
+}
+
+export interface LegacyTeamConnectThread {
+  peerNumber: string;
+  messageCount: number;
+  lastAt: string | null;
+  lastBody: string | null;
+  lastDirection: string | null;
+  customerId: string | null;
+  leadId: string | null;
+  customerName: string | null;
+  email: string | null;
+}
+
+export interface LegacyTeamConnectSms {
+  id: string;
+  direction: string;
+  fromNumber: string;
+  toNumber: string;
+  body: string;
+  status: string | null;
+  source: string | null;
+  segments: number | null;
+  sentAt: string | null;
+  remoteCreatedAt: string | null;
+}
+
+export interface LegacyTeamConnectThreadDetail {
+  peerNumber: string;
+  customer: { id: string; name: string | null; email: string } | null;
+  leadId: string | null;
+  messages: LegacyTeamConnectSms[];
+  calls: Array<{
+    id: string;
+    status: string | null;
+    durationSeconds: number | null;
+    startedAt: string | null;
+    hasRecording: boolean;
+  }>;
+}
+
+export interface LegacyTeamConnectCall {
+  id: string;
+  direction: string;
+  fromNumber: string | null;
+  toNumber: string | null;
+  peerNumber: string | null;
+  status: string | null;
+  durationSeconds: number | null;
+  startedAt: string | null;
+  endedAt: string | null;
+  failedReason: string | null;
+  uiSource: string | null;
+  recordingDuration: number | null;
+  hasRecording: boolean;
+  customerId: string | null;
+  customerName: string | null;
+  leadId: string | null;
+}
+
 export interface DumpInboxSyncStatus {
   threadTotal: number;
   messageTotal: number;
@@ -534,6 +606,9 @@ export type CrmCompanyRow = {
   domain: string | null;
   lane: string;
   contactCount: number;
+  isClient?: boolean;
+  matterCount?: number;
+  tags?: import("./cpr35").SimpleTag[];
 };
 
 export type CrmCompanyDetail = CrmCompanyRow & {
@@ -548,6 +623,17 @@ export type CrmCompanyDetail = CrmCompanyRow & {
     roleTitle: string | null;
   }[];
   lists: { id: string; name: string; addedAt: string }[];
+  isClient: boolean;
+  clientSince: string | null;
+  billingContactName: string | null;
+  billingEmail: string | null;
+  accountNotes: string | null;
+  tags: import("./cpr35").SimpleTag[];
+  currentTerms: import("./cpr35").AccountTermsVersion | null;
+  termsHistory: import("./cpr35").AccountTermsVersion[];
+  termKeys: import("./cpr35").TermKey[];
+  canEditTerms: boolean;
+  matters: import("./cpr35").ClientAccountMatter[];
 };
 
 export interface LeadTag {
@@ -558,6 +644,10 @@ export interface LeadTag {
 
 export interface Lead {
   id: string;
+  /** CPR35 intake classification (CPR35 leads only). */
+  matterType?: import("./cpr35").MatterType | null;
+  matterTypeOther?: string | null;
+  scopeSummary?: string | null;
   source: LeadSource;
   sourceRef: string | null;
   stage: LeadStage;
@@ -767,42 +857,14 @@ export interface Message {
   failedAt?: string | null;
   toAddress?: string;
   fromAddress?: string;
-  teamConnectPhoneDocId?: string | null;
-  teamConnectMessageId?: string | null;
   replyToMessageId?: string | null;
   author?: { id: string; fullName: string } | null;
 }
 
-export interface TeamConnectNumber {
-  phoneDocId: string;
-  label: string;
-  voiceNumber: string;
-  smsNumber: string | null;
-  smsEnabled: boolean;
-  status: string;
-}
-
-export interface TeamConnectCallResult {
-  success: boolean;
-  callId: string;
-  callSid: string;
-  status: string;
-  phoneDocId: string;
-  from: string;
-  to: string;
-  agentPhone: string;
-  availableMinutesBefore?: number;
-  callLogId?: string;
-}
-
-export interface TeamConnectSmsSendResult {
-  success: boolean;
-  messageId: string;
-  status: string;
-  from: string;
-  to: string;
-  phoneDocId: string;
-  segmentsUsed: number;
+export interface SmsConfig {
+  enabled: boolean;
+  fromNumber: string | null;
+  repliesWebhookConfigured: boolean;
 }
 
 export interface CadenceRunInfo {
@@ -918,6 +980,8 @@ export interface LeadDetail extends Lead {
   possibleDuplicateLeads?: PossibleDuplicateLead[];
   /** Partner free-text notes (e.g. Pinlocal survey requirements). */
   intakeMessage?: string | null;
+  /** Live chats recorded against this lead, newest first. */
+  chats?: LeadChat[];
   intakeDocuments?: IntakeDocument[];
   signals?: LeadSignal[];
   b2bProspect?: {
@@ -932,6 +996,81 @@ export interface LeadDetail extends Lead {
   } | null;
 }
 
+export interface LeadChatMessage {
+  /** Rokochat's id for the message, when it sent one. */
+  id?: string;
+  /** visitor, agent (a teammate) or ai (the Rokochat AI agent). */
+  role: string;
+  text: string;
+  at: string;
+}
+
+/** One Rokochat conversation as stored on the lead's `chat.transcript` activity. */
+export interface LeadChat {
+  activityId: string;
+  createdAt: string;
+  rokoLeadId: string | null;
+  conversationId: string | null;
+  summary: string | null;
+  answers: Record<string, string>;
+  contact: { name?: string | null; email?: string; phone?: string | null; company?: string | null };
+  messages: LeadChatMessage[];
+  transcriptUrl: string | null;
+  /** ai_agent, teammate, offline_form or widget_form. */
+  capturedBy: string | null;
+  teamOnline: boolean | null;
+  /** False when the chat arrived outside the site's business hours; null when none are set. */
+  withinBusinessHours: boolean | null;
+  marketingConsent: boolean;
+  /**
+   * this_chat when the visitor typed the email in this chat; earlier_chat when it was carried
+   * over from an earlier chat in the same browser, which does not prove it is the same person.
+   */
+  emailSource?: "this_chat" | "earlier_chat" | null;
+  firstEventAt: string | null;
+  lastEventAt: string | null;
+}
+
+export interface RokochatLeadHandling {
+  startStage: "NEW" | "FOLLOWING_UP" | "IN_CONVERSATION";
+  assignToUserId: string | null;
+  duplicateHandling: "attach" | "create_and_flag";
+  startWorkflow: boolean;
+}
+
+export interface RokochatIntegrationEvent {
+  id: string;
+  externalId: string;
+  eventType: string | null;
+  status: string;
+  receivedAt: string;
+  error: string | null;
+  retryCount: number;
+  test: boolean;
+  action: string | null;
+  leadId: string | null;
+  leadName: string | null;
+}
+
+export interface RokochatSecretState {
+  configured: boolean;
+  /** "crm": pasted on the Integrations page. "server": set as a server variable. */
+  source: "crm" | "server" | null;
+  lastFour: string | null;
+  setAt: string | null;
+}
+
+export interface RokochatIntegrationStatus {
+  secretConfigured: boolean;
+  secret: RokochatSecretState;
+  webhookUrl: string;
+  lastEventAt: string | null;
+  lastLeadEventAt: string | null;
+  lastTestAt: string | null;
+  settings: RokochatLeadHandling;
+  recentEvents: RokochatIntegrationEvent[];
+}
+
 export interface IntakeDocument {
   id: string;
   type: string;
@@ -942,7 +1081,7 @@ export interface IntakeDocument {
   createdAt: string;
 }
 
-export interface Job {
+export interface Job extends Cpr35JobFields {
   id: string;
   jobNumber: string;
   stage: string;
@@ -1002,6 +1141,9 @@ export interface SnaggingItem {
 export interface JobDocument {
   id: string;
   type: string;
+  version?: number | null;
+  supersedesId?: string | null;
+  receivedAfterInspection?: boolean;
   filename: string;
   storageUrl: string;
   mimeType: string;
