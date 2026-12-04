@@ -47,6 +47,10 @@ export const services: CatalogService[] = [
     summary:
       "A brief condition report with traffic-light ratings for new builds and standard, unaltered homes built within the last 5–10 years.",
     serviceType: "RICS Home Survey Level 1",
+    price: {
+      from: 280.99,
+      note: "From £280.99 for a studio, including VAT. The final quotation depends on the property’s size, type, location and complexity.",
+    },
     audiences: ["homebuyers"],
     turnaround:
       "1–2 hours on site; report within 2 working days of the inspection. Express 48-hour report available.",
@@ -63,8 +67,12 @@ export const services: CatalogService[] = [
     name: "RICS Level 2 HomeBuyer Report",
     category: "survey",
     summary:
-      "The most common survey for conventional homes in reasonable condition, typically built within the last 30 years. Visual inspection, traffic-light ratings and advice on repairs and further investigation.",
+      "The most common survey for conventional homes in reasonable condition, typically built within the last 30 years. Generally visual and non-invasive inspection of accessible areas, traffic-light ratings and advice on repairs and further investigation.",
     serviceType: "RICS Home Survey Level 2",
+    price: {
+      from: 330.99,
+      note: "From £330.99 for a studio, including VAT. The final quotation depends on the property’s size, type, location and complexity.",
+    },
     audiences: ["homebuyers"],
     turnaround:
       "2–3 hours on site; report within 5 working days of the inspection (typically 3–5). Express 48-hour report available.",
@@ -83,8 +91,12 @@ export const services: CatalogService[] = [
     name: "RICS Level 3 Building Survey",
     category: "survey",
     summary:
-      "The most detailed survey, for older, altered, extended, listed or non-standard properties. Full defect analysis with repair advice and optional repair cost estimates.",
+      "The most detailed survey, for older, altered, extended, listed or non-standard properties. A more detailed assessment of construction, condition and defects, with more extensive repair and maintenance advice and repair cost estimates where applicable. Generally visual and non-invasive.",
     serviceType: "RICS Home Survey Level 3",
+    price: {
+      from: 550.99,
+      note: "From £550.99 for a studio, including VAT. The final quotation depends on the property’s size, type, location and complexity.",
+    },
     audiences: ["homebuyers", "homeowners"],
     turnaround:
       "Report within 5–7 working days of the inspection. Express 48-hour report available.",
@@ -103,12 +115,12 @@ export const services: CatalogService[] = [
     name: "Damp, mould and condensation inspection",
     category: "survey",
     summary:
-      "Independent on-site inspection to identify damp, mould and condensation, their causes and the remedial action needed, with photographs and a written report. Mould treatment is also available.",
+      "Independent, non-invasive inspection of damp, mould and condensation that records visible conditions and potential contributing factors, identifies likely causes where the findings support them, and recommends next steps, with photographs and a written report. Mould treatment is a separate service, quoted separately.",
     serviceType: "Damp and mould survey",
     audiences: ["landlords", "tenants", "homeowners", "councils", "housing-providers"],
     price: {
-      from: 450,
-      note: "Fast-track inspection at a fixed £450. Treatment is priced separately at £25 per m².",
+      from: 540,
+      note: "From £540 including VAT, subject to the property’s circumstances and the agreed scope of inspection. Treatment is priced separately at £25 per m² + VAT.",
     },
     intents: [
       "damp in my house",
@@ -164,7 +176,7 @@ export const services: CatalogService[] = [
     serviceType: "Expert witness report",
     audiences: ["legal", "tenants", "landlords"],
     turnaround:
-      "Draft report usually within 10–15 working days of instruction and inspection; urgent deadlines can be discussed.",
+      "The timetable is agreed in writing with the instructing solicitor before acceptance, taking account of any court directions.",
     intents: [
       "expert witness surveyor",
       "solicitor needs a surveyor report",

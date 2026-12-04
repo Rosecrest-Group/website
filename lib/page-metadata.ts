@@ -62,41 +62,41 @@ export const pageMetadata: Record<string, PageMeta> = {
     name: "Homebuyer surveys",
     title: "Homebuyer Survey London | Level 1, 2 & 3 Surveys Explained",
     description:
-      "Buying a property in London? We offer Level 1, 2 and 3 homebuyer surveys, helping you choose the right survey and avoid costly issues before you buy.",
+      "Buying in London? We offer RICS Level 1, 2 and 3 homebuyer surveys and help you choose the right one to understand the property’s condition before you buy.",
   },
   "/homebuyer/survey-level-1": {
     name: "RICS Level 1 Survey",
     title: "RICS Level 1 Survey London | Condition Report for Newer Homes",
     description:
-      "Get a RICS Level 1 Survey in London. Ideal for newer homes, our condition reports highlight defects using a clear traffic light system for peace of mind.",
+      "RICS Level 1 Survey in London for newer homes: a concise assessment of visible condition, using condition ratings to highlight significant defects.",
   },
   "/homebuyer/survey-level-2": {
     name: "RICS Level 2 Survey",
-    title: "RICS Level 2 Survey London | Homebuyer Report for Property Buyers",
+    title: "RICS Level 2 Survey London | Homebuyer Report from £330.99",
     description:
-      "Get a RICS Level 2 Survey in London. Our Homebuyer Reports highlight defects, risks and repairs, helping you make an informed property purchase decision.",
+      "RICS Level 2 Home Survey in London from £330.99 inc VAT for a studio. Condition ratings, repair advice and a Next Steps Action Plan. Get your fixed price.",
   },
   "/homebuyer/survey-level-3": {
     name: "RICS Level 3 Survey",
-    title: "RICS Level 3 Survey London | Building Survey for Older Properties",
+    title: "RICS Level 3 Building Survey London | From £550.99",
     description:
-      "Need a RICS Level 3 Survey in London? Our Building Surveys provide detailed defect analysis, repair advice and optional cost estimates for older or complex properties.",
+      "RICS Level 3 Building Survey in London (formerly a full structural survey) from £550.99 inc VAT for a studio, with repair cost estimates where applicable.",
   },
   "/landlord": {
     name: "Landlords",
-    title: "Housing Disrepair Surveys London | Landlord Compliance & Reports",
+    title: "Landlord & Property Owner Services London | Surveys, Damp & Mould",
     description:
-      "Dealing with housing disrepair or damp issues? We provide inspections, HHSRS reports and landlord advice across London to support compliance and disputes.",
+      "Inspections and reports for landlords and property owners in London: HHSRS assessments, damp and mould surveys, disrepair evidence and EPCs.",
   },
   "/legal": {
     name: "Legal professionals",
-    title: "Legal Property Inspections London | Independent Survey Reports",
+    title: "Expert Witness Surveyors London | CPR Part 35 Reports | Rosecrest",
     description:
       "Need a property inspection for a legal matter? We provide independent reports for housing claims, defects, damp, disputes and litigation across London.",
   },
   "/councils": {
     name: "Councils & housing providers",
-    title: "Property Inspections for Councils | Surveys, Compliance & Reporting",
+    title: "Council & Social Housing Surveyors London | Rosecrest",
     description:
       "We support councils and housing providers with inspections, compliance reporting, damp and mould assessments, and asset management services across London.",
   },
@@ -116,7 +116,7 @@ export const pageMetadata: Record<string, PageMeta> = {
     name: "Damp and mould surveys",
     title: "Damp and Mould Survey London | Inspections, Reports & Treatment",
     description:
-      "Need a damp and mould survey in London? We provide inspections, clear reports and treatment support to identify causes, resolve issues and meet compliance.",
+      "Damp and mould surveys in London: a visual, non-invasive inspection and written report on the likely causes, with recommendations for remedial action.",
   },
   "/services/party-wall": {
     name: "Party wall surveyor",
@@ -244,6 +244,24 @@ export const pageMetadata: Record<string, PageMeta> = {
     title: "Which Survey Do I Need? Property Survey Guides | Rosecrest",
     description:
       "Plain-English comparisons from Rosecrest's surveyors: Level 1 vs 2 vs 3 surveys, homebuyer surveys vs mortgage valuations, party wall awards, damp and HHSRS.",
+  },
+  "/guides/level-2-vs-level-3-survey": {
+    name: "Level 2 vs Level 3 survey",
+    title: "Level 2 or Level 3 Survey? A Guide for London Buyers",
+    description:
+      "The two most common RICS surveys compared in plain English: what each inspection covers, what the report tells you, how long it takes and what it costs.",
+  },
+  "/guides/awaabs-law": {
+    name: "Awaab's Law explained",
+    title: "Awaab's Law Explained: Deadlines and Phase 2 | Rosecrest",
+    description:
+      "Awaab's Law sets legal deadlines for social landlords in England to fix hazards. Phase 1 and 2 timescales, and what is proposed for private landlords.",
+  },
+  "/guides/hhsrs": {
+    name: "HHSRS explained",
+    title: "HHSRS Explained: Hazards, Ratings & Inspections | Rosecrest",
+    description:
+      "How hazards are rated under the revised Housing Health and Safety Rating System in England since 23 June 2026, and what an HHSRS inspection involves.",
   },
   "/complaints-procedure": {
     name: "Complaints procedure",

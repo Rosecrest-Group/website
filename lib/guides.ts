@@ -62,9 +62,9 @@ export const guides: Guide[] = [
           "Depth",
           "A brief overview of condition, with traffic-light ratings",
           "A detailed visual inspection: defects, how urgent they are, and advice on repairs and further investigation",
-          "A full analysis of construction and condition, including what may happen if defects aren't repaired",
+          "A more detailed assessment of construction, condition and defects, with more extensive advice on repairs and maintenance",
         ],
-        ["Repair cost estimates", "No", "No", "Optional"],
+        ["Repair cost estimates", "No", "No", "Where applicable"],
         [
           "Valuation",
           "Ask us",
@@ -93,14 +93,14 @@ export const guides: Guide[] = [
         heading: "Why most buyers choose a Level 2",
         paragraphs: [
           "The Level 2 HomeBuyer Report is the most common choice for standard homes. The surveyor inspects the building inside and out, including walls, ceilings, roofs, gutters, windows and doors, and gives a visual appraisal of services such as heating, electricity, water and drainage.",
-          "The report flags urgent repairs and future maintenance, and notes planning, building control or other legal matters for your conveyancer. Where the surveyor can't reach a confident conclusion about part of the property, it recommends further investigation.",
+          "The report flags urgent repairs and future maintenance, and may flag planning, building control or other matters for your legal adviser to check; a home survey isn't a legal investigation. Where the surveyor can't reach a confident conclusion about part of the property, it recommends further investigation.",
           "You can add a valuation, a gas safety check or an Electrical Installation Condition Report (EICR) to a Level 2 for an extra fee.",
         ],
       },
       {
         heading: "When to choose a Level 3",
         paragraphs: [
-          "Choose a Level 3 Building Survey for older or heritage buildings, listed properties, homes that have been altered or extended, and anything you plan to renovate. It examines all accessible areas in more depth, explains defects and their likely consequences, and can include estimated repair costs to help you budget.",
+          "Choose a Level 3 Building Survey for older or heritage buildings, listed properties, homes that have been altered or extended, and anything you plan to renovate. It provides a more detailed assessment of the building's construction, condition and defects, including more extensive advice on repairs and maintenance and repair cost estimates where applicable. That additional detail can help identify visible signs of significant defects, assess their likely implications and highlight where further specialist investigation may be necessary before purchase.",
           "A valuation isn't included, but a separate, discounted valuation can be provided on request.",
         ],
       },
@@ -108,6 +108,7 @@ export const guides: Guide[] = [
         heading: "Things to know whichever level you choose",
         bullets: [
           "Our surveyors can't advise whether to go ahead with or withdraw from a purchase. The report gives you the information to decide.",
+          "Level 2 and Level 3 surveys are generally visual and non-invasive. Surveyors inspect accessible areas without opening up the building or carrying out destructive investigations.",
           "If you're worried about heat loss, insulation or damp, a thermographic survey can be added to a Level 2 or Level 3 for £175 including VAT.",
           "Every level is available with an Express 48-hour report if you're working to a tight timeline.",
         ],
@@ -238,7 +239,7 @@ export const guides: Guide[] = [
       rows: [
         [
           "What it does",
-          "Finds the type of damp, where it comes from and what's contributing to it",
+          "Assesses the likely causes of the damp or mould and identifies relevant visible defects",
           "Treats mould and the affected surfaces",
         ],
         [
@@ -246,7 +247,7 @@ export const guides: Guide[] = [
           "Photographs, findings and clear recommendations for remedial action",
           "Treated areas, priced by the size of the affected area",
         ],
-        ["Rosecrest price", "Fast-track inspection at a fixed £450", "£25 per m², quoted after the survey"],
+        ["Rosecrest price", "From £540 including VAT, subject to scope", "£25 per m² + VAT, quoted after the survey"],
         [
           "When to use it",
           "First, whenever the cause isn't certain or a tenant has raised a complaint",
@@ -267,14 +268,13 @@ export const guides: Guide[] = [
       {
         heading: "What a damp and mould inspection covers",
         paragraphs: [
-          "Our surveyors inspect the affected areas on site, identify the damp and mould conditions, and look at contributing factors such as ventilation or structural issues. Where appropriate we use moisture meters and thermal imaging to assess the extent of the problem.",
-          "The report includes photographs and clear recommendations for remedial action.",
+          "Our Damp, Mould and Condensation Survey involves a visual, non-invasive inspection of accessible areas, supported by photographs and relevant moisture readings where appropriate. The written report assesses the likely causes of the damp or mould, identifies relevant visible defects and provides recommendations for remedial action. Where the evidence is insufficient to establish the cause, the report will explain any limitations and recommend further specialist or intrusive investigation where necessary.",
         ],
       },
       {
         heading: "Landlords, tenants and Awaab's Law",
         paragraphs: [
-          "Damp and mould complaints need prompt, documented action. Awaab's Law sets timescales for social landlords to investigate and fix hazards such as damp and mould. An independent inspection gives you a dated record of the condition, the likely cause and the action needed.",
+          "Damp and mould complaints need prompt, documented action. Awaab's Law sets timescales for social landlords to investigate and fix hazards such as damp and mould. An independent inspection gives you a dated record of the visible condition, the likely causes where the findings support them, and the recommended next steps.",
         ],
       },
       {
@@ -288,12 +288,12 @@ export const guides: Guide[] = [
       {
         question: "Is black mould always caused by condensation?",
         answer:
-          "No. Condensation is a common cause, but mould can also follow a leak, rain getting in through a defect, or rising damp. An inspection finds which it is, so the fix addresses the cause.",
+          "No. Condensation is a common cause, but mould can also follow a leak, rain getting in through a defect, or rising damp. An inspection assesses which is most likely, based on the evidence available, and recommends further investigation where needed, so the fix addresses the cause.",
       },
       {
         question: "How much does a damp and mould inspection cost?",
         answer:
-          "Our fast-track damp and mould inspection is a fixed £450. Mould treatment is priced separately at £25 per m² of affected area.",
+          "Our Damp, Mould and Condensation Survey starts from £540 including VAT, subject to the property’s circumstances and the agreed scope of inspection. Mould treatment is priced separately at £25 per m² of affected area + VAT.",
       },
       {
         question: "Can you carry out the treatment as well as the report?",
@@ -495,7 +495,7 @@ export const guides: Guide[] = [
       {
         question: "How long does a CPR 35 expert report take?",
         answer:
-          "It depends on the complexity of the case. In most cases we aim to deliver a draft report within 10–15 working days of instruction and site inspection. Urgent instructions can be discussed.",
+          "It depends on the complexity of the case. The timetable is agreed in writing with the instructing solicitor before acceptance, taking account of any court directions.",
       },
       {
         question: "Not sure which report you need?",
