@@ -128,7 +128,7 @@ export function Testimonial({
 }: {
   quote: string;
   name: string;
-  role: string;
+  role?: string;
   className?: string;
 }) {
   return (
@@ -141,7 +141,8 @@ export function Testimonial({
       <Quote aria-hidden="true" className="h-8 w-8 fill-teal-tint text-teal" strokeWidth={1.8} />
       <blockquote className="m-0 text-[17px] leading-[1.6] text-ink md:text-lg">“{quote}”</blockquote>
       <figcaption className="text-[15px] text-muted-ink">
-        <b className="text-ink">{name}</b> · {role}
+        <b className="text-ink">{name}</b>
+        {role ? <> · {role}</> : null}
       </figcaption>
     </figure>
   );
@@ -174,10 +175,14 @@ export function NavyBand({
 }
 
 /** A question with a plain-text answer (used for FAQPage structured data) and optional rich content for the page. */
-export type PageFaq = FAQItem & { content?: React.ReactNode };
+/** `blocks`: `content` is already paragraphs, so it isn't wrapped in another <p>. */
+export type PageFaq = FAQItem & { content?: React.ReactNode; blocks?: boolean };
 
 export function toFaqList(items: PageFaq[]): FaqItem[] {
-  return items.map((item) => ({ q: item.question, a: <p>{item.content ?? item.answer}</p> }));
+  return items.map((item) => ({
+    q: item.question,
+    a: item.blocks && item.content ? item.content : <p>{item.content ?? item.answer}</p>,
+  }));
 }
 
 export function toFaqSchema(items: PageFaq[]): FAQItem[] {

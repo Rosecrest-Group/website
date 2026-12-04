@@ -188,7 +188,7 @@ export default function InstructionForm({
           disabled={isSubmitting}
           className="min-h-12 cursor-pointer rounded-xl border-0 bg-teal px-6 py-4 text-base font-bold text-white hover:bg-teal-dark disabled:opacity-60"
         >
-          {isSubmitting ? "Sending…" : "Instruct an Inspection"}
+          {isSubmitting ? "Sending…" : "Submit Expert Witness Enquiry"}
         </button>
       </div>
       <span className="text-[13px] text-muted-ink">

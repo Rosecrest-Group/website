@@ -90,7 +90,7 @@ export const pageMetadata: Record<string, PageMeta> = {
   },
   "/legal": {
     name: "Legal professionals",
-    title: "Legal Property Inspections London | Independent Survey Reports",
+    title: "Expert Witness Surveyors London | CPR Part 35 Reports | Rosecrest",
     description:
       "Need a property inspection for a legal matter? We provide independent reports for housing claims, defects, damp, disputes and litigation across London.",
   },

@@ -26,6 +26,9 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 7. **Capital letters on the homepage pathways (/ #3 to #6, #12).** Four of the five pathway titles use title case ("I’m a Landlord or Property Owner"). The first ("I’m buying a property") uses sentence case, as written in the review. Should they all match, and which style?
 8. **"Trusted advisors" elsewhere.** The review removed "trusted advisors" from the homepage as promotional. It still appears in the header menu on every page and on pages not yet reviewed (/contact, /faqs, the Level 2 vs 3 guide) and in the "Speak with our team" card on /homebuyer. Change it everywhere now, or wait for those reviews?
 
+10. **Expert witness enquiry form and CRM routing (/legal #23, #33).** The review proposes a rebuilt instruction form: instructing party, whether they have instructed Rosecrest before, nature of enquiry, property postcode, inspection and report deadlines, and new dropdown lists. It also asks the CRM to tell new B2B clients, existing B2B clients, private enquiries, reinspections, single joint expert appointments and panel arrangements apart, and to link existing clients to their account. The form feeds the CRM’s CPR35 intake, so this is a build on both the website and the CRM. Should it be done before launch, or straight after? The law firms section’s "Discuss Working With Rosecrest" button would use the same form.
+11. **"Solicitor or legal professional" in the header (/legal #1).** The review renames the legal pathway "Expert Witness & Legal Instructions" so it doesn’t shut out landlords and tenants. The breadcrumb now says that. The pathway bar in the header of inner pages still says "Solicitor or legal professional", and the footer says "Solicitors & Legal Professionals" (from the homepage review). Change those too?
+
 **Reminders**
 
 9. **Awaab’s Law section (/landlord #13).** The review asks for this to be checked again after the government consultation closes on 18 December 2026.
@@ -2732,7 +2735,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #1 · 2026-11-30 · id `cmx3eer5y000xqi01oqbbj0vn`
 
-**Status:** To do
+**Status:** Applied: search title and breadcrumb (Expert Witness & Legal Instructions). The homepage pathway already reads "I Need an Independent Expert". **Open:** the header bar on inner pages still says "Solicitor or legal professional" (Questions for Rosecrest, 11).
 
 **On the text:**
 
@@ -2786,7 +2789,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #2 · 2026-11-30 · id `cmx3ev85q0015qi01vkv4b7w4`
 
-**Status:** To do
+**Status:** Applied (legal commit).
 
 **On the text:**
 
@@ -2810,7 +2813,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #3 · 2026-11-30 · id `cmx3ew7it0017qi01povxp68u`
 
-**Status:** To do
+**Status:** Applied (legal commit).
 
 **On the text:**
 
@@ -2834,7 +2837,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #4 · 2026-11-30 · id `cmx3exd890019qi0112mczjnv`
 
-**Status:** To do
+**Status:** Applied (legal commit).
 
 **On the text:**
 
@@ -2852,7 +2855,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #5 · 2026-11-30 · id `cmx3ezqwi001bqi01zzc8sgxy`
 
-**Status:** To do
+**Status:** Applied (legal commit).
 
 **On the text:**
 
@@ -2877,7 +2880,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #6 · 2026-11-30 · id `cmx3f1imd001dqi018e2w0j4b`
 
-**Status:** To do
+**Status:** Applied (legal commit).
 
 **On the text:**
 
@@ -2897,7 +2900,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #7 · 2026-11-30 · id `cmx3f2zc7001fqi01tb406bw7`
 
-**Status:** To do
+**Status:** Applied (legal commit).
 
 **On the text:**
 
@@ -2921,7 +2924,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #8 · 2026-11-30 · id `cmx3f3zxn001hqi011ppjmbgy`
 
-**Status:** To do
+**Status:** Applied (legal commit).
 
 **On the text:**
 
@@ -2941,7 +2944,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #9 · 2026-11-30 · id `cmx3f4mka001jqi018c5839pv`
 
-**Status:** To do
+**Status:** Applied (legal commit).
 
 **On the text:**
 
@@ -2961,7 +2964,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #10 · 2026-11-30 · id `cmx3f55e2001lqi01bxos1uvk`
 
-**Status:** To do
+**Status:** Applied (legal commit).
 
 **On the text:**
 
@@ -2983,7 +2986,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #11 · 2026-11-30 · id `cmx3f6t8s001nqi016pvetxff`
 
-**Status:** To do
+**Status:** Applied (legal commit).
 
 **On the text:**
 
@@ -3005,7 +3008,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #12 · 2026-11-30 · id `cmx3f7sse001pqi01rj6l9bw8`
 
-**Status:** To do
+**Status:** Applied (legal commit).
 
 **On the text:**
 
@@ -3025,7 +3028,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #13 · 2026-11-30 · id `cmx3f9rgq001rqi01ydt15yk8`
 
-**Status:** To do
+**Status:** Applied (legal commit).
 
 **On the text:**
 
@@ -3047,7 +3050,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #14 · 2026-11-30 · id `cmx3g611t001tqi01jx7f2b5x`
 
-**Status:** To do
+**Status:** Applied, plus the new Suitably Qualified Experts card (five credential cards now).
 
 **On the text:**
 
@@ -3086,7 +3089,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #15 · 2026-11-30 · id `cmx3gp6po001yqi01qgmrt756`
 
-**Status:** To do
+**Status:** Applied (legal commit).
 
 **On the text:**
 
@@ -3112,7 +3115,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #16 · 2026-11-30 · id `cmx3gpp2v0020qi01peh5q5m6`
 
-**Status:** To do
+**Status:** Applied (legal commit).
 
 **On the text:**
 
@@ -3136,7 +3139,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #17 · 2026-11-30 · id `cmx3gr8n10022qi01v4n35x4v`
 
-**Status:** To do
+**Status:** Overall comment. Carried out through #18 to #22.
 
 **On the text:**
 
@@ -3150,7 +3153,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #18 · 2026-11-30 · id `cmx3gwybw0024qi01swdi6uxc`
 
-**Status:** To do
+**Status:** Applied (legal commit).
 
 **On the text:**
 
@@ -3170,7 +3173,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #19 · 2026-11-30 · id `cmx3gxdlw0026qi01a21jlt68`
 
-**Status:** To do
+**Status:** Applied (legal commit).
 
 **On the text:**
 
@@ -3190,7 +3193,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #20 · 2026-11-30 · id `cmx3gy3ve0028qi016hru1tex`
 
-**Status:** To do
+**Status:** Applied (legal commit).
 
 **On the text:**
 
@@ -3210,7 +3213,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #21 · 2026-11-30 · id `cmx3gywmd002aqi01umu8qu73`
 
-**Status:** To do
+**Status:** Applied (legal commit).
 
 **On the text:**
 
@@ -3230,7 +3233,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #22 · 2026-11-30 · id `cmx3gzhrd002dqi01mswuvyhz`
 
-**Status:** To do
+**Status:** Applied (legal commit).
 
 **On the text:**
 
@@ -3252,7 +3255,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #23 · 2026-11-30 · id `cmx3h0cmh002fqi01lrw3wshn`
 
-**Status:** To do
+**Status:** Applied: Legal Aid wording and button, and the new Expert Witness Services for Law Firms section after Legal Aid. **Open:** its button goes to the instruction form for now. The review asks for a dedicated B2B enquiry option (Questions for Rosecrest, 10).
 
 **On the text:**
 
@@ -3327,7 +3330,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #24 · 2026-11-30 · id `cmx3h94lo002nqi01xw0ezpsn`
 
-**Status:** To do
+**Status:** Applied: new heading and introduction. Attribution is now "DIN Solicitors" without "Trusted Solicitors for Claims". The testimonial itself is unchanged, word for word.
 
 **On the text:**
 
@@ -3363,7 +3366,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #25 · 2026-11-30 · id `cmx3h9vv1002pqi015qvx7h2w`
 
-**Status:** To do
+**Status:** Applied (legal commit).
 
 **On the text:**
 
@@ -3383,7 +3386,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #26 · 2026-11-30 · id `cmx3hrjy1002tqi01an3d0228`
 
-**Status:** To do
+**Status:** Applied (legal commit).
 
 **On the text:**
 
@@ -3411,7 +3414,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #27 · 2026-11-30 · id `cmx3tl4oc000bp601nqt2jz9q`
 
-**Status:** To do
+**Status:** Applied (legal commit).
 
 **On the text:**
 
@@ -3431,7 +3434,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #28 · 2026-11-30 · id `cmx3tm5ef000dp601jcyxr9x8`
 
-**Status:** To do
+**Status:** Applied (legal commit).
 
 **On the text:**
 
@@ -3453,7 +3456,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #29 · 2026-11-30 · id `cmx3tmxgp000fp601lq7rj2vu`
 
-**Status:** To do
+**Status:** Applied (legal commit).
 
 **On the text:**
 
@@ -3473,7 +3476,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #30 · 2026-11-30 · id `cmx3tokgd000hp601yf1t7blk`
 
-**Status:** To do
+**Status:** Applied (legal commit).
 
 **On the text:**
 
@@ -3495,7 +3498,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #31 · 2026-11-30 · id `cmx3tq7ul000jp601zyw8g9lt`
 
-**Status:** To do
+**Status:** Applied: reworded answer plus nine new FAQs (15 in total).
 
 **On the text:**
 
@@ -3669,7 +3672,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #32 · 2026-11-30 · id `cmx3u6dei0013p601scoygl2u`
 
-**Status:** To do
+**Status:** Applied (legal commit).
 
 **On the text:**
 
@@ -3705,7 +3708,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #33 · 2026-11-30 · id `cmx3u99sa0015p6011xx9nc54`
 
-**Status:** To do
+**Status:** Partly applied: the button now reads "Submit Expert Witness Enquiry". **Open:** the rebuilt form (new fields and dropdowns) and the CRM routing (Questions for Rosecrest, 10).
 
 **On the text:**
 
@@ -3807,7 +3810,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /legal #34 · 2026-11-30 · id `cmx3udba1001bp6012022qtkl`
 
-**Status:** To do
+**Status:** Applied (legal commit).
 
 **On the text:**
 
