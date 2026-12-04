@@ -67,7 +67,10 @@ function Select({
   );
 }
 
-/** Solicitor instruction form on the legal page. Sends the lead to /api/enquiry. */
+/**
+ * Solicitor instruction form on the legal page. Sends the instruction to /api/instruction, which
+ * lands it in the CRM as a CPR35 lead with matter type, side, deadline and funding kept as fields.
+ */
 export default function InstructionForm({
   formName = "Legal page instruction",
   className,
@@ -100,26 +103,20 @@ export default function InstructionForm({
 
   const onSubmit = async (values: FormValues) => {
     setSubmitError(false);
-    const lines = [
-      `Expert witness instruction enquiry from ${values.firm}.`,
-      `Phone: ${values.phone}`,
-      values.matterType ? `Matter type: ${values.matterType}` : "",
-      values.side ? `Side: ${values.side}` : "",
-      values.deadline?.trim() ? `Deadline: ${values.deadline.trim()}` : "",
-      values.funding ? `Funding basis: ${values.funding}` : "",
-      values.details?.trim() ? `The matter in brief: ${values.details.trim()}` : "",
-    ];
-    const message = lines.filter(Boolean).join("\n");
-
     try {
-      const res = await fetch("/api/enquiry", {
+      const res = await fetch("/api/instruction", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...splitName(values.name),
           email: values.email,
           phone: values.phone,
-          message,
+          firm: values.firm,
+          matterType: values.matterType,
+          side: values.side,
+          deadline: values.deadline,
+          funding: values.funding,
+          details: values.details,
           attribution: getAttribution(formName),
         }),
       });
