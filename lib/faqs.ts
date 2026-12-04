@@ -227,23 +227,22 @@ const routeFAQs: Record<string, FAQItem[]> = {
         "Yes. We advise on, prepare, draft, review and serve notices: £50 per notice. See our party wall surveyors.",
     },
   ],
-  // Mirrors SURVEY_FAQ in components/site/homebuyer/survey-sections.tsx
-  // plus the areas question on app/(marketing)/homebuyer/page.tsx.
+  // Plain-text copy of HOMEBUYER_FAQ in app/(marketing)/homebuyer/page.tsx.
   "/homebuyer": [
     {
       question: "What is the difference between a Level 2 and a Level 3 survey?",
       answer:
-        "A Level 2 (Homebuyer Survey) suits modern and conventional properties, with condition ratings showing the urgency of any defects. A Level 3 (Building Survey) suits older, altered or non-standard buildings and provides a more detailed assessment of the building’s construction, condition and defects, including more extensive advice on repairs and maintenance and repair cost estimates where applicable. Both Level 2 and Level 3 surveys are generally visual and non-invasive. Surveyors inspect accessible areas without opening up the building or carrying out destructive investigations.",
+        "A Level 2 Home Survey is generally suitable for conventional properties in reasonable condition. It identifies visible defects, provides condition ratings and includes advice on repairs and maintenance. A Level 3 Home Survey is more comprehensive and particularly suitable for older, extended, altered or non-standard properties. It provides more detailed information about the property’s construction, defects, potential causes, repair requirements and estimated repair costs where applicable. Both surveys are generally visual and non-invasive. Your surveyor inspects accessible areas without opening up the building or carrying out destructive investigations.",
     },
     {
       question: "How long does a survey take?",
       answer:
-        "The duration of the survey depends on the size of the property. A Level 1 typically takes 1–2 hours and a Level 3 typically 2–3 hours. Larger or more complex properties take longer.",
+        "Our typical inspection times are: Level 1 Home Survey: 1–2 hours. Level 2 Home Survey: 2–3 hours. Level 3 Home Survey: 2–3 hours. Inspection times vary depending on the property’s size, age, condition and complexity. Larger or more complex properties may take longer.",
     },
     {
       question: "When will I receive my report?",
       answer:
-        "As standard, a Level 1 report is delivered within 2 working days, a Level 2 within 3–5 working days and a Level 3 within 5–7 working days of the inspection. Need it sooner? Choose the Express 48-Hour Report option when you check availability and get your fixed price.",
+        "Our standard report turnaround times are: Level 1 Home Survey: 2 working days. Level 2 Home Survey: 3–5 working days. Level 3 Home Survey: 5–7 working days. Turnaround times are calculated from the working day following your inspection, excluding weekends and bank holidays. Need your report sooner? Our Express 48-Hour Report option is available across all three survey levels. Simply select this option when checking availability and getting your fixed quote.",
     },
     {
       question: "Will I receive photographs in my report?",
@@ -252,22 +251,23 @@ const routeFAQs: Record<string, FAQItem[]> = {
     },
     {
       question: "Can you survey vacant or tenanted properties?",
-      answer: "Yes. We arrange access with the estate agent, seller or managing agent.",
+      answer:
+        "Yes. We survey vacant, occupied and tenanted properties. Once your booking is confirmed, our team will coordinate access with the estate agent, seller, managing agent or relevant party, subject to the necessary permissions.",
     },
     {
       question: "Why do you need the number of bedrooms?",
       answer:
-        "Your price is based on the property type and size. Choose the bedrooms and you’ll see your exact price before you book.",
+        "The number of bedrooms helps us determine the size of the property and calculate your survey fee, alongside its type, location and complexity. You’ll receive a fixed, VAT-inclusive quote before you book, so you know exactly what you’re paying. No hidden costs.",
     },
     {
       question: "Can the surveyor tell me whether to buy the property?",
       answer:
-        "No. Our surveyors cannot advise whether to proceed with or withdraw from the purchase. As section 8 of our Terms of Engagement puts it: “The report is intended to assist decision-making only. The decision to proceed, renegotiate, or withdraw from a purchase is the Client’s responsibility.”",
+        "Our surveyors provide independent and impartial advice about the property’s condition, defects and potential repair requirements within the scope of your chosen survey. Your report will help you understand what you’re buying and what you may need to consider before committing to the purchase. As outlined in section 8 of our Terms of Engagement, the final decision to proceed, renegotiate or withdraw from the purchase remains yours.",
     },
     {
       question: "Which areas do you cover?",
       answer:
-        "We carry out RICS surveys across London and areas within the M25. Check your postcode on our areas we cover page.",
+        "We carry out home surveys across all 32 London boroughs, the City of London and surrounding areas. Check your postcode on our Areas We Cover page or contact our team to confirm availability in your area.",
     },
   ],
 

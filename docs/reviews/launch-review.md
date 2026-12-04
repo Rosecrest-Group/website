@@ -1430,7 +1430,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /homebuyer #1 · 2026-11-17 · id `cmwko8yy31067ql01m74fagyi`
 
-**Status:** To do
+**Status:** Applied (homebuyer commit).
 
 **On the text:**
 
@@ -1458,7 +1458,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /homebuyer #2 · 2026-11-17 · id `cmwkuxqvr108lql010f2lprgq`
 
-**Status:** To do
+**Status:** Applied, with "A Home survey" written as "A home survey".
 
 **On the text:**
 
@@ -1480,7 +1480,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /homebuyer #3 · 2026-11-17 · id `cmwkv4p8a108pql01z0xg9pnb`
 
-**Status:** To do
+**Status:** Applied (homebuyer commit).
 
 **On the text:**
 
@@ -1528,7 +1528,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /homebuyer #4 · 2026-11-17 · id `cmwkwvtqw1091ql01mydw1hyk`
 
-**Status:** To do
+**Status:** Applied (homebuyer commit).
 
 **On the text:**
 
@@ -1564,7 +1564,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /homebuyer #5 · 2026-11-17 · id `cmwkx02y11095ql01htqv5wbx`
 
-**Status:** To do
+**Status:** Applied (homebuyer commit).
 
 **On the text:**
 
@@ -1586,7 +1586,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /homebuyer #6 · 2026-11-17 · id `cmwkyoo9z109zql0113h1shqp`
 
-**Status:** To do
+**Status:** Applied (homebuyer commit).
 
 **On the text:**
 
@@ -1600,7 +1600,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /homebuyer #7 · 2026-11-17 · id `cmwkyp6yu10a1ql01rssvmmx4`
 
-**Status:** To do
+**Status:** Applied (homebuyer commit).
 
 **On the text:**
 
@@ -1613,7 +1613,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /homebuyer #8 · 2026-11-17 · id `cmwkyq2h110a3ql01omkoc84f`
 
-**Status:** To do
+**Status:** Applied (homebuyer commit).
 
 **On the text:**
 
@@ -1626,7 +1626,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /homebuyer #9 · 2026-11-17 · id `cmwl0pkyw10a7ql015au0y01r`
 
-**Status:** To do
+**Status:** Applied using the later heading in #10 ("RICS Home Survey Levels 1, 2 and 3 Compared").
 
 **On the text:**
 
@@ -1640,7 +1640,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /homebuyer #10 · 2026-11-26 · id `cmwy2dvb901dcoe01jx5hbo00`
 
-**Status:** To do
+**Status:** Applied: new table, the three supporting blocks and the "Compare Surveys & Check Availability" button (opens the booking dialog). The existing Terms of Engagement small print stays underneath.
 
 **On the text:**
 
@@ -1685,7 +1685,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /homebuyer #11 · 2026-11-26 · id `cmwy2kcu201dgoe01ii2b85nw`
 
-**Status:** To do
+**Status:** **Needs decision:** the comment asks for extra FAQs on pricing, booking, valuations and post-survey support but gives no wording. Not written.
 
 **On the text:**
 
@@ -1701,7 +1701,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /homebuyer #12 · 2026-11-26 · id `cmwy2kt3101dioe01r8ei5tif`
 
-**Status:** To do
+**Status:** Applied (homebuyer commit).
 
 **On the text:**
 
@@ -1721,7 +1721,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /homebuyer #13 · 2026-11-26 · id `cmwy2lfob01dkoe01xf0m4eeg`
 
-**Status:** To do
+**Status:** Applied (homebuyer commit).
 
 **On the text:**
 
@@ -1743,7 +1743,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /homebuyer #14 · 2026-11-26 · id `cmwy2lyhu01dmoe01087tvlrp`
 
-**Status:** To do
+**Status:** Applied (homebuyer commit).
 
 **On the text:**
 
@@ -1767,7 +1767,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /homebuyer #15 · 2026-11-26 · id `cmwy2meua01dooe01bn376yqs`
 
-**Status:** To do
+**Status:** Applied (homebuyer commit).
 
 **On the text:**
 
@@ -1793,7 +1793,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /homebuyer #16 · 2026-11-26 · id `cmwy2nmdk01dqoe014aliiuv5`
 
-**Status:** To do
+**Status:** Applied (homebuyer commit).
 
 **On the text:**
 
@@ -1811,7 +1811,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /homebuyer #17 · 2026-11-26 · id `cmwy2ocuf01dsoe01p9dcmpfc`
 
-**Status:** To do
+**Status:** Applied (homebuyer commit).
 
 **On the text:**
 
@@ -1831,7 +1831,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /homebuyer #18 · 2026-11-26 · id `cmwy2p0xk01duoe01quj96xxb`
 
-**Status:** To do
+**Status:** Applied (homebuyer commit).
 
 **On the text:**
 
@@ -1853,7 +1853,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /homebuyer #19 · 2026-11-26 · id `cmwy2pysx01dwoe01wgt3qzo5`
 
-**Status:** To do
+**Status:** Applied (homebuyer commit).
 
 **On the text:**
 
