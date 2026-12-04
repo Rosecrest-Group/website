@@ -29,9 +29,28 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 10. **Expert witness enquiry form and CRM routing (/legal #23, #33).** The review proposes a rebuilt instruction form: instructing party, whether they have instructed Rosecrest before, nature of enquiry, property postcode, inspection and report deadlines, and new dropdown lists. It also asks the CRM to tell new B2B clients, existing B2B clients, private enquiries, reinspections, single joint expert appointments and panel arrangements apart, and to link existing clients to their account. The form feeds the CRM’s CPR35 intake, so this is a build on both the website and the CRM. Should it be done before launch, or straight after? The law firms section’s "Discuss Working With Rosecrest" button would use the same form.
 11. **"Solicitor or legal professional" in the header (/legal #1).** The review renames the legal pathway "Expert Witness & Legal Instructions" so it doesn’t shut out landlords and tenants. The breadcrumb now says that. The pathway bar in the header of inner pages still says "Solicitor or legal professional", and the footer says "Solicitors & Legal Professionals" (from the homepage review). Change those too?
 
+12. **Compliance pack request (/councils #21).** The review suggests a short request form (name, organisation, job title, work email, phone, reason) that lands in the CRM as a "Compliance Pack Request" and notifies a named team member. The button still opens an email for now. Should we build the form, and who should be notified?
+13. **Trade services list for councils (/councils #29).** The new Cleaning, Maintenance & Property Support section lists property cleaning, end-of-tenancy and void preparation, mould treatment, stain-blocking and decorating, general repairs and maintenance, and specialist trade services. The review asks for this list to be checked against what Rosecrest can actually deliver before it is published. Is the list right?
+14. **Case studies (/councils #6).** The review asks for the source of each case study claim to be identified, and for Venesha to approve the descriptions, before publication. The claims are: "99.9% tenant satisfaction", "resolution of disrepair complaints", "28 high-rise residential blocks", "fire risk assessments", "full compliance with updated regulatory guidance", "kitchen and bathroom replacement", and whether these were Rosecrest projects or earlier experience of team members. The heading has changed, but the case studies themselves are as they were on staging. Do they go live as they are, or come off until they are approved?
+15. **"Coming soon" app section (/councils #30).** The review proposes a "Coming Soon — Rosecrest’s New Digital Platform" section with a register-interest form and its own CRM lead category, but says management must approve the wording once the app’s development status is confirmed. Not added. Should it go in, and is the wording approved?
+16. **Awaab’s Law Phase 2 elsewhere (/councils #12).** The review confirms Phase 2 came into force on 30 November 2026 and asks for the Awaab’s Law guide, related service pages and social media to be updated. Those were not part of this review, so they are unchanged. That includes the FAQ on /councils itself, which still says Phase 2 is "due on 30 November 2026, subject to Parliament". Should we update them, and with what wording?
+17. **"CPR 35" vs "CPR Part 35".** The review corrects "CPR 35" to "CPR Part 35" on every reviewed section. Other places still say "CPR 35", for example the "How our CPR 35 expert witness reports work" link on /legal, the header menu, the call-back form options and unreviewed pages. Change them all?
+18. **"A Home survey" (/homebuyer #2).** The review wording starts "A Home survey provides…", with a capital H. It is used exactly as written. Should it be "A home survey"?
+
 **Reminders**
 
-9. **Awaab’s Law section (/landlord #13).** The review asks for this to be checked again after the government consultation closes on 18 December 2026.
+19. **Awaab’s Law section (/landlord #13).** The review asks for this to be checked again after the government consultation closes on 18 December 2026.
+
+## Where the site isn’t word-for-word from the review
+
+All visible wording on the five pages comes from the review comments. These are the choices made while applying it:
+
+- **Link targets.** Where a comment gave a button or link label but no destination, it points to the nearest existing page or section. Cleaning and trade services go to the Trade services section of /services. Mould treatment goes to the treatment section of /services/damp-mould. Discuss and request buttons go to the page’s call-back or instruction form. Expert witness goes to /services/cpr-35-reports. Housing disrepair goes to /services/housing-disrepair.
+- **Search titles.** /landlord #2 quotes the line above the heading, but its wording has the shape of a search title ("… London | Surveys, Damp & Mould") and its reason is search visibility. So it is used as the page’s search title, and the line above the heading comes from the first line of /landlord #3. The search titles for /legal and /councils come from the review’s explicit "SEO page title" comments.
+- **Where a section sits.** New sections go where the review asked. Where it didn’t say, they sit next to the related content.
+- **Form pre-ticks.** Some "Discuss" buttons pre-tick the matching option on the call-back form (for example Mould treatment), as other buttons on the site already do.
+- **Layout.** The homepage pathway grid now fits five cards across. Bold labels sit on their own line instead of gaining punctuation. Five credential cards on /legal sit three, then two.
+- **Not changed.** Text the review didn’t comment on is unchanged, even where it repeats something the review corrected elsewhere (see questions 8, 16 and 17).
 
 | Page | Threads |
 |---|---|
@@ -481,7 +500,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /councils #1 · 2026-11-30 · id `cmx3widqc001hp601g2ui6lqa`
 
-**Status:** To do
+**Status:** Applied: search title. The overall assessment is carried out through #2 to #30.
 
 **On the text:**
 
@@ -517,7 +536,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /councils #2 · 2026-11-30 · id `cmx3wkqg0001lp601e18efaqv`
 
-**Status:** To do
+**Status:** Applied (councils commit).
 
 **On the text:**
 
@@ -539,7 +558,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /councils #3 · 2026-11-30 · id `cmx3wlidp001np6018klsr3hm`
 
-**Status:** To do
+**Status:** Applied (councils commit).
 
 **On the text:**
 
@@ -561,7 +580,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /councils #4 · 2026-11-30 · id `cmx3wmq65001pp601na24qqwr`
 
-**Status:** To do
+**Status:** Applied (councils commit).
 
 **On the text:**
 
@@ -585,7 +604,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /councils #5 · 2026-11-30 · id `cmx3wnbe6001rp601q92qalb4`
 
-**Status:** To do
+**Status:** Applied (councils commit).
 
 **On the text:**
 
@@ -607,7 +626,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /councils #6 · 2026-11-30 · id `cmx3wogmj001tp601yyxywyui`
 
-**Status:** To do
+**Status:** Heading and introduction applied. **Open:** the case study claims need checking and approval before publication (Questions for Rosecrest, 14).
 
 **On the text:**
 
@@ -661,7 +680,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /councils #7 · 2026-11-30 · id `cmx3wwcxq001xp6010nmh7q82`
 
-**Status:** To do
+**Status:** Applied (councils commit).
 
 **On the text:**
 
@@ -683,7 +702,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /councils #8 · 2026-11-30 · id `cmx3x1q96001zp601q8r7mli4`
 
-**Status:** To do
+**Status:** Applied (councils commit).
 
 **On the text:**
 
@@ -705,7 +724,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /councils #9 · 2026-11-30 · id `cmx3x2edh0021p601gi0h44au`
 
-**Status:** To do
+**Status:** Applied (councils commit).
 
 **On the text:**
 
@@ -725,7 +744,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /councils #10 · 2026-11-30 · id `cmx3x36gw0023p601b1np8boh`
 
-**Status:** To do
+**Status:** Applied (councils commit).
 
 **On the text:**
 
@@ -747,7 +766,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /councils #11 · 2026-11-30 · id `cmx3x451s0025p601q6klgu7b`
 
-**Status:** To do
+**Status:** Applied (councils commit).
 
 **On the text:**
 
@@ -769,7 +788,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /councils #12 · 2026-11-30 · id `cmx3x5yve0027p601bssxub00`
 
-**Status:** To do
+**Status:** Applied: the Awaab’s Law section with Phase 2 in force, and the new Mould Treatment & Remedial Services section. **Open:** the guide, other pages and the FAQ on this page still describe Phase 2 as due (Questions for Rosecrest, 16).
 
 **On the text:**
 
@@ -860,7 +879,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /councils #13 · 2026-11-30 · id `cmx3x9uv8002ep601360e44l9`
 
-**Status:** To do
+**Status:** Applied (councils commit).
 
 **On the text:**
 
@@ -891,7 +910,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /councils #14 · 2026-11-30 · id `cmx3xaxbu002gp601a07g8ytn`
 
-**Status:** To do
+**Status:** Overall comment. Carried out through #15 to #21.
 
 **On the text:**
 
@@ -908,7 +927,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /councils #15 · 2026-11-30 · id `cmx3xbdve002ip601dxaabvrt`
 
-**Status:** To do
+**Status:** Applied (councils commit).
 
 **On the text:**
 
@@ -928,7 +947,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /councils #16 · 2026-11-30 · id `cmx3xbq2m002kp601pu7pdy23`
 
-**Status:** To do
+**Status:** Applied (councils commit).
 
 **On the text:**
 
@@ -948,7 +967,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /councils #17 · 2026-11-30 · id `cmx3xcld8002mp601jtik6jvr`
 
-**Status:** To do
+**Status:** Applied (councils commit).
 
 **On the text:**
 
@@ -968,7 +987,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /councils #18 · 2026-11-30 · id `cmx3xd2rc002op60171nz9jj8`
 
-**Status:** To do
+**Status:** Applied (councils commit).
 
 **On the text:**
 
@@ -988,7 +1007,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /councils #19 · 2026-11-30 · id `cmx3xdiv9002qp601xc57m5lp`
 
-**Status:** To do
+**Status:** Applied (councils commit).
 
 **On the text:**
 
@@ -1008,7 +1027,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /councils #20 · 2026-11-30 · id `cmx3xe5nc002sp601q7rbquka`
 
-**Status:** To do
+**Status:** Applied (councils commit).
 
 **On the text:**
 
@@ -1028,7 +1047,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /councils #21 · 2026-11-30 · id `cmx3xeoeo002up601u5stjwqz`
 
-**Status:** To do
+**Status:** Applied: new wording and the list of contents. **Open:** the request form and CRM routing (Questions for Rosecrest, 12). The button still opens an email.
 
 **On the text:**
 
@@ -1081,7 +1100,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /councils #22 · 2026-11-30 · id `cmx3xh6hr002yp601atsscw1o`
 
-**Status:** To do
+**Status:** Applied (councils commit).
 
 **On the text:**
 
@@ -1105,7 +1124,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /councils #23 · 2026-11-30 · id `cmx3xhogk0030p601rp41ihei`
 
-**Status:** To do
+**Status:** Applied (councils commit).
 
 **On the text:**
 
@@ -1125,7 +1144,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /councils #24 · 2026-11-30 · id `cmx3xi7ji0032p601pmhu1lid`
 
-**Status:** To do
+**Status:** Applied (councils commit).
 
 **On the text:**
 
@@ -1149,7 +1168,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /councils #25 · 2026-11-30 · id `cmx3xipqy0034p601uqm8ktug`
 
-**Status:** To do
+**Status:** Applied, plus the new Right to Buy Valuations section straight after it. **Open:** the "Explore Right to Buy Valuations" link waits for a dedicated page (Questions for Rosecrest, 5).
 
 **On the text:**
 
@@ -1212,7 +1231,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /councils #26 · 2026-12-01 · id `cmx3xl4uv0038p601a4rdh6xc`
 
-**Status:** To do
+**Status:** Applied (councils commit).
 
 **On the text:**
 
@@ -1234,7 +1253,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /councils #27 · 2026-12-01 · id `cmx3xm99t003ap601spscmvqn`
 
-**Status:** To do
+**Status:** Applied (councils commit).
 
 **On the text:**
 
@@ -1254,7 +1273,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /councils #28 · 2026-12-01 · id `cmx3xmpwq003cp601kmcnq52k`
 
-**Status:** To do
+**Status:** Applied (councils commit).
 
 **On the text:**
 
@@ -1278,7 +1297,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /councils #29 · 2026-12-01 · id `cmx3xojc4003ep601w9jdmy3d`
 
-**Status:** To do
+**Status:** Applied: the independence note, Cleaning, Maintenance & Property Support Services, and Work With Rosecrest. **Open:** confirm the list of trade services (Questions for Rosecrest, 13).
 
 **On the text:**
 
@@ -1381,7 +1400,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /councils #30 · 2026-12-01 · id `cmx3xu6ai003mp601jdiru5d3`
 
-**Status:** To do
+**Status:** Applied: heading, four accreditations (CPR-35 removed from this row) and the compliance pack link. **Open:** the "coming soon" app section is not added (Questions for Rosecrest, 15).
 
 **On the text:**
 
@@ -1486,7 +1505,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /homebuyer #2 · 2026-11-17 · id `cmwkuxqvr108lql010f2lprgq`
 
-**Status:** Applied, with "A Home survey" written as "A home survey".
+**Status:** Applied exactly as written, including "A Home survey" (Questions for Rosecrest, 18).
 
 **On the text:**
 
@@ -2344,7 +2363,7 @@ Open points from applying the review, for one email to Rosecrest. Each one names
 
 ### /landlord #13 · 2026-11-30 · id `cmx2kt307000wp601vruhwhhi`
 
-**Status:** Applied. **Reminder:** check again after the consultation closes on 18 December 2026 (Questions for Rosecrest, 9).
+**Status:** Applied. **Reminder:** check again after the consultation closes on 18 December 2026 (Questions for Rosecrest, 19).
 
 **On the text:**
 

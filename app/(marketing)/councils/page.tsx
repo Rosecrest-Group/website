@@ -68,56 +68,74 @@ const CASE_STUDIES = [
   },
 ];
 
+// Wording on this page is from Rosecrest's staging review (Torera, 30 Nov to 1 Dec 2026).
 const EXPERTISE = [
   {
     icon: Droplet,
-    title: "Damp & mould investigations",
-    text: "Independent assessment of damp and mould conditions with contributing factor analysis",
-    link: { href: "/services/damp-mould", label: "Damp and mould surveys →" },
+    title: "Damp, Mould & Condensation Investigations",
+    text: "Independent inspections to assess damp, mould and condensation, identify likely causes where supported by the findings and recommend appropriate remedial action or further investigation.",
+    link: { href: "/services/damp-mould", label: "Explore Damp, Mould & Condensation Surveys →" },
   },
   {
     icon: FileText,
-    title: "Housing condition reporting",
-    text: "Detailed property condition assessments aligned with housing standards",
+    title: "Housing Condition Assessments",
+    text: "Independent assessments of property condition, reported defects and repair requirements to support housing management, maintenance planning and property improvement programmes.",
   },
   {
     icon: TriangleAlert,
-    title: "Compliance assessments",
-    text: "HHSRS and regulatory compliance inspections",
-    link: { href: "/guides/hhsrs", label: "HHSRS guide →" },
+    title: "HHSRS & Housing Hazard Assessments",
+    text: "Assessment of relevant housing health and safety hazards, with clear reporting on identified risks and recommendations for remedial action.",
+    link: { href: "/guides/hhsrs", label: "Read Our HHSRS Guide →" },
   },
   {
     icon: Users,
-    title: "Tenant complaint support",
-    text: "Independent reporting supporting complaint resolution and dispute management.",
+    title: "Tenant Complaints & Housing Disrepair",
+    text: "Independent inspections and evidence-based reporting to help housing providers investigate tenant complaints, assess reported defects and identify necessary remedial works.",
+    link: { href: "/services/housing-disrepair", label: "Explore Housing Disrepair Services →" },
   },
 ];
 
 const COMPLIANCE_POINTS = [
-  "Governance aligned reporting",
-  "Independent inspections",
-  "Risk-aware documentation",
-  "Clear scope definition",
+  "Photographic evidence and documented observations.",
+  "Clear assessment of identified defects and hazards.",
+  "Recommendations for repairs and further investigation.",
+  "Consistent reporting across agreed inspection programmes.",
+  "Defined inspection scopes and reporting requirements.",
 ];
 
 const COMPLIANCE_PACK: { title: string; text: React.ReactNode }[] = [
-  { title: "RICS-regulated firm", text: "Registered for regulation by RICS." },
-  { title: "Constructionline Gold", text: "Pre-qualified for public sector buyers." },
+  {
+    title: "RICS-Regulated Firm",
+    text: "Rosecrest Group Ltd is regulated by RICS and operates in accordance with its applicable professional requirements.",
+  },
+  {
+    title: "Constructionline Gold Member",
+    text: "Verified supplier information supporting procurement and pre-qualification assessments.",
+  },
   { title: "SafeContractor approved", text: "Health and safety accreditation through Alcumus." },
   { title: "Professional indemnity", text: "Professional indemnity insurance in place." },
   {
     title: "Public and employer’s liability",
     text: "Public liability and employer’s liability insurance in place.",
   },
-  { title: "RAMS", text: "Risk assessments and method statements issued before we attend." },
-  { title: "Policies", text: "Health and safety, data protection (UK GDPR), environmental, equality." },
-  { title: "Memberships", text: "Recognised industry organisations, including IPWS, CABE and RPSA." },
   {
-    title: "Complaints and redress",
+    title: "Risk Assessments & Method Statements (RAMS)",
+    text: "Relevant risk assessments and method statements are prepared and issued before attendance, in accordance with the agreed scope of work and site requirements.",
+  },
+  {
+    title: "Company Policies",
+    text: "Company policies covering health and safety, data protection, environmental responsibilities, equality and diversity are available as part of our supplier compliance documentation.",
+  },
+  {
+    title: "Professional Memberships",
+    text: "Our professionals hold relevant industry memberships, including the Institute of Party Wall Surveyors (IPWS), Chartered Association of Building Engineers (CABE) and Residential Property Surveyors Association (RPSA).",
+  },
+  {
+    title: "Complaints Handling & Independent Redress",
     text: (
       <>
-        Published <TextLink href="/complaints-procedure">complaints procedure</TextLink>, with escalation to our
-        independent redress provider, CEDR.
+        We maintain a published <TextLink href="/complaints-procedure">complaints handling procedure</TextLink>, with
+        access to independent redress through CEDR where applicable.
       </>
     ),
   },
@@ -126,39 +144,73 @@ const COMPLIANCE_PACK: { title: string; text: React.ReactNode }[] = [
 const ASSET_SUPPORT = [
   {
     icon: Building,
-    title: "Portfolio inspections",
-    text: "Coordinated inspection programmes across multiple properties using consistent methodology and reporting standards.",
+    title: "Portfolio Inspections",
+    text: "Coordinated inspection programmes across multiple properties, with agreed inspection requirements, consistent assessment methods and reporting formats to support housing management and maintenance planning.",
   },
   {
     icon: HomeIcon,
-    title: "Stock condition surveys",
-    text: "Systematic assessment of housing stock condition to inform maintenance and investment planning.",
-    link: { href: "/services/stock-condition", label: "Stock condition surveys →" },
+    title: "Stock Condition Surveys",
+    text: "Systematic assessments of housing stock to identify property condition, component condition, repair requirements and future maintenance needs within the agreed survey scope. Our reporting supports asset management, planned maintenance and investment decisions.",
+    link: { href: "/services/stock-condition", label: "Explore Stock Condition Surveys →" },
   },
   {
     icon: Wrench,
-    title: "Programme support",
-    text: "Technical consultancy supporting housing improvement programmes and capital works planning.",
+    title: "Housing Improvement & Programme Support",
+    text: "Technical consultancy to support housing improvement programmes, remedial works, planned maintenance and capital investment planning.",
   },
 ];
 
 const LEGAL_SUPPORT = [
   {
     icon: Scale,
-    title: "Expert witness reporting",
-    text: "Professional expert witness services for property-related legal matters.",
+    title: "Housing Disrepair Expert Reports",
+    text: "Independent assessments of reported defects, property condition, likely causes and necessary remedial works to support housing disrepair matters and property-related proceedings.",
   },
   {
     icon: FileText,
-    title: "CPR-35 experience",
-    text: "Expert reporting aligned with Civil Procedure Rules Part 35.",
-    link: { href: "/services/cpr-35-reports", label: "CPR 35 expert reports →" },
+    title: "CPR Part 35 Expert Witness Reports",
+    text: "Independent and impartial expert reports prepared in accordance with CPR Part 35 and applicable professional requirements. Single joint expert appointments are also considered.",
+    link: { href: "/services/cpr-35-reports", label: "Explore CPR Part 35 Expert Witness Services →" },
   },
   {
     icon: Search,
     title: "Independent expert advice",
     text: "Professional opinion and technical consultancy on building condition and defects.",
   },
+];
+
+const MOULD_SERVICES = [
+  "Mould treatment.",
+  "Stain-blocking.",
+  "Surface preparation and redecoration.",
+  "Associated repairs and maintenance through our trade network.",
+];
+
+const RIGHT_TO_BUY_POINTS = [
+  "Individual Right to Buy valuation instructions.",
+  "Multiple-property valuation requirements.",
+  "External valuer and supplier panel opportunities.",
+  "Agreed reporting requirements and turnaround times.",
+  "Ongoing valuation service arrangements.",
+];
+
+// The review asks for this list to be matched against what Rosecrest delivers (review question 13).
+const PROPERTY_SUPPORT = [
+  "Property cleaning.",
+  "End-of-tenancy and void property preparation.",
+  "Mould treatment.",
+  "Stain-blocking and decorating.",
+  "General repairs and maintenance.",
+  "Associated specialist trade services through our trade network.",
+];
+
+const SUPPLIER_POINTS = [
+  "Approved supplier appointments.",
+  "Surveyor and valuer panel opportunities.",
+  "Tender and framework opportunities.",
+  "Individual and recurring instructions.",
+  "Multi-property inspection programmes.",
+  "Ongoing service agreements.",
 ];
 
 const FAQS: PageFaq[] = [
@@ -234,19 +286,26 @@ export default function CouncilsPage() {
 
       <PageHero
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Councils and organisations" }]}
-        eyebrow="Surveys, HHSRS and Awaab’s Law support for councils and housing associations"
-        title="Inspection, Reporting & Remediation Services for Councils"
+        eyebrow="Surveying, valuation and property services for the public and social housing sectors"
+        title="Supporting Councils, Housing Associations & Organisations"
         intro={
           <>
             <p>
-              Independent inspections, compliance assessments and remedial services supporting councils, housing
-              associations and public sector organisations.
+              Independent surveys, valuations, expert reporting and property services to support housing standards,
+              asset management and the delivery of housing programmes.
             </p>
             <p className="text-[17px]">
-              Rosecrest supports councils, housing associations and other public bodies with building inspections,
-              condition reporting and specialist consultancy. Our work assists with tenant complaints, regulatory
-              obligations and asset management within established procurement and governance frameworks, across
-              London and areas within the M25.
+              Rosecrest Group Ltd is a RICS-regulated firm providing suitably qualified and experienced professionals
+              across London and surrounding areas.
+            </p>
+            <p className="text-[17px]">
+              We support councils, housing associations and other organisations with property surveys, valuations,
+              housing condition assessments, expert reporting and remedial services.
+            </p>
+            <p className="text-[17px]">
+              From individual property instructions to coordinated inspection programmes and ongoing service
+              arrangements, we work with housing, asset management and procurement teams to understand their
+              requirements and deliver services within an agreed scope.
             </p>
           </>
         }
@@ -261,20 +320,35 @@ export default function CouncilsPage() {
           />
         }
       >
-        <HeroPills items={["RICS Regulated", "Professional Indemnity Insured", "Procurement & Governance Aligned"]} />
+        <HeroPills
+          items={[
+            "RICS-Regulated Firm",
+            "Professional Indemnity Insured",
+            "Constructionline Gold",
+            "SafeContractor Approved",
+            "Supplier Compliance Documents Available",
+          ]}
+        />
         <div className="flex flex-wrap items-center gap-3.5">
-          <ButtonLink href="#callback">Discuss your requirements</ButtonLink>
-          <ButtonLink href="#compliance" variant="outline" className="border-2 border-line-strong">
-            Compliance documents
+          <ButtonLink href="#callback">Discuss Your Organisation’s Requirements</ButtonLink>
+          <ButtonLink href="#compliance-pack" variant="outline" className="border-2 border-line-strong">
+            Request Our Compliance Pack →
           </ButtonLink>
         </div>
+        <p className="text-[15px] text-body">
+          Alternatively, contact our team on{" "}
+          <a href={PHONE_HREF} className="whitespace-nowrap font-bold text-ink no-underline hover:text-teal">
+            {PHONE}
+          </a>
+          .
+        </p>
       </PageHero>
 
       <Section>
         <SectionHeading
           eyebrow="Case studies"
-          title="Project Examples"
-          intro="Examples of inspection, reporting and consultancy work delivered for our councils, housing organisations and public sector clients"
+          title="Relevant Project Experience"
+          intro="Explore examples of our experience supporting housing inspections, property improvements, remedial works and housing management programmes."
         />
         <div className="grid gap-[18px] md:grid-cols-2 lg:grid-cols-3">
           {CASE_STUDIES.map((study) => (
@@ -305,23 +379,63 @@ export default function CouncilsPage() {
       <Section tone="mist">
         <SectionHeading
           eyebrow="Damp and mould surveys for social housing"
-          title="Housing Standards & Damp / Mould Expertise"
-          intro="We support councils and housing providers investigating damp, mould and housing condition issues through independent inspections and structured reporting."
+          title="Housing Standards, Damp & Mould Services"
+          intro="We support councils and housing providers with independent investigations, housing condition assessments and reporting to help identify hazards, investigate tenant complaints and inform remedial action. Services are available for individual properties and coordinated inspection programmes."
         />
         <div className="grid gap-[18px] md:grid-cols-2 lg:grid-cols-4">
           {EXPERTISE.map((item) => (
             <FeatureCard key={item.title} icon={item.icon} title={item.title} text={item.text} link={item.link} />
           ))}
         </div>
-        <TintNote title="Awaab’s Law investigations for social landlords">
-          Awaab’s Law applies to social landlords: councils and housing associations. Phase 1 has covered damp and
-          mould and all emergency hazards since 27 October 2025. Phase 2 is due to add further hazard groups on 30
-          November 2026, subject to Parliament approving the regulations. We carry out documented investigations to
-          support your timescales. <TextLink href="/guides/awaabs-law">Awaab’s Law guide →</TextLink>
+        <TintNote title="Supporting Social Landlords With Awaab’s Law">
+          <p>
+            Awaab’s Law requires social landlords in England to investigate and address prescribed housing hazards
+            within statutory timescales.
+          </p>
+          <p>
+            Phase 1 came into force on 27 October 2025, covering significant damp and mould hazards and emergency hazards
+            within the scope of the regulations.
+          </p>
+          <p>
+            Phase 2 came into force on 30 November 2026, extending requirements to further significant hazards,
+            including excess cold, excess heat, falls, structural collapse, electrical hazards, fire and explosions, and
+            domestic hygiene.
+          </p>
+          <p>
+            Rosecrest provides independent property inspections, documented findings, housing hazard assessments and
+            recommendations for remedial action to support housing providers in managing their responsibilities.
+          </p>
+          <p>Inspection availability, reporting requirements and applicable deadlines should be agreed at the point of instruction.</p>
+          <p className="flex flex-wrap gap-x-5 gap-y-1">
+            <TextLink href="/guides/awaabs-law">Read Our Guide to Awaab’s Law →</TextLink>
+            <TextLink href="#callback">Discuss Your Inspection Requirements →</TextLink>
+          </p>
         </TintNote>
-        <TextLink href="/services/damp-mould" className="self-start">
-          View Damp &amp; Mould Service →
-        </TextLink>
+      </Section>
+
+      <Section>
+        <div className="flex max-w-[860px] flex-col gap-[18px]">
+          <SectionHeading
+            title="Mould Treatment & Remedial Services"
+            intro="We support councils and housing providers with mould treatment and associated remedial works across individual properties and housing portfolios."
+          />
+          <p className="text-[17px] text-body">Our services include:</p>
+          <CheckList items={MOULD_SERVICES} size="sm" className="gap-2" />
+          <p className="text-[17px] text-body">
+            We can discuss individual property requirements, coordinated treatment programmes and ongoing service
+            arrangements.
+          </p>
+          <p className="text-[17px] text-body">
+            Where the underlying cause of damp or mould remains unresolved, further investigation or remedial works may
+            be recommended.
+          </p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <ButtonLink href="#callback" data-need="Mould treatment">
+              Discuss a Mould Treatment Programme
+            </ButtonLink>
+            <TextLink href="/services/damp-mould#treatment">Explore Mould Treatment Services →</TextLink>
+          </div>
+        </div>
       </Section>
 
       <Section id="compliance">
@@ -329,8 +443,8 @@ export default function CouncilsPage() {
           <div className="flex flex-col gap-6">
             <SectionHeading
               eyebrow="Compliance and risk"
-              title="Supporting Compliance And Risk Management"
-              intro="Our reporting and inspection services help organisations demonstrate due diligence, maintain governance standards and manage housing risks effectively"
+              title="Supporting Housing Compliance & Risk Management"
+              intro="We provide clear, independent reporting to help housing teams identify property risks, prioritise repairs and maintain appropriate records of inspections and findings."
             />
             <CheckList items={COMPLIANCE_POINTS} className="grid gap-x-8 gap-y-3.5 sm:grid-cols-2" />
           </div>
@@ -356,17 +470,30 @@ export default function CouncilsPage() {
               ))}
             </dl>
           </div>
-          <div className="flex flex-col gap-3.5 rounded-[18px] bg-white p-[26px] shadow-pop">
-            <b className="font-display text-[21px] leading-[1.25]">Get the compliance pack</b>
+          <div id="compliance-pack" className="flex scroll-mt-24 flex-col gap-3.5 rounded-[18px] bg-white p-[26px] shadow-pop">
+            <b className="font-display text-[21px] leading-[1.25]">Request Our Supplier Compliance Pack</b>
             <p className="text-[15px] text-body">
-              Certificates, insurance schedules, RAMS summary and policy statements in one PDF, sent by email, for
-              supplier onboarding, tenders and frameworks.
+              Our compliance pack brings together relevant documentation to support supplier onboarding, procurement
+              assessments, tenders and framework applications.
             </p>
+            <p className="text-[15px] text-body">The pack includes:</p>
+            <CheckList
+              items={[
+                "Professional accreditation certificates.",
+                "Insurance schedules.",
+                "RAMS summary.",
+                "Relevant company policies.",
+              ]}
+              size="sm"
+              className="gap-1.5"
+            />
+            <p className="text-[15px] text-body">Available in one PDF, sent directly to your email.</p>
+            {/* Still an email link. The review asks for a short request form feeding the CRM (review question 12). */}
             <SmartLink
               href={`${EMAIL_HREF}?subject=Compliance%20pack%20request`}
               className={cn(buttonClass("primary"), "whitespace-normal text-center")}
             >
-              Request the compliance pack
+              Request Our Compliance Pack
             </SmartLink>
           </div>
         </div>
@@ -375,8 +502,8 @@ export default function CouncilsPage() {
       <Section tone="mist">
         <SectionHeading
           eyebrow="Stock condition surveys and asset management"
-          title="Housing Stock and Asset Support"
-          intro="Examples of inspection, reporting and consultancy work delivered for our councils, housing organisations and public sector clients"
+          title="Housing Stock & Asset Management Services"
+          intro="We support housing providers with property inspections, stock condition surveys and technical consultancy to inform maintenance, investment and housing improvement programmes. From individual properties to coordinated portfolio inspections, we agree the survey requirements, reporting format and delivery arrangements with your team."
         />
         <div className="grid gap-[18px] md:grid-cols-3">
           {ASSET_SUPPORT.map((item) => (
@@ -385,29 +512,105 @@ export default function CouncilsPage() {
         </div>
       </Section>
 
+      <Section id="right-to-buy">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
+          <div className="flex flex-col gap-[14px]">
+            <SectionHeading
+              title="Right to Buy Valuations"
+              intro="Independent residential property valuations to support local authorities administering Right to Buy applications."
+            />
+            <p className="text-[17px] text-body">
+              We welcome enquiries from Home Ownership, Housing Sales, Leasehold and Right to Buy teams requiring
+              external valuation support.
+            </p>
+            <p className="text-[17px] text-body">Right to Buy valuation services are available across London boroughs.</p>
+            {/* The review's "Explore Right to Buy Valuations" link waits for a dedicated page (review question 5). */}
+            <div>
+              <ButtonLink href="#callback">Discuss Your Right to Buy Valuation Requirements</ButtonLink>
+            </div>
+          </div>
+          <div className="flex flex-col gap-3 rounded-[18px] border border-line bg-mist p-[26px]">
+            <b className="text-[17px]">We can discuss:</b>
+            <CheckList items={RIGHT_TO_BUY_POINTS} size="sm" className="gap-2" />
+          </div>
+        </div>
+      </Section>
+
       <Section>
         <SectionHeading
           eyebrow="Expert witness support"
-          title="Legal and Expert Support"
-          intro="We support councils and housing organisations involved in disputes, investigations and legal proceedings"
+          title="Housing Disrepair & Expert Witness Services"
+          intro="We provide independent inspections, expert opinions and professional reports for councils and housing organisations dealing with housing disrepair claims, property disputes and legal proceedings. We accept individual and recurring instructions, subject to the agreed scope, expert suitability and conflict-of-interest checks."
         />
         <div className="grid gap-[18px] md:grid-cols-3">
           {LEGAL_SUPPORT.map((item) => (
             <FeatureCard key={item.title} icon={item.icon} title={item.title} text={item.text} link={item.link} />
           ))}
         </div>
+        <TintNote title="Independent & Impartial Expert Evidence">
+          <p>Our expert witnesses owe an overriding duty to the court, regardless of who instructs them.</p>
+          <p>
+            When instructed as an expert witness, we do not quote for or carry out repairs, mould treatment or associated
+            remedial works at the property as part of, or alongside, that instruction.
+          </p>
+          <p>
+            <TextLink href="/services/cpr-35-reports#independence">Read Our Independence Policy →</TextLink>
+          </p>
+        </TintNote>
       </Section>
 
       <Section tone="mist">
-        <SectionHeading eyebrow="Accreditations" title="Professional Standards and Governance" />
-        <div className="grid grid-cols-2 gap-[18px] md:grid-cols-3 lg:grid-cols-5">
+        <div className="grid gap-10 lg:grid-cols-2">
+          <div className="flex flex-col gap-[14px]">
+            <h2 className="text-[26px] font-extrabold leading-[1.1] md:text-[32px]">
+              Cleaning, Maintenance &amp; Property Support Services
+            </h2>
+            <p className="text-[17px] text-body">
+              We provide and coordinate practical property services to support housing providers with property
+              preparation, maintenance and remedial requirements.
+            </p>
+            <p className="text-[17px] text-body">Our services include:</p>
+            <CheckList items={PROPERTY_SUPPORT} size="sm" className="gap-2" />
+            <p className="text-[17px] text-body">
+              We welcome enquiries for individual properties, multi-property requirements and ongoing service
+              arrangements.
+            </p>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+              <ButtonLink href="#callback" data-need="Trade services and repairs">
+                Discuss Your Property Support Requirements
+              </ButtonLink>
+              <TextLink href="/services#trade-services">Explore Cleaning &amp; Trade Services →</TextLink>
+            </div>
+          </div>
+          <div className="flex flex-col gap-[14px] rounded-[18px] border border-line bg-white p-[26px]">
+            <h2 className="text-[26px] font-extrabold leading-[1.1] md:text-[32px]">Work With Rosecrest</h2>
+            <p className="text-[17px] text-body">
+              We welcome opportunities to work with councils, housing associations and public-sector organisations
+              requiring external surveying, valuation and property services.
+            </p>
+            <p className="text-[17px] text-body">We are available to discuss:</p>
+            <CheckList items={SUPPLIER_POINTS} size="sm" className="gap-2" />
+            <p className="text-[17px] text-body">
+              Our professional credentials, insurance documentation and relevant company policies are available to
+              support your procurement and supplier onboarding requirements.
+            </p>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+              <ButtonLink href="#callback">Discuss a Supplier Opportunity</ButtonLink>
+              <TextLink href="#compliance-pack">Request Our Compliance Pack →</TextLink>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="mist">
+        <SectionHeading eyebrow="Accreditations" title="Professional Standards & Accreditations" />
+        <div className="grid grid-cols-2 gap-[18px] md:grid-cols-4">
           <BadgeTile
-            label="RICS Regulated"
+            label="RICS-Regulated Firm"
             logo={{ src: "/assets/brands/rics.svg", alt: "Regulated by RICS", width: 87, height: 34 }}
           />
-          <BadgeTile label="CPR-35 Experience" icon={FileText} />
           <BadgeTile
-            label="Constructionline Gold"
+            label="Constructionline Gold Member"
             logo={{
               src: "/assets/brands/constructionline.svg",
               alt: "Constructionline Gold Member",
@@ -416,7 +619,7 @@ export default function CouncilsPage() {
             }}
           />
           <BadgeTile
-            label="SafeContractor Accredited"
+            label="SafeContractor Approved"
             logo={{
               src: "/assets/brands/safecontractor.svg",
               alt: "Alcumus SafeContractor",
@@ -427,8 +630,8 @@ export default function CouncilsPage() {
           />
           <BadgeTile label="Professional Indemnity Insured" icon={ShieldCheck} />
         </div>
-        <TextLink href="#compliance" className="self-start text-[15px]">
-          Get the compliance pack →
+        <TextLink href="#compliance-pack" className="self-start text-[15px]">
+          Request Our Supplier Compliance Pack →
         </TextLink>
       </Section>
 

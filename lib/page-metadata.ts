@@ -96,7 +96,7 @@ export const pageMetadata: Record<string, PageMeta> = {
   },
   "/councils": {
     name: "Councils & housing providers",
-    title: "Property Inspections for Councils | Surveys, Compliance & Reporting",
+    title: "Council & Social Housing Surveyors London | Rosecrest",
     description:
       "We support councils and housing providers with inspections, compliance reporting, damp and mould assessments, and asset management services across London.",
   },

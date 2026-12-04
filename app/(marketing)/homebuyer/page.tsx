@@ -220,7 +220,7 @@ export default function Page() {
               surveys to find the most appropriate option for your property and requirements.
             </p>
             <p className="text-[17px]">
-              A home survey provides an independent assessment of a property’s condition, helping you identify visible
+              A Home survey provides an independent assessment of a property’s condition, helping you identify visible
               defects, understand potential repair and maintenance requirements, and make informed decisions before
               purchasing.
             </p>
@@ -269,19 +269,19 @@ export default function Page() {
       >
         <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-base text-body">
           <Tick>
-            <b className="text-ink">Fixed Prices. No Hidden Costs.</b> Get a clear, VAT-inclusive quote before you book.
+            <b className="block text-ink">Fixed Prices. No Hidden Costs.</b> Get a clear, VAT-inclusive quote before you book.
             The price you agree is the price you pay for your chosen survey, with any optional extras quoted separately.
           </Tick>
           <Tick>
-            <b className="text-ink">Book in Minutes.</b> Choose your survey, enter your property details and check
+            <b className="block text-ink">Book in Minutes</b> Choose your survey, enter your property details and check
             availability. Our straightforward booking process helps you get everything arranged quickly.
           </Tick>
           <Tick>
-            <b className="text-ink">Real People, Ready to Help.</b> No call centres or automated runarounds. Speak
+            <b className="block text-ink">Real People, Ready to Help</b> No call centres or automated runarounds. Speak
             directly with our team, who are available to answer your questions and guide you through the process.
           </Tick>
           <Tick>
-            <b className="text-ink">Qualified Surveyors, Prompt Reporting.</b> Experienced surveyors providing
+            <b className="block text-ink">Qualified Surveyors, Prompt Reporting</b> Experienced surveyors providing
             professional property assessments across London and the M25, with clear reporting timescales and responsive
             communication throughout.
           </Tick>

@@ -385,7 +385,7 @@ export default function LegalPage() {
           ))}
         </ol>
         <TextLink href="/services/cpr-35-reports" className="self-start">
-          How our CPR Part 35 expert witness reports work →
+          How our CPR 35 expert witness reports work →
         </TextLink>
       </Section>
 
@@ -405,7 +405,6 @@ export default function LegalPage() {
       <Section id="law-firms">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
           <div className="flex flex-col gap-[14px]">
-            <Eyebrow>Law firms</Eyebrow>
             <h2 className="text-[30px] font-extrabold leading-[1.08] md:text-[40px]">
               Expert Witness Services for Law Firms
             </h2>
