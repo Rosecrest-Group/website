@@ -5,6 +5,31 @@ Exported read-only from the CRM `review_comments` table on 4 Dec 2026. These are
 Status: **To do** · **Applied** (commit) · **Needs decision** (what is open) · **Not applied** (why).
 Where a thread has replies, the latest suggested wording is the one to use.
 
+## Questions for Rosecrest
+
+Open points from applying the review, for one email to Rosecrest. Each one names the comment it comes from. Until they’re answered, the page shows what is described here.
+
+**Wording we need**
+
+1. **Homebuyer FAQs (/homebuyer #11).** The comment asks for extra FAQs on pricing, booking, valuations and post-survey support, but gives no wording. What questions and answers should we add?
+
+**Facts to confirm**
+
+2. **EPC price (/landlord #10, #19).** Does "from £33" include VAT? The page will say "incl. VAT" or "+ VAT" once confirmed. Until then it shows "From £33" as before.
+3. **Damp and mould survey timings (/landlord #21).** The new FAQs say a survey takes 3–4 hours and the report follows within 10 working days. Neither figure appears anywhere else on the site. Please confirm both.
+
+**Decisions**
+
+4. **Trade services pathway (/ #12).** The new fifth homepage pathway links to the Trade services section of the All services page. The comment asks for a dedicated destination. Is that section enough, or should cleaning and trade services get their own page?
+5. **Right to Buy valuations (/ #14).** The new footer list includes "Right to Buy Valuations", but the site has no page for it, so it is left out. Should we create a page (it would need its content), or link somewhere else?
+6. **Portfolio enquiry form (/landlord #12).** The comment suggests the "Discuss an Ongoing Service Arrangement" button opens a form asking how many properties the landlord manages and which services they need regularly. For now it goes to the normal call-back form. Should we build the extra questions, and if so, which number ranges and service options?
+7. **Capital letters on the homepage pathways (/ #3 to #6, #12).** Four of the five pathway titles use title case ("I’m a Landlord or Property Owner"). The first ("I’m buying a property") uses sentence case, as written in the review. Should they all match, and which style?
+8. **"Trusted advisors" elsewhere.** The review removed "trusted advisors" from the homepage as promotional. It still appears in the header menu on every page and on pages not yet reviewed (/contact, /faqs, the Level 2 vs 3 guide) and in the "Speak with our team" card on /homebuyer. Change it everywhere now, or wait for those reviews?
+
+**Reminders**
+
+9. **Awaab’s Law section (/landlord #13).** The review asks for this to be checked again after the government consultation closes on 18 December 2026.
+
 | Page | Threads |
 |---|---|
 | `/` | 15 |
@@ -1875,7 +1900,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /landlord #1 · 2026-11-26 · id `cmwy2vdul01dzoe01mbxuu18f`
 
-**Status:** To do
+**Status:** Overall assessment. Carried out through the specific comments #2 to #23.
 
 **On the text:**
 
@@ -1893,7 +1918,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /landlord #2 · 2026-11-26 · id `cmwy2w92k01e1oe01vaxykrzf`
 
-**Status:** To do
+**Status:** Applied as the page’s search title (browser tab and Google result), since the wording has a search-title shape and the reason given is search visibility. The line above the heading uses the first line of #3.
 
 **On the text:**
 
@@ -1911,7 +1936,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /landlord #3 · 2026-11-26 · id `cmwy2yinp01e3oe01x0iduagq`
 
-**Status:** To do
+**Status:** Applied (landlord commit).
 
 **On the text:**
 
@@ -1933,7 +1958,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /landlord #4 · 2026-11-26 · id `cmwy2zttw01e5oe016rl18pcd`
 
-**Status:** To do
+**Status:** Applied: new intro paragraphs and the row of four selling points under the hero.
 
 **On the text:**
 
@@ -1975,7 +2000,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /landlord #5 · 2026-11-26 · id `cmwy3118z01e7oe01u9rbzeiy`
 
-**Status:** To do
+**Status:** Applied (landlord commit).
 
 **On the text:**
 
@@ -1993,7 +2018,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /landlord #6 · 2026-11-26 · id `cmwy34k6s01eboe01xqxlv05s`
 
-**Status:** To do
+**Status:** Applied (landlord commit).
 
 **On the text:**
 
@@ -2013,7 +2038,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /landlord #7 · 2026-11-26 · id `cmwy37p8z01edoe01c29qkvv9`
 
-**Status:** To do
+**Status:** Applied: split into two cards, Damp, Mould & Condensation Surveys and Mould Treatment & Redecoration.
 
 **On the text:**
 
@@ -2082,7 +2107,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /landlord #8 · 2026-11-26 · id `cmwy3b6e701ejoe01mngsqbwp`
 
-**Status:** To do
+**Status:** Applied (landlord commit).
 
 **On the text:**
 
@@ -2111,7 +2136,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /landlord #9 · 2026-11-26 · id `cmwy3cfjj01eloe01qw91khj1`
 
-**Status:** To do
+**Status:** Applied, including the new Expert Witness & CPR Part 35 card (worded to stay impartial, per the follow-up reply).
 
 **On the text:**
 
@@ -2174,7 +2199,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /landlord #10 · 2026-11-30 · id `cmx2k50h60003p601m5qxlibp`
 
-**Status:** To do
+**Status:** Applied. **Open:** whether £33 includes VAT (Questions for Rosecrest, 2).
 
 **On the text:**
 
@@ -2209,7 +2234,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /landlord #11 · 2026-11-30 · id `cmx2kdng8000bp6017uke4g64`
 
-**Status:** To do
+**Status:** Applied: six cards, damp and mould survey and mould treatment first.
 
 **On the text:**
 
@@ -2226,7 +2251,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /landlord #12 · 2026-11-30 · id `cmx2kpi5e000np6017qlytmlb`
 
-**Status:** To do
+**Status:** Applied: the maintenance section, plus the two new sections (Independent Advice, Clear Boundaries; Manage Multiple Properties?). **Open:** the suggested portfolio enquiry form (Questions for Rosecrest, 6). The button goes to the normal call-back form for now.
 
 **On the text:**
 
@@ -2316,7 +2341,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /landlord #13 · 2026-11-30 · id `cmx2kt307000wp601vruhwhhi`
 
-**Status:** To do
+**Status:** Applied. **Reminder:** check again after the consultation closes on 18 December 2026 (Questions for Rosecrest, 9).
 
 **On the text:**
 
@@ -2361,7 +2386,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /landlord #14 · 2026-11-30 · id `cmx2kvbwe0010p601ag05h94a`
 
-**Status:** To do
+**Status:** Applied (landlord commit).
 
 **On the text:**
 
@@ -2381,7 +2406,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /landlord #15 · 2026-11-30 · id `cmx2kwgm80012p601fvuqlu0q`
 
-**Status:** To do
+**Status:** Applied (landlord commit).
 
 **On the text:**
 
@@ -2405,7 +2430,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /landlord #16 · 2026-11-30 · id `cmx2kx5gd0014p601lhvt9083`
 
-**Status:** To do
+**Status:** Applied (landlord commit).
 
 **On the text:**
 
@@ -2433,7 +2458,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /landlord #17 · 2026-11-30 · id `cmx2kyd3q0018p601bv2ei6x0`
 
-**Status:** To do
+**Status:** Applied (landlord commit).
 
 **On the text:**
 
@@ -2457,7 +2482,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /landlord #18 · 2026-11-30 · id `cmx2l08xo001ap601zkik6lj6`
 
-**Status:** To do
+**Status:** Applied (landlord commit).
 
 **On the text:**
 
@@ -2494,7 +2519,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /landlord #19 · 2026-11-30 · id `cmx2l0oyz001cp601i7k482n8`
 
-**Status:** To do
+**Status:** Applied. **Open:** VAT on the £33 EPC price (Questions for Rosecrest, 2).
 
 **On the text:**
 
@@ -2518,7 +2543,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /landlord #20 · 2026-11-30 · id `cmx2l1dl1001ep601y7hczqw2`
 
-**Status:** To do
+**Status:** Applied (landlord commit).
 
 **On the text:**
 
@@ -2544,7 +2569,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /landlord #21 · 2026-11-30 · id `cmx2l36j2001gp601iuurzuam`
 
-**Status:** To do
+**Status:** Applied: seven new FAQs. **Open:** confirm the 3–4 hour survey and 10-working-day report figures (Questions for Rosecrest, 3).
 
 **On the text:**
 
@@ -2657,7 +2682,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /landlord #22 · 2026-11-30 · id `cmx2l7bh1001sp601ug7kvj1b`
 
-**Status:** To do
+**Status:** Applied, with a fourth pill, No Call Centres.
 
 **On the text:**
 
@@ -2685,7 +2710,7 @@ Where a thread has replies, the latest suggested wording is the one to use.
 
 ### /landlord #23 · 2026-11-30 · id `cmx2l8m91001up601gi9wlxgk`
 
-**Status:** To do
+**Status:** Applied (landlord commit).
 
 **On the text:**
 

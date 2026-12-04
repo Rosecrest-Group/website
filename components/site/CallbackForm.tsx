@@ -132,6 +132,7 @@ export default function CallbackForm({
   context,
   submitLabel = "Request a call back",
   detailsPlaceholder = "e.g. We’re buying a Victorian terrace, or a tenant has reported mould",
+  detailsLabel = "What’s going on?",
   className,
 }: {
   /** Recorded with the lead's attribution so the CRM shows which form it came from. */
@@ -142,6 +143,8 @@ export default function CallbackForm({
   context?: string;
   submitLabel?: string;
   detailsPlaceholder?: string;
+  /** Label for the free-text box; "(optional)" is added after it. */
+  detailsLabel?: string;
   className?: string;
 }) {
   const router = useRouter();
@@ -230,7 +233,7 @@ export default function CallbackForm({
       </div>
       <label className={labelClass}>
         <span>
-          What’s going on? <span className="font-normal text-muted-ink">(optional)</span>
+          {detailsLabel} <span className="font-normal text-muted-ink">(optional)</span>
         </span>
         <textarea
           rows={3}

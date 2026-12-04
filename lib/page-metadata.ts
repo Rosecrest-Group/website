@@ -84,7 +84,7 @@ export const pageMetadata: Record<string, PageMeta> = {
   },
   "/landlord": {
     name: "Landlords",
-    title: "Surveys for Landlords in London | Compliance, HHSRS & Damp",
+    title: "Landlord & Property Owner Services London | Surveys, Damp & Mould",
     description:
       "Inspections and reports for landlords and property owners in London: HHSRS assessments, damp and mould surveys, disrepair evidence and EPCs.",
   },

@@ -271,36 +271,72 @@ const routeFAQs: Record<string, FAQItem[]> = {
     },
   ],
 
+  // Plain-text copy of FAQS in app/(marketing)/landlord/page.tsx.
   "/landlord": [
     {
       question: "What does a damp and mould survey involve?",
       answer:
-        "A visual, non-invasive inspection of the accessible affected areas, with photographs and, where appropriate and available, thermal imaging and indicative moisture readings. The report identifies likely causes where supported by the findings and recommends further investigation where necessary. Damp and mould surveys →",
+        "Our damp, mould and condensation survey involves a visual, non-invasive inspection of accessible affected areas. The inspection includes photographs and, where appropriate, indicative moisture readings and thermal imaging where available. Your report explains the findings, identifies likely causes where supported by the evidence and recommends appropriate remedial action or further specialist investigation where necessary. Explore Damp, Mould & Condensation Surveys.",
     },
     {
       question: "Does Awaab’s Law apply to private landlords?",
       answer:
-        "No. As at November 2026, it applies to councils and housing associations. A consultation on extending it to private rented tenancies runs until 18 December 2026. Your existing duties on repair, fitness for habitation and HHSRS already apply.",
+        "As of November 2026, the specific requirements under Awaab’s Law apply to social housing in England. The government is preparing to extend these requirements to private rented tenancies, with a consultation running until 18 December 2026. In the meantime, private landlords remain responsible for meeting existing legal duties relating to repairs, fitness for human habitation and housing health and safety. Read Our Guide to Awaab’s Law.",
     },
     {
       question: "What is an HHSRS assessment?",
       answer:
-        "A formal assessment of hazards in a home under the Housing Health and Safety Rating System, the system councils use to enforce housing standards. The report sets out the hazards found and what needs attention. HHSRS guide →",
+        "The Housing Health and Safety Rating System (HHSRS) is a risk-based system used to assess potential health and safety hazards in residential properties. Our independent assessments identify relevant hazards, assess the associated risks and provide recommendations for addressing the issues identified. Landlords can use the findings to help prioritise repairs and manage their housing responsibilities. Read Our HHSRS Guide.",
     },
     {
       question: "A tenant has sent a letter of claim. What now?",
       answer:
-        "Speak to your solicitor early. The pre-action protocol gives you 20 working days to respond, and an independent disrepair survey puts the facts on record. Housing disrepair surveys →",
+        "If you’ve received a letter of claim concerning housing disrepair, seek legal advice promptly. Under the Pre-Action Protocol for Housing Conditions Claims in England, landlords should normally respond within 20 working days of receiving the letter. Urgent circumstances and other statutory obligations may require earlier action. An independent housing disrepair inspection can help establish the property’s condition, assess reported defects and identify necessary remedial works. Where expert evidence is required, we also provide CPR Part 35-compliant expert witness reports. Explore Housing Disrepair & Expert Witness Services.",
     },
     {
       question: "Do I need an EPC to let a property?",
       answer:
-        "Yes. A valid Energy Performance Certificate is needed before you let a home, and it is valid for 10 years. Energy Performance Certificates →",
+        "Most residential properties require a valid Energy Performance Certificate (EPC) when being marketed for rent, unless an applicable exemption applies. An EPC is generally valid for 10 years and provides information about the property’s energy efficiency, along with recommendations for improvements. We provide EPCs from £33, with fast turnaround available. Arrange an Energy Performance Certificate.",
     },
     {
       question: "Can you treat mould and arrange repairs as well as report?",
       answer:
-        "Yes. Mould treatment is £25 per m² + VAT (work out your cost), and remedial work can be arranged through our trusted trade network. If we’re instructed as an expert witness on a property, we don’t quote for or carry out repairs or mould treatment on it as part of, or alongside, that instruction.",
+        "Yes. Alongside our surveying services, we provide mould treatment and can arrange additional remedial works through our trusted trade network. Mould treatment costs £25 per m² + VAT (£30 per m² including VAT). Additional services, including stain-blocking, decorating and repairs, can be quoted separately. Where we are instructed as an expert witness, we do not quote for or carry out repairs or mould treatment at the property as part of, or alongside, that instruction. Calculate Your Mould Treatment Cost. Explore Property Maintenance & Remedial Services.",
+    },
+    {
+      question: "Can I book mould treatment without a survey?",
+      answer:
+        "Yes. Mould treatment is available as a separate service. However, if the cause of the mould is unknown, the problem keeps returning or there are signs of an underlying building defect, we may recommend a damp, mould and condensation survey before treatment. Treating visible mould alone may not prevent it from returning if the underlying cause remains unresolved.",
+    },
+    {
+      question: "How long does a damp and mould survey take?",
+      answer:
+        "A damp, mould and condensation survey typically takes 3–4 hours, depending on the size of the property, the affected areas and the complexity of the issues being investigated. Larger or more complex properties may require additional time.",
+    },
+    {
+      question: "When will I receive my damp and mould report?",
+      answer:
+        "Our standard report turnaround is 10 working days following the inspection. If you’re working towards a particular deadline, please let our team know before booking so we can discuss your requirements.",
+    },
+    {
+      question: "Can landlords instruct you as an expert witness?",
+      answer:
+        "Yes. We accept instructions from landlords, tenants, solicitors and other relevant parties, subject to appropriate conflict-of-interest checks. Our expert witness reports comply with CPR Part 35. All expert assessments are independent and impartial, regardless of who instructs us. We also accept single joint expert appointments.",
+    },
+    {
+      question: "How much does a damp and mould survey cost?",
+      answer:
+        "Our damp, mould and condensation surveys start from £540, including VAT. Your quotation will depend on the property and the agreed scope of the inspection. You’ll know the cost of your chosen service before instructing us. Any additional services or investigations are quoted and agreed separately. No hidden costs.",
+    },
+    {
+      question: "Do you work with landlords who manage multiple properties?",
+      answer:
+        "Yes. We work with individual landlords, portfolio landlords, managing agents and property management companies. If you require regular inspections, compliance reporting, mould treatment, cleaning or property maintenance, contact our team to discuss an ongoing service arrangement.",
+    },
+    {
+      question: "Which areas do you cover?",
+      answer:
+        "We provide surveying and property services across London and surrounding areas. Coverage may vary depending on the service you require. Check your postcode on our Areas We Cover page or contact our team for further information.",
     },
   ],
 

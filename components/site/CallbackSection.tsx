@@ -13,12 +13,16 @@ export default function CallbackSection({
   intro = "Property matters are not always straightforward. If you’re unsure which service is appropriate, or your requirements involve multiple elements, speak to us directly and we’ll advise on the most suitable route.",
   formName,
   defaultNeeds,
+  detailsLabel,
+  detailsPlaceholder,
 }: {
   eyebrow?: string;
   title?: string;
   intro?: string;
   formName?: string;
   defaultNeeds?: string[];
+  detailsLabel?: string;
+  detailsPlaceholder?: string;
 }) {
   return (
     <section id="callback" className="scroll-mt-6 bg-white">
@@ -30,7 +34,13 @@ export default function CallbackSection({
         </div>
         {/* No overflow-hidden here: the needs dropdown must be able to hang below the card. */}
         <div className="w-full max-w-[760px] rounded-[26px] border border-line bg-white shadow-card">
-          <CallbackForm className="p-6 md:p-10" formName={formName} defaultNeeds={defaultNeeds} />
+          <CallbackForm
+            className="p-6 md:p-10"
+            formName={formName}
+            defaultNeeds={defaultNeeds}
+            detailsLabel={detailsLabel}
+            detailsPlaceholder={detailsPlaceholder}
+          />
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-b-[25px] border-t border-teal-line bg-teal-tint px-6 py-4 md:px-10">
             <p className="flex flex-wrap items-baseline gap-x-2.5">
               <span className="text-[15px] text-body">Rather talk now?</span>
