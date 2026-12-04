@@ -301,8 +301,9 @@ export function StoryCard({
       href={href}
       className="group flex flex-col gap-3 rounded-[18px] border border-line bg-white p-6 text-ink no-underline transition-colors hover:border-teal hover:text-ink md:p-[26px]"
     >
+      {/* The photo runs edge to edge across the top of the card (negative margins match the card padding). */}
       {image && (
-        <div className="relative h-[200px] overflow-hidden rounded-[14px] bg-mist md:h-[240px]">
+        <div className="relative -mx-6 -mt-6 mb-1 h-[200px] overflow-hidden rounded-t-[17px] bg-mist md:-mx-[26px] md:-mt-[26px] md:h-[240px]">
           <Image
             src={image.src}
             alt={image.alt}

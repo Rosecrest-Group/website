@@ -98,14 +98,12 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: "Privacy Policy", href: "/privacy-policy" },
     ],
   },
-  // The two tools, here since the Guides menu became a Blog link (4 Dec 2026), as on the old site.
-  {
-    title: "Tools",
-    links: [
-      { label: "Mould removal estimate", href: "/services/damp-mould#treatment" },
-      { label: "Party wall notice generator", href: "/services/party-wall/notice-generator" },
-    ],
-  },
+];
+
+/** The two tools, shown in the Services menu (desktop and mobile). */
+export const TOOL_MENU_LINKS: NavLink[] = [
+  { label: "Mould removal estimate", href: "/services/damp-mould#treatment" },
+  { label: "Party wall notice generator", href: "/services/party-wall/notice-generator" },
 ];
 
 /** Options for "What do you need help with?" on the call-back form. */

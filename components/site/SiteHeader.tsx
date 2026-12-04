@@ -10,6 +10,7 @@ import {
   LANE_LINKS,
   MAIN_NAV_LINKS,
   SURVEY_SERVICE_COLUMNS,
+  TOOL_MENU_LINKS,
   TRADE_SERVICE_LINKS,
   type NavLink,
 } from "@/lib/site-nav";
@@ -129,6 +130,10 @@ function ServicesMenu({ id, onNavigate }: { id: string; onNavigate: () => void }
             <MenuLinks key={i} links={column} />
           ))}
         </div>
+        <span className={cn(menuGroupTitle, "mt-3")}>Tools</span>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-x-10">
+          <MenuLinks links={TOOL_MENU_LINKS} />
+        </div>
       </div>
       <div className="flex min-w-0 flex-[1_1_260px] flex-col gap-2.5">
         <span className={menuGroupTitle}>Trade services</span>
@@ -177,6 +182,14 @@ function MobileMenu({ id, pathname, onNavigate }: { id: string; pathname: string
           <Link href="/services" className="block py-2 text-base font-bold text-teal no-underline">
             All services →
           </Link>
+        </div>
+        <div className="flex flex-col gap-1">
+          <span className={groupTitle}>Tools</span>
+          {TOOL_MENU_LINKS.map((link) => (
+            <Link key={link.href} href={link.href} className={linkClass(pathname === link.href)}>
+              {link.label}
+            </Link>
+          ))}
         </div>
         <div className="flex flex-col gap-1 border-t border-line pt-5">
           {MAIN_NAV_LINKS.map((link) => (
