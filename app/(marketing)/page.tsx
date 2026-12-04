@@ -3,6 +3,7 @@ import { Building2, Check, Home as HomeIcon, KeyRound, Phone, Scale, Wrench } fr
 import { getPageMetadata } from "@/lib/page-metadata";
 import { PHONE, PHONE_HREF } from "@/lib/constants";
 import PageJsonLd from "@/components/common/PageJsonLd";
+import { cn } from "@/lib/utils";
 import CallbackSection from "@/components/site/CallbackSection";
 import TrustBadges from "@/components/site/TrustBadges";
 import { ButtonLink, Eyebrow, IconTile, NavyPanel, Section, TextLink } from "@/components/site/primitives";
@@ -94,16 +95,17 @@ export default function Home() {
           />
           <div className="absolute inset-y-0 left-0 w-1/3 bg-linear-to-r from-navy-deep to-transparent" />
         </div>
-        <div className="mx-auto w-full max-w-[1440px] px-gutter pb-12 pt-10 md:pb-16 md:pt-14">
-          <div className="flex flex-col gap-[22px] lg:w-1/2 lg:pr-12">
-            <h1 className="text-balance text-[38px] font-extrabold leading-[1.04] md:text-[clamp(38px,3.8vw,54px)]">
+        {/* On desktop the hero is sized so all of it, call button included, fits the first screen. */}
+        <div className="mx-auto w-full max-w-[1440px] px-gutter pb-12 pt-10 md:pb-16 md:pt-14 lg:pb-12 lg:pt-10 lg:[@media(max-height:760px)]:pb-9 lg:[@media(max-height:760px)]:pt-7">
+          <div className="flex flex-col gap-[22px] lg:w-1/2 lg:gap-[18px] lg:pr-12">
+            <h1 className="text-balance text-[38px] font-extrabold leading-[1.04] md:text-[clamp(38px,3.8vw,54px)] lg:text-[clamp(36px,3.5vw,50px)] lg:[@media(max-height:760px)]:text-[clamp(34px,3vw,42px)]">
               Property Surveys, Expert Reports &amp; Building Services
             </h1>
-            <p className="text-lg text-navy-soft md:text-xl">
+            <p className="text-lg text-navy-soft md:text-xl lg:text-lg">
               Rosecrest Group Ltd is a RICS-regulated firm providing home surveys, specialist property inspections and
               expert witness services across London and surrounding areas.
             </p>
-            <p className="text-lg text-navy-soft md:text-xl">
+            <p className="text-lg text-navy-soft md:text-xl lg:text-lg">
               Our work is carried out by suitably qualified and experienced professionals, with services available to
               homeowners, landlords, legal professionals and organisations.
             </p>
@@ -142,10 +144,16 @@ export default function Home() {
             next steps.
           </p>
         </div>
-        {/* Five lanes: one row on wide screens, three then two on mid-size ones. */}
-        <div className="grid grid-cols-1 gap-[18px] sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-          {LANES.map((lane) => (
-            <div key={lane.href} className="flex flex-col gap-3 rounded-[18px] border border-line bg-white p-[22px]">
+        {/* Five lanes. Desktop: three across, then two wider ones. Phones and tablets as before. */}
+        <div className="grid grid-cols-1 gap-[18px] sm:grid-cols-2 lg:grid-cols-6">
+          {LANES.map((lane, i) => (
+            <div
+              key={lane.href}
+              className={cn(
+                "flex flex-col gap-3 rounded-[18px] border border-line bg-white p-[22px] lg:p-[26px]",
+                i < 3 ? "lg:col-span-2" : "lg:col-span-3",
+              )}
+            >
               <IconTile>
                 <lane.icon className="h-6 w-6" strokeWidth={2} />
               </IconTile>
