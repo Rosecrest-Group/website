@@ -1,5 +1,4 @@
 import { guides } from "@/lib/guides";
-import { GUIDE_ROUTES } from "@/lib/site-nav";
 
 export type GuideCard = {
   href: string;
@@ -27,26 +26,6 @@ const LIB_GUIDE_TOPICS: Record<string, { label: string; needs?: string[] }> = {
 
 /** Every guide, in the order the guides index lists them. */
 export const GUIDE_CARDS: GuideCard[] = [
-  {
-    href: GUIDE_ROUTES.awaabsLaw,
-    label: "Social housing",
-    title: "Awaab’s Law explained: deadlines, Phase 2 and private landlords",
-    blurb:
-      "The deadlines social landlords must meet, the hazard groups Phase 2 adds, and what the consultation proposes for private landlords.",
-  },
-  {
-    href: GUIDE_ROUTES.hhsrs,
-    label: "Housing standards",
-    title: "HHSRS explained: hazards, ratings and inspections",
-    blurb:
-      "How the revised Housing Health and Safety Rating System scores and bands hazards, and what an HHSRS inspection covers.",
-  },
-  {
-    href: GUIDE_ROUTES.level2vs3,
-    label: "RICS surveys",
-    title: "Level 2 or Level 3 survey? What each one covers, for London buyers",
-    blurb: "How the two RICS surveys differ, so you can pick the right survey for the property you’re buying.",
-  },
   ...guides.map((guide) => ({
     href: `/guides/${guide.slug}`,
     label: LIB_GUIDE_TOPICS[guide.slug]?.label ?? "Guide",

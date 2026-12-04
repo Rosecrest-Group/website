@@ -5,8 +5,7 @@
 
 export type NavLink = { label: string; href: string };
 
-/** A main-menu item; `dropdown` items open a panel instead of navigating. */
-export type MainNavItem = NavLink & { dropdown?: "guides" };
+export type MainNavItem = NavLink;
 
 /** The four homepage lanes, shown in the header bar on every page after the homepage. */
 export const LANE_LINKS: NavLink[] = [
@@ -19,7 +18,7 @@ export const LANE_LINKS: NavLink[] = [
 export const MAIN_NAV_LINKS: MainNavItem[] = [
   { label: "Areas we cover", href: "/areas-we-cover" },
   { label: "About Rosecrest", href: "/about" },
-  { label: "Guides", href: "/guides", dropdown: "guides" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -51,25 +50,6 @@ export const TRADE_SERVICE_LINKS: NavLink[] = [
   { label: "Deep and specialist cleaning", href: "/services/deep-cleaning" },
   { label: "Carpet and upholstery cleaning", href: "/services/carpet-cleaning" },
   { label: "House clearance", href: "/services/house-clearance" },
-];
-
-/** Guide pages, used by the footer and the guides index. */
-export const GUIDE_ROUTES = {
-  awaabsLaw: "/guides/awaabs-law",
-  hhsrs: "/guides/hhsrs",
-  level2vs3: "/guides/level-2-vs-level-3-survey",
-} as const;
-
-/** "Guides" dropdown in the header. */
-export const GUIDE_MENU_LINKS: NavLink[] = [
-  { label: "Level 2 vs Level 3 survey", href: GUIDE_ROUTES.level2vs3 },
-  { label: "Awaab’s Law guide", href: GUIDE_ROUTES.awaabsLaw },
-  { label: "HHSRS guide", href: GUIDE_ROUTES.hhsrs },
-];
-
-export const TOOL_MENU_LINKS: NavLink[] = [
-  { label: "Mould removal estimate", href: "/services/damp-mould#treatment" },
-  { label: "Party wall notice generator", href: "/services/party-wall/notice-generator" },
 ];
 
 export type FooterColumn = {
@@ -116,6 +96,14 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: "Terms of Engagement", action: "terms" },
       { label: "Complaints Procedure", href: "/complaints-procedure" },
       { label: "Privacy Policy", href: "/privacy-policy" },
+    ],
+  },
+  // The two tools, here since the Guides menu became a Blog link (4 Dec 2026), as on the old site.
+  {
+    title: "Tools",
+    links: [
+      { label: "Mould removal estimate", href: "/services/damp-mould#treatment" },
+      { label: "Party wall notice generator", href: "/services/party-wall/notice-generator" },
     ],
   },
 ];

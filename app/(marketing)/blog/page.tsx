@@ -54,7 +54,7 @@ export default async function BlogPage() {
           {posts.length === 0 ? (
             <p className="text-lg text-body">No posts yet. Check back soon.</p>
           ) : (
-            <div className="grid gap-[18px] md:grid-cols-2">
+            <div className="grid gap-[18px] md:grid-cols-2 lg:grid-cols-3">
               {posts.map((post) => (
                 <StoryCard
                   key={post._id}

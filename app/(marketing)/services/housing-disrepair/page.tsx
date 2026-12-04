@@ -1,5 +1,6 @@
 import { ClipboardList, FileText, Search } from "lucide-react";
 import { getPageMetadata } from "@/lib/page-metadata";
+import { ARTICLE_LINKS } from "@/lib/articles";
 import PageJsonLd from "@/components/common/PageJsonLd";
 import CallbackSection from "@/components/site/CallbackSection";
 import {
@@ -158,7 +159,7 @@ export default function HousingDisrepairPage() {
           links={[
             { label: "Landlords and property owners", href: "/landlord" },
             { label: "Damp, Mould and Condensation Survey", href: "/services/damp-mould" },
-            { label: "HHSRS guide", href: "/guides/hhsrs" },
+            ...(ARTICLE_LINKS.hhsrs ? [{ label: "HHSRS guide", href: ARTICLE_LINKS.hhsrs }] : []),
             { label: "CPR 35 expert witness reports", href: "/services/cpr-35-reports" },
           ]}
         />

@@ -12,6 +12,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { getPageMetadata } from "@/lib/page-metadata";
+import { ARTICLE_LINKS } from "@/lib/articles";
 import PageJsonLd from "@/components/common/PageJsonLd";
 import CallbackSection from "@/components/site/CallbackSection";
 import {
@@ -43,7 +44,7 @@ type LandlordService = {
   price?: string;
   priceNote?: string;
   primary: { label: string; href: string; filled?: boolean; need?: string };
-  link: { label: string; href: string };
+  link?: { label: string; href: string };
 };
 
 // Wording on this page is from Rosecrest's staging review (Torera, 26 and 30 Nov 2026).
@@ -86,7 +87,7 @@ const SERVICES: LandlordService[] = [
       "Reporting to support housing compliance responsibilities.",
     ],
     primary: { label: "Discuss Your Requirements", href: "#callback", need: "HHSRS inspection" },
-    link: { label: "Read Our HHSRS Guide →", href: "/guides/hhsrs" },
+    link: ARTICLE_LINKS.hhsrs ? { label: "Read Our HHSRS Guide →", href: ARTICLE_LINKS.hhsrs } : undefined,
   },
   {
     icon: House,
@@ -177,9 +178,11 @@ const FAQS: FaqItem[] = [
           In the meantime, private landlords remain responsible for meeting existing legal duties relating to repairs,
           fitness for human habitation and housing health and safety.
         </p>
-        <p>
-          <TextLink href="/guides/awaabs-law">Read Our Guide to Awaab’s Law →</TextLink>
-        </p>
+        {ARTICLE_LINKS.awaabsLaw && (
+          <p>
+            <TextLink href={ARTICLE_LINKS.awaabsLaw}>Read Our Guide to Awaab’s Law →</TextLink>
+          </p>
+        )}
       </>
     ),
   },
@@ -196,9 +199,11 @@ const FAQS: FaqItem[] = [
           for addressing the issues identified.
         </p>
         <p>Landlords can use the findings to help prioritise repairs and manage their housing responsibilities.</p>
-        <p>
-          <TextLink href="/guides/hhsrs">Read Our HHSRS Guide →</TextLink>
-        </p>
+        {ARTICLE_LINKS.hhsrs && (
+          <p>
+            <TextLink href={ARTICLE_LINKS.hhsrs}>Read Our HHSRS Guide →</TextLink>
+          </p>
+        )}
       </>
     ),
   },
@@ -463,9 +468,11 @@ export default function LandlordPage() {
                 >
                   {service.primary.label}
                 </ButtonLink>
-                <TextLink href={service.link.href} className="text-[15px]">
-                  {service.link.label}
-                </TextLink>
+                {service.link && (
+                  <TextLink href={service.link.href} className="text-[15px]">
+                    {service.link.label}
+                  </TextLink>
+                )}
               </div>
             </div>
           ))}
@@ -564,9 +571,11 @@ export default function LandlordPage() {
             Our independent inspections and reports can help you identify property condition issues and understand what
             action may be required.
           </p>
-          <p>
-            <TextLink href="/guides/awaabs-law">Read Our Guide to Awaab’s Law →</TextLink>
-          </p>
+          {ARTICLE_LINKS.awaabsLaw && (
+            <p>
+              <TextLink href={ARTICLE_LINKS.awaabsLaw}>Read Our Guide to Awaab’s Law →</TextLink>
+            </p>
+          )}
           <p className="text-[14px] text-muted-ink">
             This information is provided as general guidance and does not constitute legal advice.
           </p>

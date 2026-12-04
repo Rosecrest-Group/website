@@ -9,6 +9,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { getPageMetadata } from "@/lib/page-metadata";
+import { ARTICLE_LINKS } from "@/lib/articles";
 import PageJsonLd from "@/components/common/PageJsonLd";
 import CallbackSection from "@/components/site/CallbackSection";
 import {
@@ -269,7 +270,7 @@ export default function DampMouldPage() {
         <RelatedLinks
           links={[
             { label: "Housing disrepair surveys", href: "/services/housing-disrepair" },
-            { label: "HHSRS guide", href: "/guides/hhsrs" },
+            ...(ARTICLE_LINKS.hhsrs ? [{ label: "HHSRS guide", href: ARTICLE_LINKS.hhsrs }] : []),
             { label: "Landlords and property owners", href: "/landlord" },
           ]}
         />

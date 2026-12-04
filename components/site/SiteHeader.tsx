@@ -7,18 +7,16 @@ import { useEffect, useId, useState } from "react";
 import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { PHONE, PHONE_HREF } from "@/lib/constants";
 import {
-  GUIDE_MENU_LINKS,
   LANE_LINKS,
   MAIN_NAV_LINKS,
   SURVEY_SERVICE_COLUMNS,
-  TOOL_MENU_LINKS,
   TRADE_SERVICE_LINKS,
   type NavLink,
 } from "@/lib/site-nav";
 import { cn } from "@/lib/utils";
 import { buttonClass } from "@/components/site/primitives";
 
-type DropdownMenu = "services" | "guides";
+type DropdownMenu = "services";
 
 function Logo() {
   return (
@@ -140,34 +138,6 @@ function ServicesMenu({ id, onNavigate }: { id: string; onNavigate: () => void }
   );
 }
 
-function GuidesMenu({ id, onNavigate }: { id: string; onNavigate: () => void }) {
-  return (
-    <MenuPanel
-      id={id}
-      onNavigate={onNavigate}
-      footer={
-        <>
-          <span>Plain-English advice from our surveyors, plus articles and news.</span>
-          <Link href="/guides" className="font-bold text-teal no-underline hover:text-teal-dark">
-            All guides and articles →
-          </Link>
-        </>
-      }
-    >
-      <div className="flex min-w-0 flex-[1_1_260px] flex-col gap-2.5">
-        <span className={menuGroupTitle}>Guides</span>
-        <MenuLinks links={GUIDE_MENU_LINKS} />
-      </div>
-      <div className="flex min-w-0 flex-[1_1_260px] flex-col gap-2.5">
-        <span className={menuGroupTitle}>Tools</span>
-        <MenuLinks links={TOOL_MENU_LINKS} />
-      </div>
-      {/* Spacer so the two groups line up with the services panel's columns on wide screens. */}
-      <div aria-hidden="true" className="hidden flex-[1_1_260px] xl:block" />
-    </MenuPanel>
-  );
-}
-
 function MobileMenu({ id, pathname, onNavigate }: { id: string; pathname: string; onNavigate: () => void }) {
   const groupTitle = "text-xs font-extrabold uppercase tracking-[0.08em] text-teal";
   const linkClass = (active: boolean) =>
@@ -208,19 +178,8 @@ function MobileMenu({ id, pathname, onNavigate }: { id: string; pathname: string
             All services →
           </Link>
         </div>
-        <div className="flex flex-col gap-1">
-          <span className={groupTitle}>Guides and tools</span>
-          {[...GUIDE_MENU_LINKS, ...TOOL_MENU_LINKS].map((link) => (
-            <Link key={link.href} href={link.href} className={linkClass(pathname === link.href)}>
-              {link.label}
-            </Link>
-          ))}
-          <Link href="/guides" className="block py-2 text-base font-bold text-teal no-underline">
-            All guides and articles →
-          </Link>
-        </div>
         <div className="flex flex-col gap-1 border-t border-line pt-5">
-          {MAIN_NAV_LINKS.filter((link) => !link.dropdown).map((link) => (
+          {MAIN_NAV_LINKS.map((link) => (
             <Link key={link.href} href={link.href} className={linkClass(pathname.startsWith(link.href))}>
               {link.label}
             </Link>
@@ -241,12 +200,11 @@ function MobileMenu({ id, pathname, onNavigate }: { id: string; pathname: string
   );
 }
 
-/** Header on every page after the homepage: menu bar, services and guides dropdowns, and the four lanes. */
+/** Header on every page after the homepage: menu bar, services dropdown, and the four lanes. */
 function InnerHeader({ pathname }: { pathname: string }) {
   const [openMenu, setOpenMenu] = useState<DropdownMenu | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const servicesId = useId();
-  const guidesId = useId();
   const mobileId = useId();
   const anyOpen = openMenu !== null || mobileOpen;
 
@@ -300,23 +258,19 @@ function InnerHeader({ pathname }: { pathname: string }) {
           <Logo />
           <nav aria-label="Main" className="hidden items-center gap-x-[26px] whitespace-nowrap text-[15px] lg:flex">
             {dropdownButton("Services", "services", servicesId, pathname.startsWith("/services"), true)}
-            {MAIN_NAV_LINKS.map((link) =>
-              link.dropdown ? (
-                dropdownButton(link.label, link.dropdown, guidesId, pathname.startsWith(link.href), false)
-              ) : (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  aria-current={pathname.startsWith(link.href) ? "page" : undefined}
-                  className={cn(
-                    "py-2 font-semibold no-underline hover:text-teal",
-                    pathname.startsWith(link.href) ? "text-teal" : "text-ink",
-                  )}
-                >
-                  {link.label}
-                </Link>
-              ),
-            )}
+            {MAIN_NAV_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={pathname.startsWith(link.href) ? "page" : undefined}
+                className={cn(
+                  "py-2 font-semibold no-underline hover:text-teal",
+                  pathname.startsWith(link.href) ? "text-teal" : "text-ink",
+                )}
+              >
+                {link.label}
+              </Link>
+            ))}
           </nav>
           <div className="flex items-center gap-x-5 gap-y-2.5">
             <a
@@ -348,7 +302,6 @@ function InnerHeader({ pathname }: { pathname: string }) {
           </div>
         </div>
         {openMenu === "services" && <ServicesMenu id={servicesId} onNavigate={() => setOpenMenu(null)} />}
-        {openMenu === "guides" && <GuidesMenu id={guidesId} onNavigate={() => setOpenMenu(null)} />}
         {mobileOpen && <MobileMenu id={mobileId} pathname={pathname} onNavigate={() => setMobileOpen(false)} />}
       </header>
       {/* Dims the page under an open menu; the header (z-30) stays above it. */}

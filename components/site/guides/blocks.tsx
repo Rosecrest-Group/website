@@ -1,8 +1,7 @@
 import { cn } from "@/lib/utils";
 import { Eyebrow } from "@/components/site/primitives";
 
-// Building blocks shared by the guide pages (/guides/awaabs-law, /guides/hhsrs,
-// /guides/level-2-vs-level-3-survey) and the policy pages.
+// Building blocks for the policy pages.
 
 /** Comparison table with the design's navy header row. Scrolls sideways on small screens. */
 export function GuideTable({

@@ -1,5 +1,6 @@
 import { Building, Home as HomeIcon, Leaf, PoundSterling, ShieldCheck, Users, Wrench } from "lucide-react";
 import { getPageMetadata } from "@/lib/page-metadata";
+import { ARTICLE_LINKS } from "@/lib/articles";
 import { buildFAQPage } from "@/lib/schema";
 import { PHONE, PHONE_HREF } from "@/lib/constants";
 import JsonLd from "@/components/common/JsonLd";
@@ -193,7 +194,7 @@ export default function StockConditionPage() {
           label="Related:"
           links={[
             { label: "Councils and organisations", href: "/councils" },
-            { label: "HHSRS guide", href: "/guides/hhsrs" },
+            ...(ARTICLE_LINKS.hhsrs ? [{ label: "HHSRS guide", href: ARTICLE_LINKS.hhsrs }] : []),
             { label: "Compliance and accreditations", href: "/councils#compliance" },
           ]}
         />

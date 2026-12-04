@@ -11,6 +11,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { getPageMetadata } from "@/lib/page-metadata";
+import { ARTICLE_LINKS } from "@/lib/articles";
 import { buildFAQPage } from "@/lib/schema";
 import { EMAIL_HREF, PHONE, PHONE_HREF } from "@/lib/constants";
 import JsonLd from "@/components/common/JsonLd";
@@ -85,7 +86,7 @@ const EXPERTISE = [
     icon: TriangleAlert,
     title: "HHSRS & Housing Hazard Assessments",
     text: "Assessment of relevant housing health and safety hazards, with clear reporting on identified risks and recommendations for remedial action.",
-    link: { href: "/guides/hhsrs", label: "Read Our HHSRS Guide →" },
+    link: ARTICLE_LINKS.hhsrs ? { href: ARTICLE_LINKS.hhsrs, label: "Read Our HHSRS Guide →" } : undefined,
   },
   {
     icon: Users,
@@ -221,8 +222,13 @@ const FAQS: PageFaq[] = [
     content: (
       <>
         Yes. It applies to social landlords, and has covered damp and mould and all emergency hazards since 27
-        October 2025. Phase 2 is due on 30 November 2026, subject to Parliament.{" "}
-        <TextLink href="/guides/awaabs-law">Awaab’s Law explained →</TextLink>
+        October 2025. Phase 2 is due on 30 November 2026, subject to Parliament.
+        {ARTICLE_LINKS.awaabsLaw && (
+          <>
+            {" "}
+            <TextLink href={ARTICLE_LINKS.awaabsLaw}>Awaab’s Law explained →</TextLink>
+          </>
+        )}
       </>
     ),
   },
@@ -231,8 +237,13 @@ const FAQS: PageFaq[] = [
     answer: "Yes. HHSRS and regulatory compliance inspections, with clear reporting on the hazards found.",
     content: (
       <>
-        Yes. HHSRS and regulatory compliance inspections, with clear reporting on the hazards found.{" "}
-        <TextLink href="/guides/hhsrs">HHSRS guide →</TextLink>
+        Yes. HHSRS and regulatory compliance inspections, with clear reporting on the hazards found.
+        {ARTICLE_LINKS.hhsrs && (
+          <>
+            {" "}
+            <TextLink href={ARTICLE_LINKS.hhsrs}>HHSRS guide →</TextLink>
+          </>
+        )}
       </>
     ),
   },
@@ -407,7 +418,9 @@ export default function CouncilsPage() {
           </p>
           <p>Inspection availability, reporting requirements and applicable deadlines should be agreed at the point of instruction.</p>
           <p className="flex flex-wrap gap-x-5 gap-y-1">
-            <TextLink href="/guides/awaabs-law">Read Our Guide to Awaab’s Law →</TextLink>
+            {ARTICLE_LINKS.awaabsLaw && (
+              <TextLink href={ARTICLE_LINKS.awaabsLaw}>Read Our Guide to Awaab’s Law →</TextLink>
+            )}
             <TextLink href="#callback">Discuss Your Inspection Requirements →</TextLink>
           </p>
         </TintNote>

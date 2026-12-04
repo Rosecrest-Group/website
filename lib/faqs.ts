@@ -14,6 +14,8 @@
 // be listed here, so every page carries exactly one FAQPage.
 // ─────────────────────────────────────────────────────────────
 
+import { ARTICLE_LINKS } from "@/lib/articles";
+
 export interface FAQItem {
   question: string;
   answer: string;
@@ -281,12 +283,14 @@ const routeFAQs: Record<string, FAQItem[]> = {
     {
       question: "Does Awaab’s Law apply to private landlords?",
       answer:
-        "As of November 2026, the specific requirements under Awaab’s Law apply to social housing in England. The government is preparing to extend these requirements to private rented tenancies, with a consultation running until 18 December 2026. In the meantime, private landlords remain responsible for meeting existing legal duties relating to repairs, fitness for human habitation and housing health and safety. Read Our Guide to Awaab’s Law.",
+        "As of November 2026, the specific requirements under Awaab’s Law apply to social housing in England. The government is preparing to extend these requirements to private rented tenancies, with a consultation running until 18 December 2026. In the meantime, private landlords remain responsible for meeting existing legal duties relating to repairs, fitness for human habitation and housing health and safety." +
+        (ARTICLE_LINKS.awaabsLaw ? " Read Our Guide to Awaab’s Law." : ""),
     },
     {
       question: "What is an HHSRS assessment?",
       answer:
-        "The Housing Health and Safety Rating System (HHSRS) is a risk-based system used to assess potential health and safety hazards in residential properties. Our independent assessments identify relevant hazards, assess the associated risks and provide recommendations for addressing the issues identified. Landlords can use the findings to help prioritise repairs and manage their housing responsibilities. Read Our HHSRS Guide.",
+        "The Housing Health and Safety Rating System (HHSRS) is a risk-based system used to assess potential health and safety hazards in residential properties. Our independent assessments identify relevant hazards, assess the associated risks and provide recommendations for addressing the issues identified. Landlords can use the findings to help prioritise repairs and manage their housing responsibilities." +
+        (ARTICLE_LINKS.hhsrs ? " Read Our HHSRS Guide." : ""),
     },
     {
       question: "A tenant has sent a letter of claim. What now?",
