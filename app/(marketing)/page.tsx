@@ -98,14 +98,14 @@ export default function Home() {
         {/* On desktop the hero is sized so all of it, call button included, fits the first screen. */}
         <div className="mx-auto w-full max-w-[1440px] px-gutter pb-12 pt-10 md:pb-16 md:pt-14 lg:pb-12 lg:pt-10 lg:[@media(max-height:760px)]:pb-9 lg:[@media(max-height:760px)]:pt-7">
           <div className="flex flex-col gap-[22px] lg:w-1/2 lg:gap-[18px] lg:pr-12">
-            <h1 className="text-balance text-[38px] font-extrabold leading-[1.04] md:text-[clamp(38px,3.8vw,54px)] lg:text-[clamp(36px,3.5vw,50px)] lg:[@media(max-height:760px)]:text-[clamp(34px,3vw,42px)]">
+            <h1 className="text-balance text-[38px] font-extrabold leading-[1.04] md:text-[clamp(38px,3.8vw,54px)] lg:[@media(max-height:760px)]:text-[clamp(38px,3.4vw,48px)]">
               Property Surveys, Expert Reports &amp; Building Services
             </h1>
-            <p className="text-lg text-navy-soft md:text-xl lg:text-lg">
+            <p className="text-lg text-navy-soft md:text-xl">
               Rosecrest Group Ltd is a RICS-regulated firm providing home surveys, specialist property inspections and
               expert witness services across London and surrounding areas.
             </p>
-            <p className="text-lg text-navy-soft md:text-xl lg:text-lg">
+            <p className="text-lg text-navy-soft md:text-xl">
               Our work is carried out by suitably qualified and experienced professionals, with services available to
               homeowners, landlords, legal professionals and organisations.
             </p>
@@ -114,7 +114,8 @@ export default function Home() {
                 <Phone aria-hidden="true" className="h-5 w-5" />
                 Call {PHONE}
               </ButtonLink>
-              <span className="text-[15px] text-navy-soft">
+              {/* Desktop shows the hours and a call-back button in the header, so this line is phones and tablets only. */}
+              <span className="text-[15px] text-navy-soft lg:hidden">
                 Mon to Fri, 8am to 5pm · or{" "}
                 <a href="#callback" className="font-bold text-white underline underline-offset-4 hover:text-white">
                   request a call back
