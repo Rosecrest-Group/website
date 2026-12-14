@@ -200,6 +200,8 @@ export function AccountTermsPanel({ company, onChanged }: { company: CrmCompanyD
   const [status, setStatus] = useState<"AGREED" | "DRAFT">("AGREED");
   const [reason, setReason] = useState("");
   const [saving, setSaving] = useState(false);
+  // The API asks for a reason whenever any earlier version exists, drafts included.
+  const reasonRequired = company.termsHistory.length > 0;
 
   function startEdit() {
     setTerms({ ...emptyTerms(company.termKeys), ...(current?.terms ?? {}) });
@@ -323,12 +325,12 @@ export function AccountTermsPanel({ company, onChanged }: { company: CrmCompanyD
               </SelectField>
             </div>
             <TextField
-              label={current ? "Reason or evidence for the change (required)" : "Notes on the agreement (optional)"}
+              label={reasonRequired ? "Reason or evidence for the change (required)" : "Notes on the agreement (optional)"}
               value={reason}
               onChange={(e) => setReason(e.target.value)}
             />
             <div className="flex gap-2">
-              <PrimaryButton type="button" className="w-auto px-6" disabled={saving || (Boolean(current) && !reason.trim())} onClick={() => void save()}>
+              <PrimaryButton type="button" className="w-auto px-6" disabled={saving || (reasonRequired && !reason.trim())} onClick={() => void save()}>
                 {saving ? "Saving…" : "Save terms"}
               </PrimaryButton>
               <SecondaryButton type="button" size="small" className="w-auto" onClick={() => setEditing(false)}>

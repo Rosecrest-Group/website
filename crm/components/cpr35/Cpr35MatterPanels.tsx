@@ -172,7 +172,8 @@ export function Cpr35ClassificationPanel({ job, role, onChanged }: Props) {
     setAccepting(true);
     try {
       const r = await cpr35Api.acceptInstruction(job.id);
-      toast.success(r.matterReady ? "Instruction accepted — matter ready" : `Accepted. Still needed: ${r.gate?.message}`);
+      const ack = r.acknowledged === false ? " (the client was already acknowledged, so no new email was sent)" : "";
+      toast.success(r.matterReady ? `Instruction accepted — matter ready${ack}` : `Accepted. Still needed: ${r.gate?.message}${ack}`);
       await onChanged();
     } catch (e) {
       toast.error(errorText(e, "Could not accept the instruction"));

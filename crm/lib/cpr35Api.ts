@@ -79,7 +79,7 @@ export const cpr35Api = {
   ) => request<unknown>(job(jobId, "/qc"), json("POST", payload)),
 
   acceptInstruction: (jobId: string) =>
-    request<{ matterReady: boolean; gate: { message: string } | null }>(job(jobId, "/accept"), json("POST")),
+    request<{ matterReady: boolean; acknowledged?: boolean; gate: { message: string } | null }>(job(jobId, "/accept"), json("POST")),
   overrideTerms: (jobId: string, override: Record<string, TermEntry>, reason: string) =>
     request<unknown>(job(jobId, "/terms-override"), json("PUT", { override, reason })),
 
