@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { cpr35Api } from "@/crm/lib/cpr35Api";
-import type { CrmCompanyDetail, UserRole } from "@/crm/types";
+import type { CrmCompanyDetail, Customer, UserRole } from "@/crm/types";
 import type { AccountTermsVersion, TermEntry } from "@/crm/types/cpr35";
 import CrmPanel from "@/crm/components/ui/CrmPanel";
 import CrmModal from "@/crm/components/ui/CrmModal";
@@ -15,6 +15,7 @@ import TextAreaField from "@/crm/components/ui/TextAreaField";
 import PrimaryButton from "@/crm/components/ui/PrimaryButton";
 import SecondaryButton from "@/crm/components/ui/SecondaryButton";
 import FreeTagEditor from "@/crm/components/cpr35/FreeTagEditor";
+import ContactSearchPicker from "@/crm/components/ui/ContactSearchPicker";
 import { formatJobStageLabel } from "@/crm/lib/jobStages";
 import {
   CAPACITY_OPTIONS,
@@ -383,6 +384,9 @@ function metaFrom(t: AccountTermsVersion | null) {
   };
 }
 
+const EXISTING_CONTACT = "__existing__";
+const NEW_CONTACT = "__new__";
+
 /** The account's matters, and a new instruction under it (spec §1: one matter per instruction). */
 export function AccountMattersPanel({ company, canCreate }: { company: CrmCompanyDetail; canCreate: boolean }) {
   const router = useRouter();
@@ -390,7 +394,8 @@ export function AccountMattersPanel({ company, canCreate }: { company: CrmCompan
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [form, setForm] = useState({
-    customerId: company.contacts[0]?.id ?? "",
+    // An account contact's id, EXISTING_CONTACT (search the Contacts directory) or NEW_CONTACT.
+    customerId: company.contacts[0]?.id ?? EXISTING_CONTACT,
     firstName: "",
     lastName: "",
     email: "",
@@ -404,7 +409,15 @@ export function AccountMattersPanel({ company, canCreate }: { company: CrmCompan
     scopeSummary: "",
   });
   const set = (key: keyof typeof form) => (e: { target: { value: string } }) => setForm((f) => ({ ...f, [key]: e.target.value }));
-  const newContact = form.customerId === "__new__" || company.contacts.length === 0;
+  const [existingContact, setExistingContact] = useState<Customer | null>(null);
+  const newContact = form.customerId === NEW_CONTACT;
+  const searchingExisting = form.customerId === EXISTING_CONTACT;
+  const contactReady = newContact
+    ? Boolean(form.firstName.trim() && form.lastName.trim() && form.email.trim() && form.phone.trim())
+    : searchingExisting
+      ? Boolean(existingContact)
+      : Boolean(form.customerId);
+  const movesFromOtherCompany = Boolean(searchingExisting && existingContact?.accountId && existingContact.accountId !== company.id);
 
   async function create() {
     setSaving(true);
@@ -414,7 +427,7 @@ export function AccountMattersPanel({ company, canCreate }: { company: CrmCompan
         accountId: company.id,
         ...(newContact
           ? { contact: { firstName: form.firstName, lastName: form.lastName, email: form.email, phone: form.phone } }
-          : { customerId: form.customerId }),
+          : { customerId: searchingExisting ? existingContact?.id : form.customerId }),
         propertyAddress: form.propertyAddress,
         propertyPostcode: form.propertyPostcode,
         matterType: form.matterType || undefined,
@@ -480,7 +493,7 @@ export function AccountMattersPanel({ company, canCreate }: { company: CrmCompan
               type="button"
               className="w-auto px-6"
               onClick={() => void create()}
-              disabled={saving || !form.propertyAddress.trim() || !form.propertyPostcode.trim() || (newContact && (!form.firstName || !form.email || !form.phone))}
+              disabled={saving || !form.propertyAddress.trim() || !form.propertyPostcode.trim() || !contactReady}
             >
               {saving ? "Opening…" : "Open matter"}
             </PrimaryButton>
@@ -488,15 +501,26 @@ export function AccountMattersPanel({ company, canCreate }: { company: CrmCompan
         }
       >
         <div className="space-y-3">
-          {company.contacts.length > 0 && (
-            <SelectField label="Instructing contact" value={form.customerId} onChange={set("customerId")}>
-              {company.contacts.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.firstName} {c.lastName} · {c.email}
-                </option>
-              ))}
-              <option value="__new__">Someone new…</option>
-            </SelectField>
+          <SelectField label="Instructing contact" value={form.customerId} onChange={set("customerId")}>
+            {company.contacts.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.firstName} {c.lastName} · {c.email}
+              </option>
+            ))}
+            <option value={EXISTING_CONTACT}>Someone already in Contacts…</option>
+            <option value={NEW_CONTACT}>Someone new…</option>
+          </SelectField>
+          {searchingExisting && (
+            <div className="space-y-1.5">
+              <ContactSearchPicker label="Find the contact" value={existingContact} onChange={setExistingContact} />
+              {movesFromOtherCompany ? (
+                <p className="text-xs text-amber-700">
+                  This contact is attached to {existingContact?.company || "another company"}. Opening the matter moves them to {company.legalName}.
+                </p>
+              ) : (
+                <p className="text-xs text-ink-muted">Search before adding someone new, so the same person is not added twice.</p>
+              )}
+            </div>
           )}
           {newContact && (
             <div className="grid gap-3 sm:grid-cols-2">
