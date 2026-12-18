@@ -116,7 +116,21 @@ export function surveyorMaySetSurveyStage(currentStage: string, targetStage: str
   return (SURVEYOR_SETTABLE_STAGES as readonly string[]).includes(target);
 }
 
-export function stageMoveEmailWarning(stage: string): string | null {
+export function stageMoveEmailWarning(
+  stage: string,
+  jobType?: string | null,
+  clientType?: string | null
+): string | null {
+  if (jobType === "CPR_35_REPORT") {
+    if (stage === "ACCESS_REQUESTED") {
+      return "This step does not email anyone. Use Send access request to contact whoever gives access.";
+    }
+    if (stage === "INSPECTION_BOOKED") {
+      return clientType === "B2B"
+        ? "This step does not email anyone. Press Confirm inspection afterwards to email the client."
+        : "This emails the client a booking confirmation.";
+    }
+  }
   if (stage === "INSPECTION_BOOKED") {
     return "This emails the client a confirmation, with the surveyor in copy.";
   }

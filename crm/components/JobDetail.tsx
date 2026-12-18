@@ -36,11 +36,11 @@ import {
   surveyorMaySetSurveyStage,
 } from "@/crm/lib/jobStages";
 import { Cpr35ClassificationPanel, Cpr35FlagsBar, Cpr35TermsPanel } from "@/crm/components/cpr35/Cpr35MatterPanels";
-import {
-  Cpr35ChecklistPanel,
-  Cpr35InspectionPanel,
-  Cpr35PartiesPanel,
-} from "@/crm/components/cpr35/Cpr35OperationsPanels";
+import { Cpr35ChecklistPanel, Cpr35InspectionPanel } from "@/crm/components/cpr35/Cpr35OperationsPanels";
+import { Cpr35AccessActions, Cpr35AccessSection, Cpr35PartiesPanel } from "@/crm/components/cpr35/Cpr35AccessPanels";
+import { Cpr35FileRow, Cpr35Frame } from "@/crm/components/cpr35/Cpr35Frame";
+import { cpr35WorkflowSections, isBeforeBooking } from "@/crm/lib/cpr35Layout";
+import { MATTER_TYPE_OPTIONS, formatDate, labelFrom } from "@/crm/lib/cpr35";
 import { Cpr35PostReportPanel, Cpr35ReportPanel } from "@/crm/components/cpr35/Cpr35ReportPanels";
 import Cpr35CorrespondencePanel from "@/crm/components/cpr35/Cpr35CorrespondencePanel";
 import { isJobQcComplete, QC_INCOMPLETE_MESSAGE, QC_TICKS } from "@/crm/lib/jobQc";
@@ -344,7 +344,7 @@ function surveyStagePanels(stage: string, isCpr35 = false) {
   const is = (...stages: string[]) => stages.includes(canonical);
 
   if (isCpr35) {
-    // CPR35 runs access, inspection history, QC and report issue in its own panels.
+    // CPR35 has its own access, inspection, QC and report sections: see cpr35WorkflowSections.
     return {
       startAccessRequest: false,
       surveyor: is("PAID", "MATTER_READY", "ACCESS_REQUESTED", "ACCESS_CONFIRMED"),
@@ -353,7 +353,7 @@ function surveyStagePanels(stage: string, isCpr35 = false) {
       accessNotesEditor: false,
       showAccessNotes: false,
       preSiteCheckpoints: is("INSPECTION_BOOKED"),
-      inspectionDetails: is("INSPECTION_BOOKED"),
+      inspectionDetails: false,
       inspectionDetailsProposed: false,
       dataCapture: is("INSPECTION_COMPLETE", "DATA_UPLOAD"),
       qcChecks: false,
@@ -596,6 +596,38 @@ export default function JobDetail({ id }: { id: string }) {
   const showAccessEditor = panels.accessEditor && canManageAccess;
   const showAccessReadOnlyCard =
     !showAccessEditor && (panels.accessEditor || panels.accessReadOnly) && hasAccessContact;
+  const cprSections = cpr35WorkflowSections(job);
+  const cprArranging = isCpr35 && isBeforeBooking(job.stage);
+  const cprInspectionBooked = isCpr35 && job.stage === "INSPECTION_BOOKED";
+  // Remounts the date fields when the saved date changes elsewhere (for example a stage jump).
+  const cprInspectionKey = `${job.inspectionDate ?? ""}|${job.inspectionWindow ?? ""}`;
+  const checklistItems = job.checklistItems ?? [];
+  const checklistOutstanding = checklistItems.filter((i) => i.status === "REQUESTED").length;
+  const cprDocuments = isCpr35 ? (
+    <>
+      <JobDocumentsFields
+        docType={docType}
+        docFile={docFile}
+        docError={docError}
+        uploadingDoc={uploadingDoc}
+        documents={documents}
+        showUpload={!job.reportDeliveredAt || canManageAccess}
+        onTypeChange={setDocType}
+        onFileChange={(file) => {
+          setDocError(null);
+          setDocFile(file);
+        }}
+        onUpload={uploadDocument}
+        onDelete={(doc) => {
+          setDeleteDocError(null);
+          setPendingDeleteDoc(doc);
+        }}
+      />
+      <p className="mt-3 text-xs text-ink-muted">
+        Upload each report draft as a Report; every upload is a new version. Supporting documents use Other.
+      </p>
+    </>
+  ) : null;
   const activeStageStyle: CSSProperties = {
     backgroundColor: "var(--color-primary)",
     borderColor: "var(--color-primary)",
@@ -1044,9 +1076,6 @@ export default function JobDetail({ id }: { id: string }) {
           </CrmPanel>
         )}
 
-        {isCpr35 && <Cpr35FlagsBar job={job} role={role} onChanged={reload} />}
-        {isCpr35 && <Cpr35ClassificationPanel job={job} role={role} onChanged={reload} />}
-
         {/* Payment only while unpaid; surveyor sits with access below. B2B payment never gates delivery. */}
         {job.stage !== "CANCELLED" && (isTrade || (showMoney && job.paymentStatus !== "PAID" && !(isCpr35 && job.clientType === "B2B"))) && (
         <div
@@ -1262,6 +1291,11 @@ export default function JobDetail({ id }: { id: string }) {
                   )}
                 </section>
 
+                {isCpr35 && <Cpr35FlagsBar job={job} role={role} onChanged={reload} />}
+                {isCpr35 && cprSections.matter && (
+                  <Cpr35ClassificationPanel job={job} role={role} onChanged={reload} />
+                )}
+
                 {canManageAccess && job.accessDetailsPendingReview && (
                   <div className="rounded-xl border border-amber-300 bg-amber-50/50 p-4">
                     <p className="text-sm text-amber-900">
@@ -1271,10 +1305,10 @@ export default function JobDetail({ id }: { id: string }) {
                   </div>
                 )}
 
-                {(showSurveyorCard || showAccessEditor || showAccessReadOnlyCard) && (
+                {(showSurveyorCard || showAccessEditor || showAccessReadOnlyCard || cprArranging) && (
                 <div
                   className={`grid gap-6 ${
-                    showSurveyorCard && (showAccessEditor || showAccessReadOnlyCard)
+                    showSurveyorCard && (showAccessEditor || showAccessReadOnlyCard || cprArranging)
                       ? "lg:grid-cols-2"
                       : "lg:grid-cols-1"
                   }`}
@@ -1438,7 +1472,14 @@ export default function JobDetail({ id }: { id: string }) {
                       </section>
                     )
                   )}
+                  {cprArranging && <Cpr35AccessSection job={job} role={role} onChanged={reload} />}
                 </div>
+                )}
+                {cprArranging && (
+                  <>
+                    <Cpr35InspectionPanel key={cprInspectionKey} job={job} role={role} onChanged={reload} />
+                    <Cpr35AccessActions job={job} role={role} onChanged={reload} />
+                  </>
                 )}
 
                 {panels.accessNotesEditor && (
@@ -1711,7 +1752,7 @@ export default function JobDetail({ id }: { id: string }) {
                 {(panels.preSiteCheckpoints || panels.inspectionDetails) && (
                 <div
                   className={`grid gap-6 ${
-                    panels.preSiteCheckpoints && panels.inspectionDetails ? "lg:grid-cols-2" : "lg:grid-cols-1"
+                    panels.preSiteCheckpoints && (panels.inspectionDetails || cprInspectionBooked) ? "lg:grid-cols-2" : "lg:grid-cols-1"
                   }`}
                 >
                   {panels.preSiteCheckpoints && (
@@ -1789,7 +1830,16 @@ export default function JobDetail({ id }: { id: string }) {
                     </dl>
                   </section>
                   )}
+                  {cprInspectionBooked && (
+                    <Cpr35InspectionPanel key={cprInspectionKey} job={job} role={role} onChanged={reload} />
+                  )}
                 </div>
+                )}
+                {cprInspectionBooked && (
+                  <>
+                    <Cpr35AccessSection job={job} role={role} onChanged={reload} />
+                    <Cpr35AccessActions job={job} role={role} onChanged={reload} />
+                  </>
                 )}
 
                 {panels.qcChecks && (
@@ -1949,6 +1999,18 @@ export default function JobDetail({ id }: { id: string }) {
                 </div>
                 )}
 
+                {isCpr35 && cprSections.documents && (
+                  <Cpr35Frame title="Uploaded documents" icon={FileText}>
+                    <div>{cprDocuments}</div>
+                  </Cpr35Frame>
+                )}
+                {isCpr35 && cprSections.report && (
+                  <Cpr35ReportPanel job={job} role={role} currentUserId={meId} onChanged={reload} />
+                )}
+                {isCpr35 && cprSections.postReport && (
+                  <Cpr35PostReportPanel job={job} role={role} onChanged={reload} />
+                )}
+
                 {panels.reviewRequest && canManageAccess && job.reportDeliveredAt && (
                   <section className="flex flex-col gap-3 rounded-xl border border-line bg-sidebar/40 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
                     <div className="min-w-0">
@@ -1975,40 +2037,60 @@ export default function JobDetail({ id }: { id: string }) {
         )}
 
         {isCpr35 && (
-          <>
-            <Cpr35TermsPanel job={job} role={role} onChanged={reload} />
-            <div className="grid gap-6 xl:grid-cols-2">
-              <Cpr35PartiesPanel job={job} role={role} onChanged={reload} />
-              <Cpr35InspectionPanel job={job} role={role} onChanged={reload} />
+          <CrmPanel title="Matter file">
+            <div className="-my-5 divide-y divide-line sm:-my-6">
+              {!cprSections.matter && (
+                <Cpr35FileRow title="Matter details" summary={labelFrom(MATTER_TYPE_OPTIONS, job.matterType)}>
+                  <Cpr35ClassificationPanel job={job} role={role} onChanged={reload} bare />
+                </Cpr35FileRow>
+              )}
+              {job.clientType === "B2B" && (
+                <Cpr35FileRow
+                  title="Agreed terms"
+                  summary={job.termsSnapshot ? `Copied ${formatDate(job.termsSnapshotAt)}` : "Not copied yet"}
+                >
+                  <Cpr35TermsPanel job={job} role={role} onChanged={reload} bare />
+                </Cpr35FileRow>
+              )}
+              <Cpr35FileRow title="Parties" summary={String((job.parties ?? []).length)}>
+                <Cpr35PartiesPanel job={job} role={role} onChanged={reload} bare />
+              </Cpr35FileRow>
+              <Cpr35FileRow
+                title="Document checklist"
+                summary={
+                  checklistItems.length === 0
+                    ? "No items"
+                    : `${checklistOutstanding} of ${checklistItems.length} outstanding`
+                }
+                attention={checklistOutstanding > 0}
+              >
+                <Cpr35ChecklistPanel job={job} role={role} onChanged={reload} bare />
+              </Cpr35FileRow>
+              {!cprSections.documents && (
+                <Cpr35FileRow title="Uploaded documents" summary={String(documents.length)}>
+                  {cprDocuments}
+                </Cpr35FileRow>
+              )}
+              {!cprSections.inspection && (
+                <Cpr35FileRow title="Inspection history" summary={String((job.inspections ?? []).length)}>
+                  <Cpr35InspectionPanel job={job} role={role} onChanged={reload} bare />
+                </Cpr35FileRow>
+              )}
+              {!cprSections.report && (
+                <Cpr35FileRow title="Report and quality assurance" summary={hasReportDocument ? "Draft uploaded" : "No report yet"}>
+                  <Cpr35ReportPanel job={job} role={role} currentUserId={meId} onChanged={reload} bare />
+                </Cpr35FileRow>
+              )}
+              {!cprSections.postReport && (job.reportDeliveredAt || (job.postReportRequests ?? []).length > 0) && (
+                <Cpr35FileRow title="After the report" summary={String((job.postReportRequests ?? []).length)}>
+                  <Cpr35PostReportPanel job={job} role={role} onChanged={reload} bare />
+                </Cpr35FileRow>
+              )}
+              <Cpr35FileRow title="Correspondence">
+                <Cpr35CorrespondencePanel jobId={job.id} refreshKey={job} />
+              </Cpr35FileRow>
             </div>
-            <Cpr35ChecklistPanel job={job} role={role} onChanged={reload} />
-            <CrmPanel title="Documents">
-              <JobDocumentsFields
-                docType={docType}
-                docFile={docFile}
-                docError={docError}
-                uploadingDoc={uploadingDoc}
-                documents={documents}
-                showUpload={!job.reportDeliveredAt || canManageAccess}
-                onTypeChange={setDocType}
-                onFileChange={(file) => {
-                  setDocError(null);
-                  setDocFile(file);
-                }}
-                onUpload={uploadDocument}
-                onDelete={(doc) => {
-                  setDeleteDocError(null);
-                  setPendingDeleteDoc(doc);
-                }}
-              />
-              <p className="mt-3 text-xs text-ink-muted">
-                Upload each report draft as a Report; every upload is a new version. Supporting documents use Other.
-              </p>
-            </CrmPanel>
-            <Cpr35ReportPanel job={job} role={role} currentUserId={meId} onChanged={reload} />
-            <Cpr35PostReportPanel job={job} role={role} onChanged={reload} />
-            <Cpr35CorrespondencePanel jobId={job.id} refreshKey={job} />
-          </>
+          </CrmPanel>
         )}
 
         {isTrade && (
@@ -2099,7 +2181,7 @@ export default function JobDetail({ id }: { id: string }) {
                 : stageMoveSilentDescription(pendingStage, job?.jobType)
               : [
                   `This moves the job to ${formatJobStageLabel(pendingStage, job?.jobType)}.`,
-                  stageMoveEmailWarning(pendingStage),
+                  stageMoveEmailWarning(pendingStage, job?.jobType, job?.clientType),
                 ]
                   .filter(Boolean)
                   .join(" ")

@@ -3,11 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
-import { FileText } from "lucide-react";
+import { FileText, MessagesSquare } from "lucide-react";
 import { api } from "@/crm/lib/api";
 import { cpr35Api } from "@/crm/lib/cpr35Api";
 import type { Job, JobDocument, UserRole } from "@/crm/types";
-import CrmPanel from "@/crm/components/ui/CrmPanel";
+import { Cpr35Frame } from "@/crm/components/cpr35/Cpr35Frame";
 import TextField from "@/crm/components/ui/TextField";
 import SelectField from "@/crm/components/ui/SelectField";
 import TextAreaField from "@/crm/components/ui/TextAreaField";
@@ -17,7 +17,14 @@ import ConfirmModal from "@/crm/components/ui/ConfirmModal";
 import { POST_REPORT_TYPES, formatDate, isOpsRole, isQcDecider, labelFrom } from "@/crm/lib/cpr35";
 import { cn } from "@/lib/utils";
 
-type Props = { job: Job; role: UserRole | null; currentUserId: string | null; onChanged: () => Promise<unknown> | void };
+type Props = {
+  job: Job;
+  role: UserRole | null;
+  currentUserId: string | null;
+  onChanged: () => Promise<unknown> | void;
+  /** Inside a Matter file row, which has its own heading. */
+  bare?: boolean;
+};
 
 const err = (e: unknown, fallback: string) => (e instanceof Error ? e.message : fallback);
 
@@ -25,7 +32,7 @@ const err = (e: unknown, fallback: string) => (e instanceof Error ? e.message : 
  * Report versions, QC approve / return and issue through the CRM (spec §6.8–6.10). Report
  * Submitted is set by the server only after the email is accepted.
  */
-export function Cpr35ReportPanel({ job, role, currentUserId, onChanged }: Props) {
+export function Cpr35ReportPanel({ job, role, currentUserId, onChanged, bare }: Props) {
   const reports = ((job.documents ?? []) as JobDocument[])
     .filter((d) => d.type === "REPORT")
     .sort((a, b) => (b.version ?? 0) - (a.version ?? 0) || b.createdAt.localeCompare(a.createdAt));
@@ -94,7 +101,7 @@ export function Cpr35ReportPanel({ job, role, currentUserId, onChanged }: Props)
   }
 
   return (
-    <CrmPanel title="Report and quality assurance">
+    <Cpr35Frame title="Report and quality assurance" icon={FileText} bare={bare}>
       <div className="space-y-5">
         <section className="space-y-2">
           <h3 className="text-sm font-medium text-ink">Report versions</h3>
@@ -214,12 +221,12 @@ export function Cpr35ReportPanel({ job, role, currentUserId, onChanged }: Props)
         onCancel={() => setIssueOpen(false)}
         onConfirm={() => void issue()}
       />
-    </CrmPanel>
+    </Cpr35Frame>
   );
 }
 
 /** Queries, addenda, reinspection and further work after issue (spec §6.11). */
-export function Cpr35PostReportPanel({ job, role, onChanged }: Omit<Props, "currentUserId">) {
+export function Cpr35PostReportPanel({ job, role, onChanged, bare }: Omit<Props, "currentUserId">) {
   const ops = isOpsRole(role);
   const requests = job.postReportRequests ?? [];
   const [adding, setAdding] = useState(false);
@@ -245,7 +252,7 @@ export function Cpr35PostReportPanel({ job, role, onChanged }: Omit<Props, "curr
   }
 
   return (
-    <CrmPanel title="After the report">
+    <Cpr35Frame title="After the report" icon={MessagesSquare} bare={bare}>
       <div className="space-y-4">
         <p className="text-xs text-ink-muted">The issued report and its audit trail are never changed. Further chargeable work becomes a linked matter.</p>
         {requests.length > 0 && (
@@ -352,6 +359,6 @@ export function Cpr35PostReportPanel({ job, role, onChanged }: Omit<Props, "curr
           </div>
         )}
       </div>
-    </CrmPanel>
+    </Cpr35Frame>
   );
 }

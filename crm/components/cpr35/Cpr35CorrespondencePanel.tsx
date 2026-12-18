@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { ArrowDownLeft, ArrowUpRight } from "lucide-react";
 import { cpr35Api, type Cpr35Message } from "@/crm/lib/cpr35Api";
-import CrmPanel from "@/crm/components/ui/CrmPanel";
 import { formatDate } from "@/crm/lib/cpr35";
 import { cn } from "@/lib/utils";
 
@@ -36,7 +35,7 @@ export default function Cpr35CorrespondencePanel({ jobId, refreshKey }: { jobId:
   }, [jobId, refreshKey]);
 
   return (
-    <CrmPanel title="Correspondence">
+    <>
       {error && <p className="text-sm text-orange-700">{error}</p>}
       {!items ? (
         !error && <p className="text-sm text-ink-muted">Loading…</p>
@@ -81,6 +80,6 @@ export default function Cpr35CorrespondencePanel({ jobId, refreshKey }: { jobId:
           })}
         </ul>
       )}
-    </CrmPanel>
+    </>
   );
 }

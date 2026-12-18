@@ -3,12 +3,12 @@
 import { useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
-import { Flag, ListChecks } from "lucide-react";
+import { Flag, FolderOpen, ListChecks, ScrollText } from "lucide-react";
 import { api } from "@/crm/lib/api";
 import { cpr35Api } from "@/crm/lib/cpr35Api";
 import type { Job, UserRole } from "@/crm/types";
 import type { TermEntry } from "@/crm/types/cpr35";
-import CrmPanel from "@/crm/components/ui/CrmPanel";
+import { Cpr35Frame } from "@/crm/components/cpr35/Cpr35Frame";
 import TextField from "@/crm/components/ui/TextField";
 import SelectField from "@/crm/components/ui/SelectField";
 import TextAreaField from "@/crm/components/ui/TextAreaField";
@@ -29,7 +29,13 @@ import {
 } from "@/crm/lib/cpr35";
 import { cn } from "@/lib/utils";
 
-type Props = { job: Job; role: UserRole | null; onChanged: () => Promise<unknown> | void };
+type Props = {
+  job: Job;
+  role: UserRole | null;
+  onChanged: () => Promise<unknown> | void;
+  /** Inside a Matter file row, which has its own heading. */
+  bare?: boolean;
+};
 
 function errorText(e: unknown, fallback: string) {
   return e instanceof Error ? e.message : fallback;
@@ -64,7 +70,7 @@ export function Cpr35FlagsBar({ job, role, onChanged }: Props) {
   }
 
   return (
-    <div className="space-y-2 rounded-xl border border-line bg-surface p-4">
+    <div className="space-y-2 rounded-xl border border-line bg-sidebar/40 px-4 py-3">
       <div className="flex flex-wrap items-center gap-2">
         <Flag className="size-4 text-ink-muted" aria-hidden />
         {open.length === 0 ? (
@@ -85,9 +91,8 @@ export function Cpr35FlagsBar({ job, role, onChanged }: Props) {
             </span>
           ))
         )}
-      </div>
-      {(ops || role === "SURVEYOR") && (
-        <div className="flex flex-wrap items-end gap-2">
+        {(ops || role === "SURVEYOR") && (
+        <div className="ml-auto flex flex-wrap items-center gap-2">
           <SelectField
             aria-label="Raise a flag"
             value={raising}
@@ -116,7 +121,8 @@ export function Cpr35FlagsBar({ job, role, onChanged }: Props) {
             </>
           )}
         </div>
-      )}
+        )}
+      </div>
       {(job.tasks ?? []).length > 0 && (
         <div className="flex flex-wrap items-center gap-2 border-t border-line pt-2">
           <ListChecks className="size-4 text-ink-muted" aria-hidden />
@@ -132,7 +138,7 @@ export function Cpr35FlagsBar({ job, role, onChanged }: Props) {
 }
 
 /** Classification, scope and tags (spec §3, §4). */
-export function Cpr35ClassificationPanel({ job, role, onChanged }: Props) {
+export function Cpr35ClassificationPanel({ job, role, onChanged, bare }: Props) {
   const ops = isOpsRole(role);
   const [form, setForm] = useState(() => formFrom(job));
   const [saving, setSaving] = useState(false);
@@ -188,7 +194,7 @@ export function Cpr35ClassificationPanel({ job, role, onChanged }: Props) {
   const accountTags = (job.account?.tags ?? []).map((t) => t.tag);
 
   return (
-    <CrmPanel title="CPR35 matter">
+    <Cpr35Frame title="Matter details" icon={FolderOpen} bare={bare}>
       <div className="space-y-5">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <SelectField label="Client type" value={form.clientType} onChange={set("clientType")} disabled={!ops}>
@@ -310,7 +316,7 @@ export function Cpr35ClassificationPanel({ job, role, onChanged }: Props) {
           </div>
         )}
       </div>
-    </CrmPanel>
+    </Cpr35Frame>
   );
 }
 
@@ -352,7 +358,7 @@ const TERM_LABELS: Record<string, string> = {
 };
 
 /** B2B: the terms agreed for this matter beside the account's current overview (spec §2.2). */
-export function Cpr35TermsPanel({ job, role, onChanged }: Props) {
+export function Cpr35TermsPanel({ job, role, onChanged, bare }: Props) {
   const snapshot = job.termsSnapshot;
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState<Record<string, TermEntry>>({});
@@ -379,7 +385,7 @@ export function Cpr35TermsPanel({ job, role, onChanged }: Props) {
   }
 
   return (
-    <CrmPanel title="Agreed terms for this matter">
+    <Cpr35Frame title="Agreed terms" icon={ScrollText} bare={bare}>
       {!snapshot ? (
         <p className="text-sm text-ink-muted">
           Accept the instruction to copy the account&rsquo;s current agreed terms onto this matter.
@@ -480,7 +486,7 @@ export function Cpr35TermsPanel({ job, role, onChanged }: Props) {
           )}
         </div>
       )}
-    </CrmPanel>
+    </Cpr35Frame>
   );
 }
 
